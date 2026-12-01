@@ -8,3 +8,4 @@ src/domain/ports.d.ts
 package-lock.json
 # Literal command output and structured execution evidence.
 handoff/准备工作/evidence/
+handoff/A/evidence/

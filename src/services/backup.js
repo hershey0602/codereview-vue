@@ -1,12 +1,30 @@
-// G0 placeholder. Owner: A. Replace in G1; see src/domain/ports.d.ts.
 import { createImportPreview } from './importService.js'
-/** G0 signature: see team/07_冻结接口与联调/API_REGISTRY.json and src/domain/ports.d.ts. */
+/** @type {import('../domain/ports').ServicesPort['exportDb']} */
 export function exportDb(db) {
-  void [db]
-  throw new Error('G0: exportDb 尚未实现，由 A 在 G1 接手')
+  const data = Object.fromEntries(
+    [
+      'schemaVersion',
+      'revision',
+      'courses',
+      'chapters',
+      'tags',
+      'questions',
+      'reviewLogs',
+      'exercises',
+      'practiceLogs',
+      'settings',
+    ].map((key) => [key, db[key]]),
+  )
+  const now = new Date(),
+    day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+  return {
+    blob: new Blob([JSON.stringify(data, null, 2)], {
+      type: 'application/json;charset=utf-8',
+    }),
+    fileName: `codereview-backup-${day}.json`,
+  }
 }
-/** G0 signature: see team/07_冻结接口与联调/API_REGISTRY.json and src/domain/ports.d.ts. */
+/** @type {import('../domain/ports').ServicesPort['prepareImport']} */
 export async function prepareImport(file, currentDb) {
-  void [file, currentDb]
   return createImportPreview(file, currentDb)
 }

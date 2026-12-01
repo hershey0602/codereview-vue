@@ -21,16 +21,16 @@ watch(
     await nextTick()
     if (open) {
       trigger = document.activeElement
-      dialog.value?.showModal()
+      if (!dialog.value?.open) dialog.value?.showModal?.()
     } else {
-      dialog.value?.close()
+      dialog.value?.close?.()
       trigger?.focus()
     }
   },
   { immediate: true },
 )
 onBeforeUnmount(() => {
-  dialog.value?.close()
+  dialog.value?.close?.()
   trigger?.focus()
 })
 </script>
@@ -42,7 +42,16 @@ onBeforeUnmount(() => {
     @cancel.prevent="close"
     @click="
       (event) => {
-        if (event.target === dialog && closeOnBackdrop) close()
+        const bounds = dialog.getBoundingClientRect()
+        if (
+          event.target === dialog &&
+          closeOnBackdrop &&
+          (event.clientX < bounds.left ||
+            event.clientX > bounds.right ||
+            event.clientY < bounds.top ||
+            event.clientY > bounds.bottom)
+        )
+          close()
       }
     "
   >
