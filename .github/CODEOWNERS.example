@@ -1,0 +1,19 @@
+# Replace every placeholder with an actual collaborator username before installing as CODEOWNERS.
+* @A_USERNAME
+/src/components/notebook/ @B_USERNAME
+/src/components/editor/ @B_USERNAME
+/src/components/editor/ImageCapture.vue @A_USERNAME
+/src/components/detail/ @B_USERNAME
+/src/stores/notebook.js @B_USERNAME
+/src/components/review/ @C_USERNAME
+/src/components/practice/ @C_USERNAME
+/src/components/ai/ @C_USERNAME
+/src/stores/review.js @C_USERNAME
+/src/stores/practice.js @C_USERNAME
+/src/stores/ai.js @C_USERNAME
+/src/stores/workspace.js @D_USERNAME
+/src/domain/contracts.d.ts @D_USERNAME @A_USERNAME
+/src/domain/domain-contracts.d.ts @D_USERNAME @A_USERNAME
+/src/domain/ports.d.ts @D_USERNAME @A_USERNAME
+/src/components/analytics/ @D_USERNAME
+/src/views/AnalyticsView.vue @D_USERNAME
