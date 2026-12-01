@@ -138,6 +138,7 @@ describe('safe code highlighting and editing', () => {
       },
     })
     await wrapper.get('textarea').setValue('let x = 2;\n\n')
+    expect(wrapper.get('textarea').attributes('aria-label')).toBe('错误代码')
     expect(wrapper.emitted('update:modelValue')[0][0]).toBe('let x = 2;\n\n')
     await wrapper.setProps({ language: 'python' })
     expect(wrapper.get('textarea').element.value).toBe('let x = 1;\n')

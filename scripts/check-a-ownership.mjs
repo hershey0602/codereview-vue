@@ -10,8 +10,9 @@ const git = (...args) =>
     .trim()
     .split('\n')
     .filter(Boolean)
+const baseline = process.env.CODEREVIEW_OWNERSHIP_BASE ?? 'parallel-ready-v1'
 const files = new Set([
-  ...git('diff', '--name-only', 'parallel-ready-v1'),
+  ...git('diff', '--name-only', baseline),
   ...git('ls-files', '--others', '--exclude-standard'),
 ])
 function owner(file) {
