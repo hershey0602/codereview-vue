@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01",
+  "browser": "Local Chrome through browser control",
+  "app": "http://127.0.0.1:5173/#/",
+  "componentHarness": "http://127.0.0.1:5173/tests/a/browser-harness.html",
+  "checks": [
+    {"name":"Search for 边界", "result":"PASS", "observed":"URL q persisted; three result groups; one matching tag and one question"},
+    {"name":"Directory write failure", "result":"PASS", "observed":"Real G0 action returned 真实数据层尚未接入; dialog stayed open. Input retention and same commandId also covered by automated test."},
+    {"name":"Homepage responsive overflow", "result":"PASS", "measurements":[{"innerWidth":375,"scrollWidth":360},{"innerWidth":768,"scrollWidth":753},{"innerWidth":1440,"scrollWidth":1425}]},
+    {"name":"Code editor mobile overflow", "result":"PASS", "innerWidth":375,"scrollWidth":360},
+    {"name":"Mobile drawer Escape and return focus", "result":"PASS", "observed":"Focus opened on 关闭导航 and returned to 打开导航; closed drawer visibility hidden"},
+    {"name":"Skip link preserves hash route", "result":"PASS", "observed":"Hash stayed #/ and focus moved to main-content"},
+    {"name":"Native modal Escape and return focus", "result":"PASS", "observed":"Modal opened; Escape closed it; focus returned to its trigger"},
+    {"name":"HTML source and language switch", "result":"PASS", "observed":"Raw <img onerror> text and trailing newlines preserved, no img node in syntax editor"},
+    {"name":"Tab and native undo", "result":"PASS", "observed":"Two spaces appended, Control+z restored exact original two trailing newlines"},
+    {"name":"Oversized real clipboard paste", "result":"PASS", "observed":"20001 characters rejected as a whole, explicit error, source unchanged"},
+    {"name":"Real PNG decode and JPEG conversion", "result":"PASS"},
+    {"name":"Uniform-width vertical merge", "result":"PASS", "observed":"80x80, top pixel red"},
+    {"name":"Reorder recomposition", "result":"PASS", "observed":"Top pixel blue after reorder"},
+    {"name":"Removal recomposition", "result":"PASS", "observed":"One image remained, merged height 40"},
+    {"name":"Corrupt PNG rejection", "result":"PASS"},
+    {"name":"In-flight image abort", "result":"PASS", "observed":"REQUEST_CANCELLED, no late successful result"},
+    {"name":"Excessive merged height", "result":"PASS", "observed":"IMAGE_TOO_LARGE before oversized canvas creation"},
+    {"name":"Stored character quota", "result":"PASS", "observed":"IMAGE_TOO_LARGE"},
+    {"name":"Browser console errors", "result":"PASS", "observed":"Captured error-level log list empty at final page check"}
+  ],
+  "notExecutedInBrowser": ["Physical Chinese IME composition", "OS image clipboard and drag/drop", "B/C real form consumption", "D real storage, metrics and successful import"],
+  "testHarnessCorrection": "Initial reorder/removal assertions ran before their async task completed. Added return of editImages promise to test handlers; all eight image checks then passed. Production image service did not change for this correction."
+}

@@ -1,0 +1,8 @@
+Command: npm ci --cache C:\Users\hershey\AppData\Local\npm-cache
+Exit: 0
+added 277 packages, and audited 278 packages in 6s
+71 packages are looking for funding
+4 moderate severity vulnerabilities
+
+Observed warnings: whatwg-encoding@3.1.1 and glob@10.5.0 deprecated.
+Versions unchanged from common baseline. Earlier sandbox installation without the host cache produced no output and was interrupted; the command above completed successfully.

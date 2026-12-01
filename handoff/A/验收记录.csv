@@ -1,0 +1,14 @@
+编号,环境,基线,操作,预期,实际状态,实际结果,证据
+A-T01,Windows Node24.13.0 npm11.6.2,parallel-ready-v1,锁文件安装启动构建,可安装启动构建,通过,npm ci成功且Chrome实际打开Vue工程；构建退出码见日志,evidence/npm-ci.txt；evidence/build.txt；evidence/browser-checks.json
+A-T02,Vitest与Chrome,parallel-ready-v1,路由装配新建详情编辑及无效query,固定路由与反馈,部分通过,自动验证路由优先级和query委托；各业务页仍是原owner的G0骨架,evidence/tests.txt；tests/a/bootstrap.test.js；tests/a/router.test.js
+A-T03,Vitest固定fixture时钟2026-12-02,parallel-ready-v1,统计与队列接入,3题今日1逾期1自评66.7%,待依赖联调,测试替身验证参数和响应更新；D统计日期及C队列尚未实现；生产显示不可用,evidence/tests.txt；接口请求.md
+A-T04,Vitest与Chrome,parallel-ready-v1,零题标签与搜索点击及目录失败重试,0题可见且传ID保存失败留输入,部分通过,零题及ID事件自动测试通过；浏览器搜索通过；真实创建等待B/D；失败保留及重试复用commandId已测,evidence/tests.txt；evidence/browser-checks.json
+A-T05,Vitest与Chrome,parallel-ready-v1,四语言与HTML字符串,着色安全且原文不变,通过,四语言原文往返自动通过；浏览器切换语言HTML字符串未产生img节点,evidence/tests.txt；evidence/browser-checks.json
+A-T06,Vitest与Chrome,parallel-ready-v1,超限长行Tab撤销换语言输入法,限额可解释且字符保留,部分通过,浏览器Tab撤销及20001字粘贴拒绝通过；滚动及IME事件自动测试通过；实体中文输入法未执行,evidence/tests.txt；evidence/browser-checks.json
+A-T07,Vitest与真实ChromeCanvas,parallel-ready-v1,二图拼接排序移除坏图限额取消,结果正确失败不写旧数据,部分通过,八项真实图片检查通过；事件及只读props自动验证；OS图片剪贴板拖放与B草稿集成待测,evidence/tests.txt；evidence/browser-checks.json；组件接入说明.md
+A-T08,Vitest,parallel-ready-v1,导出预览确认失败及revision过期,未确认不写且失败保留,部分通过,Blob导出及代理预览确认ID失败保留和过期拒绝自动通过；真实恢复等待D,evidence/tests.txt；接口请求.md
+A-T09,Chrome375/768/1440,parallel-ready-v1,首页编辑器手机导航弹窗键盘,无整页横滚且焦点返回,通过,三档无整页横滚；手机菜单和原生弹窗Esc返回；跳到内容不破坏hash,evidence/browser-checks.json
+A-T10,生产调用审查与所有权检查,parallel-ready-v1,核对生产数据来源与main链路,无二次统计存储真实集成,待依赖联调,生产仅调用原合同；所有改动归A；main全链路等待B/C/D真实实现,evidence/ownership.txt；接口请求.md
+A-R01,Vitest与Chrome组件隔离回归,fcc967d,预览A后选择超限B再选择有效C,旧预览失效且旧ID不能覆盖,通过,实际AppLayout集成测试与Chrome组件File事件验证通过；OS文件选择器未完成,复审修复记录.md；evidence/review-fixes-browser.json；evidence/tests.txt
+A-R02,Vitest与Chrome,fcc967d,搜索框连续按a和b以及跨页与取消导航,query更新保留焦点且跨页仍定位标题,通过,Chrome连续输入得到ab且焦点保留；跨页H1定位通过；取消及选区自动测试通过,复审修复记录.md；evidence/review-fixes-browser.json；evidence/tests.txt
+A-R03,Vitest与Chrome,057390a,满额代码的插入替换与输入法提交,拒绝超限时保持光标选区,通过,新增9项回归；Chrome在0和10000处光标不跳；非法粘贴保留选区；输入法分支为事件自动测试,复审修复记录.md；evidence/editor-caret-browser.json；evidence/tests.txt

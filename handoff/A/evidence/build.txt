@@ -1,0 +1,17 @@
+npm run build
+Started: 2026-12-01T09:12:44.784Z
+Exit: 0
+
+> codereview-vue@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 83 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.31 kB
+dist/assets/index-CNQ9XI57.css   26.09 kB │ gzip:  6.01 kB
+dist/assets/index-GEXN7ADq.js   158.16 kB │ gzip: 58.37 kB
+
+✓ built in 397ms

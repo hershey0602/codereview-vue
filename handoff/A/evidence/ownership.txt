@@ -1,0 +1,4 @@
+node scripts/check-a-ownership.mjs
+Started: 2026-12-01T09:12:44.229Z
+Exit: 0
+PASS: 60 changed/untracked files are owned by A; B/C/D and team unchanged.
