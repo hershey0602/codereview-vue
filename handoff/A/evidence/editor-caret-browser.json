@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-01",
+  "baseCommit": "057390a39af9580d07df75881535f4dd6b532be6",
+  "browser": "Chrome",
+  "page": "http://127.0.0.1:5173/tests/a/browser-harness.html",
+  "source": "9999 a characters, newline, 10000 b characters; total 20000",
+  "checks": [
+    {"name":"Start insertion rejected", "beforeSelection":[0,0], "afterSelection":[0,0], "afterLength":20000, "prefix":"aaa", "result":"PASS"},
+    {"name":"Middle insertion rejected", "beforeSelection":[10000,10000], "afterSelection":[10000,10000], "afterLength":20000, "result":"PASS"},
+    {"name":"Paste XYZ over two selected characters rejected", "beforeSelection":[0,2], "afterSelection":[0,2], "afterLength":20000, "prefix":"aaa", "result":"PASS"},
+    {"name":"Paste XY over two selected characters accepted", "afterSelection":[2,2], "afterLength":20000, "prefix":"XYa", "result":"PASS"},
+    {"name":"Normal delete then native undo", "deletedLength":19999, "deletedPrefix":"Yaa", "restoredLength":20000, "restoredPrefix":"XYa", "result":"PASS"}
+  ],
+  "compositionCoverage": "Automated CompositionEvent tests cover rejected and accepted IME commits, including backward selection restoration; physical Chinese IME not exercised."
+}

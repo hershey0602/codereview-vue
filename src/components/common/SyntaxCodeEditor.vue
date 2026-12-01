@@ -20,6 +20,46 @@ const highlighted = computed(
 )
 const count = (text) => [...text].length
 const sourceLength = computed(() => count(props.modelValue))
+let beforeEdit = null
+function rememberEdit(element) {
+  beforeEdit = {
+    value: element.value,
+    start: element.selectionStart,
+    end: element.selectionEnd,
+    direction: element.selectionDirection,
+    scrollTop: element.scrollTop,
+    scrollLeft: element.scrollLeft,
+  }
+}
+function beforeInput(event) {
+  if (props.readonly || composing.value || event.isComposing) return
+  rememberEdit(event.target)
+  const text = ['insertLineBreak', 'insertParagraph'].includes(event.inputType)
+    ? '\n'
+    : event.inputType?.startsWith('insert')
+      ? event.data
+      : null
+  if (
+    event.cancelable &&
+    text != null &&
+    count(
+      beforeEdit.value.slice(0, beforeEdit.start) +
+        text +
+        beforeEdit.value.slice(beforeEdit.end),
+    ) > props.maxLength
+  ) {
+    event.preventDefault()
+    limitError.value = `最多 ${props.maxLength} 字符，请缩短后再输入。`
+  }
+}
+function startComposition(event) {
+  rememberEdit(event.target)
+  composing.value = true
+}
+function endComposition(event) {
+  composing.value = false
+  update(event)
+}
 function syncScroll() {
   if (paint.value && input.value) {
     paint.value.scrollTop = input.value.scrollTop
@@ -31,9 +71,31 @@ function update(event) {
   const text = event.target.value
   if (count(text) > props.maxLength) {
     limitError.value = `最多 ${props.maxLength} 字符，请缩短后再输入。`
-    event.target.value = props.modelValue
+    const element = event.target
+    const saved =
+      beforeEdit?.value === props.modelValue
+        ? beforeEdit
+        : {
+            start: Math.max(
+              0,
+              element.selectionStart - (text.length - props.modelValue.length),
+            ),
+            end: Math.max(
+              0,
+              element.selectionStart - (text.length - props.modelValue.length),
+            ),
+            direction: 'none',
+            scrollTop: element.scrollTop,
+            scrollLeft: element.scrollLeft,
+          }
+    element.value = props.modelValue
+    element.setSelectionRange(saved.start, saved.end, saved.direction)
+    element.scrollTop = saved.scrollTop
+    element.scrollLeft = saved.scrollLeft
+    syncScroll()
     return
   }
+  if (text === props.modelValue) return
   limitError.value = ''
   emit('update:modelValue', text)
   nextTick(syncScroll)
@@ -107,17 +169,13 @@ function tab(event) {
         autocomplete="off"
         wrap="off"
         @input="update"
+        @beforeinput="beforeInput"
         @paste="paste"
         @scroll="syncScroll"
         @keydown="tab"
         @blur="$emit('blur')"
-        @compositionstart="composing = true"
-        @compositionend="
-          (event) => {
-            composing = false
-            update(event)
-          }
-        "
+        @compositionstart="startComposition"
+        @compositionend="endComposition"
       />
     </div>
     <div :id="`${id}-help`" class="syntax-footer">
