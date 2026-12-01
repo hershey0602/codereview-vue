@@ -1,0 +1,10 @@
+[
+  {
+    "conclusion": "success",
+    "status": "completed",
+    "event": "pull_request",
+    "url": "https://github.com/hershey0602/codereview-vue/actions/runs/46592730890",
+    "name": "quality",
+    "sha": "0aeb2ef8947f05da7a8d638ac051b64351695a30"
+  }
+]
