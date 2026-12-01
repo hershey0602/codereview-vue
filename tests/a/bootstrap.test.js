@@ -102,12 +102,10 @@ describe('G0 common baseline', () => {
     useWorkspaceStore(pinia).initialize()
     await router.push('/')
     const wrapper = mount(App, { global: { plugins: [pinia, router] } })
-    expect(wrapper.get('[role="status"]').text()).toContain(
-      '开发样例／真实保存尚未接入',
-    )
-    expect(wrapper.findAll('nav a')).toHaveLength(5)
+    expect(wrapper.get('[role="status"]').text()).toContain('演示数据')
+    expect(wrapper.get('nav[aria-label="主导航"]').findAll('a')).toHaveLength(5)
     for (const [path, title] of [
-      ['/', '学习总览'],
+      ['/', '错题不是终点，理解才是下一站。'],
       ['/notebook', '我的错题本'],
       ['/review', '开始复习'],
       ['/practice', '强化训练'],

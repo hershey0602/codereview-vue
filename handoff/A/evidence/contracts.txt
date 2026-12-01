@@ -1,0 +1,74 @@
+npm run check:contracts
+Started: 2026-12-01T06:39:19.607Z
+Exit: 0
+
+> codereview-vue@0.0.0 check:contracts
+> node scripts/check-contracts.mjs
+
+PASS frozen team/06_产品UI与原型/CodeReview_交互原型.html
+PASS frozen team/06_产品UI与原型/tokens.css
+PASS frozen team/06_产品UI与原型/产品PRD_V3.1.md
+PASS frozen team/07_冻结接口与联调/API_REGISTRY.json
+PASS frozen team/07_冻结接口与联调/BOOTSTRAP_MANIFEST.json
+PASS frozen team/07_冻结接口与联调/COMPONENT_REGISTRY.json
+PASS frozen team/07_冻结接口与联调/FILE_OWNERSHIP.json
+PASS frozen team/07_冻结接口与联调/contracts.d.ts
+PASS frozen team/07_冻结接口与联调/domain-contracts.d.ts
+PASS frozen team/07_冻结接口与联调/fixture.schema4.json
+PASS frozen team/07_冻结接口与联调/fixture预期.md
+PASS frozen team/07_冻结接口与联调/ports.d.ts
+PASS frozen team/07_冻结接口与联调/执行补充契约.md
+PASS frozen team/07_冻结接口与联调/架构基线_V3.1.md
+PASS frozen team/07_冻结接口与联调/调用示例与交接场景.md
+PASS type source matches src/domain/domain-contracts.d.ts
+PASS type source matches src/domain/contracts.d.ts
+PASS type source matches src/domain/ports.d.ts
+PASS src/stores/workspace.js exports useWorkspaceStore
+PASS src/stores/notebook.js exports useNotebookStore
+PASS src/stores/review.js exports useReviewStore
+PASS src/stores/practice.js exports usePracticeStore
+PASS src/stores/ai.js exports useAiStore
+PASS src/stores/ui.js exports useUiStore
+PASS src/domain/commands/notebook.js exports notebookCommands
+PASS src/domain/commands/review.js exports reviewCommands
+PASS src/domain/commands/practice.js exports practiceCommands
+PASS src/domain/commands/import.js exports importCommands
+PASS src/domain/commands/index.js exports commandHandlers
+PASS src/domain/dates.js exports localDay
+PASS src/domain/dates.js exports addCalendarDays
+PASS src/domain/reviewRules.js exports schedule
+PASS src/domain/reviewRules.js exports buildQueue
+PASS src/domain/practiceRules.js exports filterExercises
+PASS src/domain/statementParser.js exports parseStatement
+PASS src/domain/statistics.js exports calculateMetrics
+PASS src/domain/syntaxHighlighter.js exports highlightCode
+PASS src/domain/query/notebook.js exports parseNotebookQuery
+PASS src/domain/query/notebook.js exports serializeNotebookFilter
+PASS src/domain/query/session.js exports parseReviewQuery
+PASS src/domain/query/session.js exports parsePracticeQuery
+PASS src/domain/query/analysis.js exports parseAnalysisQuery
+PASS src/media/imageComposer.js exports readAndCompose
+PASS src/media/imageComposer.js exports composeExisting
+PASS src/services/backup.js exports exportDb
+PASS src/services/backup.js exports prepareImport
+PASS src/services/importService.js exports createImportPreview
+PASS src/services/importService.js exports resolveImportPreview
+PASS src/services/persistence.js exports load
+PASS src/services/persistence.js exports save
+PASS src/services/exerciseRepository.js exports loadLocal
+PASS src/services/aiClient.js exports getCapabilities
+PASS src/services/aiClient.js exports chat
+PASS src/services/aiClient.js exports generate
+PASS src/domain/validation.js exports validateDatabase
+PASS src/domain/validation.js exports validateQuestionInput
+PASS schema version 4
+PASS fixture reference q-binary-01
+PASS mastery/date q-binary-01
+PASS single note q-binary-01
+PASS fixture reference q-stack-01
+PASS mastery/date q-stack-01
+PASS single note q-stack-01
+PASS fixture reference q-mastered-01
+PASS mastery/date q-mastered-01
+PASS single note q-mastered-01
+Static contracts passed. Function signatures, behavior and UI still require review/tests.

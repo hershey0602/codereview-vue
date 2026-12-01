@@ -1,0 +1,8 @@
+node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5173 --strictPort
+
+  VITE v8.4.0  ready in 337 ms
+
+  ➜  Local:   http://127.0.0.1:5173/
+PASS: HTTP 200; Vue entry /src/main.js; component test page HTTP 200.
+This is a server smoke check, separate from recorded Chrome QA.
+Dev server stopped after check.

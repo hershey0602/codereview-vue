@@ -161,6 +161,7 @@ p {
 }
 .btn {
   display: inline-flex;
+  gap: 7px;
   align-items: center;
   justify-content: center;
   min-height: 40px;
@@ -295,10 +296,12 @@ fieldset {
     width: 100%;
   }
   .sidebar {
+    visibility: hidden;
     transform: translateX(-100%);
     transition: transform 0.2s;
   }
   .sidebar.open {
+    visibility: visible;
     transform: translateX(0);
     box-shadow: var(--cr-shadow-card);
   }

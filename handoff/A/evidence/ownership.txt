@@ -1,0 +1,2 @@
+warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it
+PASS: 53 changed/untracked files are owned by A; B/C/D and team unchanged.
