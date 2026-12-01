@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-01",
+  "node": "24.13.0",
+  "npm": "11.6.2",
+  "baseline": "d9f036e231e87590c769c2927685d0908d64ab86",
+  "commands": [
+    { "command": "npm run lint", "exitCode": 0, "log": "lint.log" },
+    {
+      "command": "npm run check:contracts",
+      "exitCode": 0,
+      "log": "contracts.log"
+    },
+    { "command": "npm run build", "exitCode": 0, "log": "build.log" },
+    {
+      "command": "npm run format:check",
+      "exitCode": 1,
+      "log": "format.log",
+      "reason": "Unchanged A-owned index.html has CRLF line endings"
+    },
+    {
+      "command": "prettier --check [C changed source and Markdown files]",
+      "exitCode": 0,
+      "log": "format-c.log"
+    },
+    {
+      "command": "npm run test -- tests/c --pool=threads",
+      "exitCode": 0,
+      "passed": 77,
+      "failed": 0,
+      "log": "tests-c.log"
+    },
+    {
+      "command": "npm run test -- --pool=threads",
+      "exitCode": 1,
+      "passed": 81,
+      "failed": 1,
+      "log": "tests-all.log",
+      "reason": "A G0 bootstrap test expects C actions to remain placeholders"
+    }
+  ],
+  "realPersistenceVerified": false,
+  "realAiProviderVerified": false,
+  "browserEvidence": "browser-checks.md",
+  "limitations": [
+    "D G0 data/date/repository ports",
+    "A G0 syntax editor",
+    "B detail integration and exercise review",
+    "G2 integration not performed"
+  ]
+}

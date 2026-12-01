@@ -1,0 +1,13 @@
+用例ID,操作,预期,实际结果,状态,环境,commit,证据路径,缺陷与复测
+C-T01,fixture时钟2026-12-02进入due,顺序与已掌握排除,注入日期测试通过；生产日期服务仍G0,部分通过待联调,Node24.13.0 Vitest threads,见交付源码提交,tests/c/domain.test.js,待D日期实现后浏览器复测
+C-T02,空代码揭晓再输入揭晓,空阻止且参考笔记先隐藏,组件测试及真实浏览器符合预期,通过,jsdom与Chromium视口,见交付源码提交,handoff/C/evidence/browser-checks.md,共享高亮由A补齐
+C-T03,三状态与跨年闰日,日历加天与题日志一起保存,注入日历和draft测试通过；无生产真保存,部分通过待联调,Vitest threads,见交付源码提交,tests/c/domain.test.js,依赖D原子事务及真实日期
+C-T04,已掌握single重评forgot,主动重新激活,队列和命令测试通过；真实保存未接入,部分通过待联调,Vitest threads,见交付源码提交,tests/c/domain.test.js,待D保存复测
+C-T05,双击失败重试变更负载退出,唯一日志失败保留冲突拒绝,注入测试通过；浏览器实际失败保留及退出确认通过,部分通过待联调,Vitest与Chromium,见交付源码提交,tests/c/stores.test.js,持久化层幂等需D真存储复测
+C-T06,标签OR章节无匹配三模式,同集合编程题筛选,筛选测试通过；浏览器可用fixture查找与AI未配置入口,部分通过待联调,Vitest与Chromium,见交付源码提交,tests/c/domain.test.js,D题库汇总未完成
+C-T07,训练代码揭晓自评与重试,一日志且来源不变,注入命令及页面通过；真实浏览器保存失败保留,部分通过待联调,Vitest与Chromium,见交付源码提交,tests/c/stores.test.js,真实PracticeLog落盘待D
+C-T08,importEpoch和删除来源,重置与友好错误,Store注入测试通过；未真实导入,部分通过待联调,Vitest threads,见交付源码提交,tests/c/stores.test.js,待D真实恢复
+C-T09,浮钮上下文输入切题,不串题且可关闭,隔离测试与真实不可用面板通过；B详情未挂载,部分通过待联调,Vitest与Chromium,见交付源码提交,handoff/C/evidence/browser-checks.md,B详情接入后复测焦点
+C-T10,未接入限流超时取消晚到,真实错误与输入保留,AI客户端及Store测试通过；浏览器未连接状态通过,通过前端链路,Vitest与Chromium,见交付源码提交,tests/c/aiClient.test.js,真实provider属P1未接入
+C-T11,选择题未知标签缺参考代码,拒绝非法响应,AI_INVALID_RESPONSE测试通过无本地题冒充,通过前端校验,Vitest threads,见交付源码提交,tests/c/aiClient.test.js,真实provider返回待P1联调
+C-T12,375宽长行组合Enter与键盘,不横滚不误发可离开,三档视口检查及IME事件测试通过；非真机或系统输入法实测,部分通过待集成,Chromium视口与jsdom,见交付源码提交,handoff/C/evidence/browser-checks.md,待A高亮后复测编辑器键盘

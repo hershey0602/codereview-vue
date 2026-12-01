@@ -1,1 +1,53 @@
-[]
+[
+  {
+    "id": "ex-c-upper-bound-count",
+    "title": "统计不大于目标值的元素个数",
+    "chapterId": "ch-search",
+    "tagIds": ["tag-binary", "tag-boundary"],
+    "language": "javascript",
+    "difficulty": "easy",
+    "description": "给定按非递减顺序排列的整数数组 nums 和整数 target，返回 nums 中不大于 target 的元素个数。数组长度为 0–100000，整数绝对值不超过 1000000000。请用 O(log n) 时间和 O(1) 额外空间完成。实现 countAtMost(nums, target)，不需要读写标准输入。",
+    "sampleInput": "nums = [1, 2, 2, 5], target = 2",
+    "sampleOutput": "3",
+    "referenceCode": "function countAtMost(nums, target) {\n  let left = 0;\n  let right = nums.length;\n  while (left < right) {\n    const mid = left + Math.floor((right - left) / 2);\n    if (nums[mid] <= target) left = mid + 1;\n    else right = mid;\n  }\n  return left;\n}",
+    "explanation": "寻找第一个严格大于 target 的位置，位置下标恰好等于不大于 target 的元素个数。区间使用 [left, right)，空数组返回 0，所有元素都满足时返回数组长度。不要在遇到相等元素时提前返回。",
+    "sourceType": "local",
+    "sourceRef": "C 原创题稿，AI 辅助编写与边界测试；待 B 人工交叉审核",
+    "verified": false,
+    "createdAt": "2026-12-01T08:00:00.000Z"
+  },
+  {
+    "id": "ex-c-next-greater-distance",
+    "title": "右侧首个更大元素的距离",
+    "chapterId": "ch-stack",
+    "tagIds": ["tag-stack", "tag-boundary"],
+    "language": "javascript",
+    "difficulty": "medium",
+    "description": "给定整数数组 nums，为每个位置 i 找到右侧第一个满足 nums[j] > nums[i] 的位置 j，返回距离 j-i；不存在时返回 0。相等元素不算更大。数组长度为 0–100000，整数绝对值不超过 1000000000。实现 nextGreaterDistance(nums)，要求 O(n) 时间，不修改输入数组。",
+    "sampleInput": "nums = [3, 3, 2, 5, 4]",
+    "sampleOutput": "[3, 2, 1, 0, 0]",
+    "referenceCode": "function nextGreaterDistance(nums) {\n  const answer = Array(nums.length).fill(0);\n  const stack = [];\n  for (let i = 0; i < nums.length; i++) {\n    while (stack.length && nums[i] > nums[stack[stack.length - 1]]) {\n      const previous = stack.pop();\n      answer[previous] = i - previous;\n    }\n    stack.push(i);\n  }\n  return answer;\n}",
+    "explanation": "栈保存尚未找到右侧更大元素的位置，栈中对应值保持非递增。当前值严格大于栈顶值时，当前下标就是栈顶位置的第一个答案。每个下标只入栈和出栈一次。相等时不能弹栈。",
+    "sourceType": "local",
+    "sourceRef": "C 原创题稿，AI 辅助编写与边界测试；待 B 人工交叉审核",
+    "verified": false,
+    "createdAt": "2026-12-01T08:00:00.000Z"
+  },
+  {
+    "id": "ex-c-cancel-adjacent",
+    "title": "反复消去相邻的相同字母",
+    "chapterId": "ch-stack",
+    "tagIds": ["tag-stack"],
+    "language": "javascript",
+    "difficulty": "easy",
+    "description": "给定只含小写英文字母的字符串 s，按从左到右的顺序处理字符：若当前字符与已经保留的最后一个字符相同，则消去这两个字符；否则保留当前字符。返回处理结束后的字符串。字符串长度为 0–100000。实现 cancelAdjacent(s)，要求 O(n) 时间；空字符串应返回空字符串。",
+    "sampleInput": "s = \"abbaca\"",
+    "sampleOutput": "\"ca\"",
+    "referenceCode": "function cancelAdjacent(s) {\n  const stack = [];\n  for (const character of s) {\n    if (stack.length && stack[stack.length - 1] === character) stack.pop();\n    else stack.push(character);\n  }\n  return stack.join('');\n}",
+    "explanation": "栈记录已经处理且尚未消去的字符。读取新字符时只需比较栈顶，相同就弹出，否则压入。消去后新的栈顶可与后续字符继续配对，例如 abba 最终为空。每个字符处理一次。",
+    "sourceType": "local",
+    "sourceRef": "C 原创题稿，AI 辅助编写与边界测试；待 B 人工交叉审核",
+    "verified": false,
+    "createdAt": "2026-12-01T08:00:00.000Z"
+  }
+]
