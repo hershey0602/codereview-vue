@@ -1,0 +1,41 @@
+{
+  "courses": [
+    {
+      "id": "course-ds",
+      "name": "数据结构",
+      "color": "#6156D9",
+      "createdAt": "2026-11-30T04:00:00.000Z"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch-search",
+      "courseId": "course-ds",
+      "name": "查找",
+      "createdAt": "2026-11-30T04:00:00.000Z"
+    },
+    {
+      "id": "ch-stack",
+      "courseId": "course-ds",
+      "name": "栈与队列",
+      "createdAt": "2026-11-30T04:00:00.000Z"
+    }
+  ],
+  "tags": [
+    {
+      "id": "tag-binary",
+      "name": "二分查找",
+      "createdAt": "2026-11-30T04:00:00.000Z"
+    },
+    {
+      "id": "tag-boundary",
+      "name": "边界条件",
+      "createdAt": "2026-11-30T04:00:00.000Z"
+    },
+    {
+      "id": "tag-stack",
+      "name": "栈",
+      "createdAt": "2026-11-30T04:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-01",
+  "browser": "Chrome on Windows via connected browser",
+  "url": "http://127.0.0.1:5173/",
+  "httpStatus": 200,
+  "pageChecks": ["/", "/notebook", "/review", "/practice", "/analytics", "/missing", "/notebook/new", "/notebook/q-binary-01", "/notebook/q-binary-01/edit", "/notebook/missing"],
+  "pageResult": "All observed expected h1 and development fixture banner",
+  "writePlaceholder": "Clicked 检查写接口占位; alert 真实数据层尚未接入 observed",
+  "responsiveWidths": [375, 768, 1440],
+  "responsivePages": ["/", "/notebook", "/review", "/practice", "/analytics", "/notebook/new", "/notebook/q-binary-01"],
+  "responsiveResult": "21 checks passed: document.documentElement.scrollWidth <= innerWidth",
+  "viewportReset": true,
+  "invitations": "User sent invitations; three Pending Invite entries observed; agent sent no invitations"
+}

@@ -1,0 +1,43 @@
+{
+  "node": "v24.13.0",
+  "platform": "win32",
+  "executedAt": "2026-12-01T02:13:02.267Z",
+  "results": [
+    {
+      "name": "install",
+      "command": "npm install",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "format-check",
+      "command": "npm run format:check",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "test",
+      "command": "npm run test",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "contracts",
+      "command": "npm run check:contracts",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "exitCode": 0,
+      "error": null
+    }
+  ]
+}
