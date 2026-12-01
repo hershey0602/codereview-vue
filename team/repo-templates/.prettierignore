@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+team/
+src/domain/domain-contracts.d.ts
+src/domain/contracts.d.ts
+src/domain/ports.d.ts
+package-lock.json

@@ -1,0 +1,48 @@
+/* V3.1 formal UI tokens — import once from main.js; module styles must use these. */
+:root {
+  --cr-bg: #f4f6fb;
+  --cr-surface: #fff;
+  --cr-text: #20263b;
+  --cr-muted: #68728b;
+  --cr-border: #e2e7f1;
+  --cr-primary: #6156d9;
+  --cr-primary-soft: #eeebff;
+  --cr-success: #23866c;
+  --cr-warning: #a77930;
+  --cr-danger: #be4f65;
+  --cr-ai-gradient: linear-gradient(125deg, #6654d8 0%, #a073cb 44%, #5a89cb 100%);
+  --cr-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --cr-font-code: 'SFMono-Regular', Consolas, monospace;
+  --cr-font-body: 1rem;
+  --cr-font-label: .875rem;
+  --cr-font-meta: .8125rem;
+  --cr-line-body: 1.8;
+  --cr-radius-card: 16px;
+  --cr-radius-control: 9px;
+  --cr-shadow-card: 0 3px 16px #23385508;
+  --cr-shadow-ai: 0 8px 28px #6550b340;
+  --cr-sidebar: 228px;
+  --cr-topbar: 68px;
+  --cr-content-max: 1440px;
+  --cr-gap: 24px;
+}
+@media (max-width: 767px) {
+  :root { --cr-gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+:root {
+  --cr-code-bg: #11151d;
+  --cr-code-toolbar: #191f2a;
+  --cr-code-text: #d7dfed;
+  --cr-code-keyword: #c4a0e6;
+  --cr-code-string: #b6cb98;
+  --cr-code-comment: #798697;
+  --cr-code-number: #e4b783;
+  --cr-code-function: #dfcf9d;
+  --cr-code-builtin: #89c0d2;
+  --cr-code-literal: #d7a5b5;
+  --cr-code-operator: #94bdd0;
+}

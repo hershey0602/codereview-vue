@@ -1,0 +1,123 @@
+{
+  "version": "CR-API-1.0",
+  "components": [
+    {
+      "file": "src/components/common/SyntaxCodeEditor.vue",
+      "owner": "A",
+      "props": [
+        "modelValue:string",
+        "language:Language",
+        "readonly:boolean=false",
+        "maxLength:number=20000",
+        "label:string",
+        "placeholder:string"
+      ],
+      "emits": [
+        "update:modelValue(string)",
+        "blur"
+      ]
+    },
+    {
+      "file": "src/components/editor/ImageCapture.vue",
+      "owner": "A",
+      "props": [
+        "images:Screenshot[]",
+        "mergedImage:MergedImage|null",
+        "busy:boolean",
+        "error:AppError|null"
+      ],
+      "emits": [
+        "addFiles(File[])",
+        "move({id,toIndex})",
+        "remove(id)"
+      ]
+    },
+    {
+      "file": "src/components/ai/QuestionAiAssistant.vue",
+      "owner": "C",
+      "props": [
+        "questionId:Id",
+        "enabled:boolean=true"
+      ],
+      "emits": []
+    },
+    {
+      "file": "src/components/ai/AiChatPanel.vue",
+      "owner": "C",
+      "props": [
+        "modelValue:boolean",
+        "context",
+        "messages:AiMessage[]",
+        "pending:boolean",
+        "availability",
+        "error:AppError|null"
+      ],
+      "emits": [
+        "update:modelValue(boolean)",
+        "send({text,includeCode})",
+        "cancel",
+        "retry",
+        "clear"
+      ]
+    },
+    {
+      "file": "src/components/backup/BackupDialog.vue",
+      "owner": "A",
+      "props": [
+        "modelValue:boolean",
+        "busy:boolean",
+        "preview:ImportPreview|null",
+        "error:AppError|null"
+      ],
+      "emits": [
+        "update:modelValue(boolean)",
+        "export",
+        "selectFile(File)",
+        "confirmReplace(previewId)"
+      ]
+    },
+    {
+      "file": "src/components/editor/QuestionForm.vue",
+      "owner": "B",
+      "props": [
+        "modelValue:QuestionDraft",
+        "catalog",
+        "errors:Record<string,string>",
+        "saving:boolean"
+      ],
+      "emits": [
+        "update:modelValue(QuestionDraft)",
+        "submit",
+        "cancel",
+        "createChapter",
+        "createTag"
+      ]
+    },
+    {
+      "file": "src/components/review/ReviewStatusSelector.vue",
+      "owner": "C",
+      "props": [
+        "modelValue:ReviewRating|null",
+        "disabled:boolean",
+        "pending:boolean"
+      ],
+      "emits": [
+        "update:modelValue(ReviewRating)",
+        "submit"
+      ]
+    },
+    {
+      "file": "src/components/practice/PracticeStatusSelector.vue",
+      "owner": "C",
+      "props": [
+        "modelValue:PracticeRating|null",
+        "disabled:boolean",
+        "pending:boolean"
+      ],
+      "emits": [
+        "update:modelValue(PracticeRating)",
+        "submit"
+      ]
+    }
+  ]
+}

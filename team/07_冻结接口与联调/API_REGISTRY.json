@@ -1,0 +1,234 @@
+{
+  "version": "CR-API-1.0",
+  "schemaVersion": 4,
+  "exports": [
+    {
+      "file": "src/stores/workspace.js",
+      "export": "useWorkspaceStore",
+      "owner": "D",
+      "signature": "WorkspacePort"
+    },
+    {
+      "file": "src/stores/notebook.js",
+      "export": "useNotebookStore",
+      "owner": "B",
+      "signature": "NotebookPort"
+    },
+    {
+      "file": "src/stores/review.js",
+      "export": "useReviewStore",
+      "owner": "C",
+      "signature": "ReviewPort"
+    },
+    {
+      "file": "src/stores/practice.js",
+      "export": "usePracticeStore",
+      "owner": "C",
+      "signature": "PracticePort"
+    },
+    {
+      "file": "src/stores/ai.js",
+      "export": "useAiStore",
+      "owner": "C",
+      "signature": "AiPort"
+    },
+    {
+      "file": "src/stores/ui.js",
+      "export": "useUiStore",
+      "owner": "A",
+      "signature": "notify/openDialog/closeDialog (void)"
+    },
+    {
+      "file": "src/domain/commands/notebook.js",
+      "export": "notebookCommands",
+      "owner": "B",
+      "signature": "HandlerMap: notebook.* plus directory.*"
+    },
+    {
+      "file": "src/domain/commands/review.js",
+      "export": "reviewCommands",
+      "owner": "C",
+      "signature": "HandlerMap: review.submit"
+    },
+    {
+      "file": "src/domain/commands/practice.js",
+      "export": "practiceCommands",
+      "owner": "C",
+      "signature": "HandlerMap: practice.submit"
+    },
+    {
+      "file": "src/domain/commands/import.js",
+      "export": "importCommands",
+      "owner": "D",
+      "signature": "HandlerMap: import.replace"
+    },
+    {
+      "file": "src/domain/commands/index.js",
+      "export": "commandHandlers",
+      "owner": "D",
+      "signature": "merge four maps without duplicate keys"
+    },
+    {
+      "file": "src/domain/dates.js",
+      "export": "localDay",
+      "owner": "D",
+      "signature": "(now:Date)=>Day"
+    },
+    {
+      "file": "src/domain/dates.js",
+      "export": "addCalendarDays",
+      "owner": "D",
+      "signature": "(day:Day,n:number)=>Day"
+    },
+    {
+      "file": "src/domain/reviewRules.js",
+      "export": "schedule",
+      "owner": "C",
+      "signature": "(rating:ReviewRating,today:Day)=>{mastery,nextReviewDate}"
+    },
+    {
+      "file": "src/domain/reviewRules.js",
+      "export": "buildQueue",
+      "owner": "C",
+      "signature": "(db:Database,start:ReviewStart,today:Day)=>Id[]"
+    },
+    {
+      "file": "src/domain/practiceRules.js",
+      "export": "filterExercises",
+      "owner": "C",
+      "signature": "(exercises:Exercise[],filter:ExerciseFilter)=>Exercise[]"
+    },
+    {
+      "file": "src/domain/statementParser.js",
+      "export": "parseStatement",
+      "owner": "B",
+      "signature": "ServicesPort.parseStatement"
+    },
+    {
+      "file": "src/domain/statistics.js",
+      "export": "calculateMetrics",
+      "owner": "D",
+      "signature": "ServicesPort.calculateMetrics"
+    },
+    {
+      "file": "src/domain/syntaxHighlighter.js",
+      "export": "highlightCode",
+      "owner": "A",
+      "signature": "ServicesPort.highlightCode"
+    },
+    {
+      "file": "src/domain/query/notebook.js",
+      "export": "parseNotebookQuery",
+      "owner": "B",
+      "signature": "(query,catalog)=>{filter:NotebookFilter,warnings:string[]}"
+    },
+    {
+      "file": "src/domain/query/notebook.js",
+      "export": "serializeNotebookFilter",
+      "owner": "B",
+      "signature": "(filter:NotebookFilter)=>Record<string,string>"
+    },
+    {
+      "file": "src/domain/query/session.js",
+      "export": "parseReviewQuery",
+      "owner": "C",
+      "signature": "(query,catalog)=>{start:ReviewStart,warnings:string[]}"
+    },
+    {
+      "file": "src/domain/query/session.js",
+      "export": "parsePracticeQuery",
+      "owner": "C",
+      "signature": "(query,catalog)=>{mode,tagId,chapterId,sourceQuestionId,warnings}"
+    },
+    {
+      "file": "src/domain/query/analysis.js",
+      "export": "parseAnalysisQuery",
+      "owner": "D",
+      "signature": "(query,catalog)=>{filter:AnalysisFilter,warnings:string[]}"
+    },
+    {
+      "file": "src/media/imageComposer.js",
+      "export": "readAndCompose",
+      "owner": "A",
+      "signature": "ServicesPort.readAndCompose"
+    },
+    {
+      "file": "src/media/imageComposer.js",
+      "export": "composeExisting",
+      "owner": "A",
+      "signature": "ServicesPort.composeExisting"
+    },
+    {
+      "file": "src/services/backup.js",
+      "export": "exportDb",
+      "owner": "A",
+      "signature": "ServicesPort.exportDb"
+    },
+    {
+      "file": "src/services/backup.js",
+      "export": "prepareImport",
+      "owner": "A",
+      "signature": "proxy D createImportPreview"
+    },
+    {
+      "file": "src/services/importService.js",
+      "export": "createImportPreview",
+      "owner": "D",
+      "signature": "ServicesPort.prepareImport"
+    },
+    {
+      "file": "src/services/importService.js",
+      "export": "resolveImportPreview",
+      "owner": "D",
+      "signature": "(previewId:Id,revision:number)=>Result<Database>"
+    },
+    {
+      "file": "src/services/persistence.js",
+      "export": "load",
+      "owner": "D",
+      "signature": "()=>Result<Database|null>"
+    },
+    {
+      "file": "src/services/persistence.js",
+      "export": "save",
+      "owner": "D",
+      "signature": "(db:Database,expectedRevision:number)=>Result<void>"
+    },
+    {
+      "file": "src/services/exerciseRepository.js",
+      "export": "loadLocal",
+      "owner": "D",
+      "signature": "()=>Promise<Result<Exercise[]>>"
+    },
+    {
+      "file": "src/services/aiClient.js",
+      "export": "getCapabilities",
+      "owner": "C",
+      "signature": "(signal?:AbortSignal)=>Promise<Result<{chat:boolean,generate:boolean}>>"
+    },
+    {
+      "file": "src/services/aiClient.js",
+      "export": "chat",
+      "owner": "C",
+      "signature": "(payload,signal:AbortSignal)=>Promise<Result<{requestId,answer}>>"
+    },
+    {
+      "file": "src/services/aiClient.js",
+      "export": "generate",
+      "owner": "C",
+      "signature": "(payload,signal:AbortSignal)=>Promise<Result<{requestId,exercises:Exercise[]}>>"
+    },
+    {
+      "file": "src/domain/validation.js",
+      "export": "validateDatabase",
+      "owner": "D",
+      "signature": "(unknown)=>Result<Database>"
+    },
+    {
+      "file": "src/domain/validation.js",
+      "export": "validateQuestionInput",
+      "owner": "D",
+      "signature": "(input:unknown,db:Database)=>Result<QuestionInput>"
+    }
+  ]
+}

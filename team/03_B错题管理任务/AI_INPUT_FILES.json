@@ -1,0 +1,38 @@
+{
+  "role": "B",
+  "contract": "CR-API-1.0",
+  "required_documents": [
+    "team/01_全员共同规则/全员必须遵守.md",
+    "team/01_全员共同规则/ENVIRONMENT_LOCK.md",
+    "team/06_产品UI与原型/产品PRD_V3.1.md",
+    "team/06_产品UI与原型/tokens.css",
+    "team/06_产品UI与原型/CodeReview_交互原型.html",
+    "team/07_冻结接口与联调/架构基线_V3.1.md",
+    "team/07_冻结接口与联调/执行补充契约.md",
+    "team/07_冻结接口与联调/domain-contracts.d.ts",
+    "team/07_冻结接口与联调/ports.d.ts",
+    "team/07_冻结接口与联调/API_REGISTRY.json",
+    "team/07_冻结接口与联调/FILE_OWNERSHIP.json",
+    "team/07_冻结接口与联调/fixture.schema4.json",
+    "team/07_冻结接口与联调/fixture预期.md",
+    "team/07_冻结接口与联调/CONTRACT_LOCK.json",
+    "team/07_冻结接口与联调/调用示例与交接场景.md",
+    "team/08_验收与交付/阶段验收计划.md",
+    "team/03_B错题管理任务/B_错题本详情与录入_完整任务书.md",
+    "team/07_冻结接口与联调/COMPONENT_REGISTRY.json"
+  ],
+  "required_runtime_after_bootstrap": [
+    "package.json",
+    "src/main.js",
+    "src/router/index.js",
+    "src/domain/contracts.d.ts",
+    "src/domain/ports.d.ts",
+    "src/stores/workspace.js",
+    "src/stores/notebook.js",
+    "src/domain/commands/notebook.js",
+    "src/domain/statementParser.js",
+    "src/domain/query/notebook.js"
+  ],
+  "runtime_missing_before_bootstrap": "expected only for A G0; B/C/D must use shared source not invent a project",
+  "optional_for_this_role": "none of videos/reports/final README"
+}

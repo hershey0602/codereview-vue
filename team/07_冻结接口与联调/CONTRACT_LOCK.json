@@ -1,0 +1,68 @@
+{
+  "version": "CR-API-1.0",
+  "product": "V3.1",
+  "schemaVersion": 4,
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": "team/06_产品UI与原型/CodeReview_交互原型.html",
+      "sha256": "baf2080092a5f0682a5a778c83e1ce8bee8e1b99d93d021f0b407ad48c43cdb1"
+    },
+    {
+      "path": "team/06_产品UI与原型/tokens.css",
+      "sha256": "60147a73e552f0f5090b7379b03511db3e7746a22d87dc82884e0cc10d2750bd"
+    },
+    {
+      "path": "team/06_产品UI与原型/产品PRD_V3.1.md",
+      "sha256": "7566890600ac7c52997ce46909b74e7959cc11c36589e4737bf2491a52676c3c"
+    },
+    {
+      "path": "team/07_冻结接口与联调/API_REGISTRY.json",
+      "sha256": "5565dd266c60351c05272b4d9055046f45c2d234bccf561735fec398dda03227"
+    },
+    {
+      "path": "team/07_冻结接口与联调/BOOTSTRAP_MANIFEST.json",
+      "sha256": "4ddd937e7afc755b24e7f61cfddcd157b7c3a22a6e408e33053ffa10f217ffc9"
+    },
+    {
+      "path": "team/07_冻结接口与联调/COMPONENT_REGISTRY.json",
+      "sha256": "4b7e5ced0bedbcc5d42f19bbe9a29ba9a78207a02e457751bc0d014ad6f7c6d8"
+    },
+    {
+      "path": "team/07_冻结接口与联调/FILE_OWNERSHIP.json",
+      "sha256": "bb5451ceea648f1000a407730b976c2a9deda7461d85d3a1cd1219eab24e6dbf"
+    },
+    {
+      "path": "team/07_冻结接口与联调/contracts.d.ts",
+      "sha256": "9a968f232abde4bbd45779de8eda46302a4e50334d2d9c52253845ad321464f9"
+    },
+    {
+      "path": "team/07_冻结接口与联调/domain-contracts.d.ts",
+      "sha256": "dcb2188931d8c0e8145b75275b8ece0e1560c6cad744907706634c0d93eec2d9"
+    },
+    {
+      "path": "team/07_冻结接口与联调/fixture.schema4.json",
+      "sha256": "0c613d97e0cb6ed179ab609345a4cbe7bf24b71640d0a411ccb4e3d76aa17ab4"
+    },
+    {
+      "path": "team/07_冻结接口与联调/fixture预期.md",
+      "sha256": "4141f8f73c91130e1815b873e8db4702ecb8e35f6ee03be7cbac2dea09f1bf4f"
+    },
+    {
+      "path": "team/07_冻结接口与联调/ports.d.ts",
+      "sha256": "79b9f6213fe3eea256303a0866d48ee86a53617f97a3b8b06ffedc87764c3b00"
+    },
+    {
+      "path": "team/07_冻结接口与联调/执行补充契约.md",
+      "sha256": "7609653edf1f45253314e246f69cfafb233c9f42b8341c983bd0fb2f92724d0c"
+    },
+    {
+      "path": "team/07_冻结接口与联调/架构基线_V3.1.md",
+      "sha256": "88352f8fc9d3d351cddea137542ea3baa1e154735e360365aa39af448fe66c02"
+    },
+    {
+      "path": "team/07_冻结接口与联调/调用示例与交接场景.md",
+      "sha256": "73b614b3e7fddda9de8cf127ddf986da35e80fc792147f3484bdd2c4ffbe3c54"
+    }
+  ]
+}

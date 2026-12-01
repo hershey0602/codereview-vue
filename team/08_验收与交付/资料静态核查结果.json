@@ -1,0 +1,571 @@
+{
+  "kind": "task-package-static-validation",
+  "checks": [
+    {
+      "check": "AI path team/00_队长从这里开始/03_第一步给Codex的完整指令.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/01_全员共同规则/全员必须遵守.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/01_全员共同规则/ENVIRONMENT_LOCK.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/06_产品UI与原型/产品PRD_V3.1.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/06_产品UI与原型/tokens.css",
+      "passed": true
+    },
+    {
+      "check": "AI path team/06_产品UI与原型/CodeReview_交互原型.html",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/架构基线_V3.1.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/执行补充契约.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/domain-contracts.d.ts",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/ports.d.ts",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/API_REGISTRY.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/FILE_OWNERSHIP.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/fixture.schema4.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/fixture预期.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/CONTRACT_LOCK.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/调用示例与交接场景.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/08_验收与交付/阶段验收计划.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/02_A首页与工程任务/A_学习总览与公共工程_完整任务书.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/COMPONENT_REGISTRY.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/01_全员共同规则/全员必须遵守.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/01_全员共同规则/ENVIRONMENT_LOCK.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/06_产品UI与原型/产品PRD_V3.1.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/06_产品UI与原型/tokens.css",
+      "passed": true
+    },
+    {
+      "check": "AI path team/06_产品UI与原型/CodeReview_交互原型.html",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/架构基线_V3.1.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/执行补充契约.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/domain-contracts.d.ts",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/ports.d.ts",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/API_REGISTRY.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/FILE_OWNERSHIP.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/fixture.schema4.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/fixture预期.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/CONTRACT_LOCK.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/调用示例与交接场景.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/08_验收与交付/阶段验收计划.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/05_D数据分析任务/D_共享数据学习分析与接口服务_完整任务书.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/COMPONENT_REGISTRY.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/01_全员共同规则/全员必须遵守.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/01_全员共同规则/ENVIRONMENT_LOCK.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/06_产品UI与原型/产品PRD_V3.1.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/06_产品UI与原型/tokens.css",
+      "passed": true
+    },
+    {
+      "check": "AI path team/06_产品UI与原型/CodeReview_交互原型.html",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/架构基线_V3.1.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/执行补充契约.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/domain-contracts.d.ts",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/ports.d.ts",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/API_REGISTRY.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/FILE_OWNERSHIP.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/fixture.schema4.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/fixture预期.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/CONTRACT_LOCK.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/调用示例与交接场景.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/08_验收与交付/阶段验收计划.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/03_B错题管理任务/B_错题本详情与录入_完整任务书.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/COMPONENT_REGISTRY.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/01_全员共同规则/全员必须遵守.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/01_全员共同规则/ENVIRONMENT_LOCK.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/06_产品UI与原型/产品PRD_V3.1.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/06_产品UI与原型/tokens.css",
+      "passed": true
+    },
+    {
+      "check": "AI path team/06_产品UI与原型/CodeReview_交互原型.html",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/架构基线_V3.1.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/执行补充契约.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/domain-contracts.d.ts",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/ports.d.ts",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/API_REGISTRY.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/FILE_OWNERSHIP.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/fixture.schema4.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/fixture预期.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/CONTRACT_LOCK.json",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/调用示例与交接场景.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/08_验收与交付/阶段验收计划.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/04_C复习训练任务/C_开始复习强化训练与AI界面_完整任务书.md",
+      "passed": true
+    },
+    {
+      "check": "AI path team/07_冻结接口与联调/COMPONENT_REGISTRY.json",
+      "passed": true
+    },
+    {
+      "check": "lock team/06_产品UI与原型/CodeReview_交互原型.html",
+      "passed": true
+    },
+    {
+      "check": "lock team/06_产品UI与原型/tokens.css",
+      "passed": true
+    },
+    {
+      "check": "lock team/06_产品UI与原型/产品PRD_V3.1.md",
+      "passed": true
+    },
+    {
+      "check": "lock team/07_冻结接口与联调/API_REGISTRY.json",
+      "passed": true
+    },
+    {
+      "check": "lock team/07_冻结接口与联调/BOOTSTRAP_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "check": "lock team/07_冻结接口与联调/COMPONENT_REGISTRY.json",
+      "passed": true
+    },
+    {
+      "check": "lock team/07_冻结接口与联调/FILE_OWNERSHIP.json",
+      "passed": true
+    },
+    {
+      "check": "lock team/07_冻结接口与联调/contracts.d.ts",
+      "passed": true
+    },
+    {
+      "check": "lock team/07_冻结接口与联调/domain-contracts.d.ts",
+      "passed": true
+    },
+    {
+      "check": "lock team/07_冻结接口与联调/fixture.schema4.json",
+      "passed": true
+    },
+    {
+      "check": "lock team/07_冻结接口与联调/fixture预期.md",
+      "passed": true
+    },
+    {
+      "check": "lock team/07_冻结接口与联调/ports.d.ts",
+      "passed": true
+    },
+    {
+      "check": "lock team/07_冻结接口与联调/执行补充契约.md",
+      "passed": true
+    },
+    {
+      "check": "lock team/07_冻结接口与联调/架构基线_V3.1.md",
+      "passed": true
+    },
+    {
+      "check": "lock team/07_冻结接口与联调/调用示例与交接场景.md",
+      "passed": true
+    },
+    {
+      "check": "owner src/stores/workspace.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/stores/notebook.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/stores/review.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/stores/practice.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/stores/ai.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/stores/ui.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/commands/notebook.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/commands/review.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/commands/practice.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/commands/import.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/commands/index.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/dates.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/dates.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/reviewRules.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/reviewRules.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/practiceRules.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/statementParser.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/statistics.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/syntaxHighlighter.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/query/notebook.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/query/notebook.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/query/session.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/query/session.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/query/analysis.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/media/imageComposer.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/media/imageComposer.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/services/backup.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/services/backup.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/services/importService.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/services/importService.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/services/persistence.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/services/persistence.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/services/exerciseRepository.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/services/aiClient.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/services/aiClient.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/services/aiClient.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/validation.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/domain/validation.js",
+      "passed": true
+    },
+    {
+      "check": "owner src/components/common/SyntaxCodeEditor.vue",
+      "passed": true
+    },
+    {
+      "check": "owner src/components/editor/ImageCapture.vue",
+      "passed": true
+    },
+    {
+      "check": "owner src/components/ai/QuestionAiAssistant.vue",
+      "passed": true
+    },
+    {
+      "check": "owner src/components/ai/AiChatPanel.vue",
+      "passed": true
+    },
+    {
+      "check": "owner src/components/backup/BackupDialog.vue",
+      "passed": true
+    },
+    {
+      "check": "owner src/components/editor/QuestionForm.vue",
+      "passed": true
+    },
+    {
+      "check": "owner src/components/review/ReviewStatusSelector.vue",
+      "passed": true
+    },
+    {
+      "check": "owner src/components/practice/PracticeStatusSelector.vue",
+      "passed": true
+    },
+    {
+      "check": "registry exports unique",
+      "passed": true
+    },
+    {
+      "check": "fixture schema4",
+      "passed": true
+    },
+    {
+      "check": "fixture single note",
+      "passed": true
+    },
+    {
+      "check": "checker accepts synthetically complete named exports",
+      "passed": true
+    },
+    {
+      "check": "checker rejects missing export",
+      "passed": true
+    },
+    {
+      "check": "checker rejects altered frozen source",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "limits": [
+    "No real Vue project generated or compiled in this task",
+    "Synthetic checker fixture validates guard behavior, not business methods",
+    "No teammate environment, repository, PR or browser tests performed"
+  ]
+}

@@ -1,0 +1,61 @@
+﻿ID,要求,主责,验收对应,实际状态
+COURSE01,Vue3+Vite+JS，实际组件化,A,A-T01/A-T10,未执行
+COURSE02,至少3主页面/视图,A,G2-E11,未执行
+COURSE03,至少5有意义Vue组件,A,四人组件与Props检查,未执行
+COURSE04,Vue Router切换/刷新,A,A-T02,未执行
+COURSE05,至少一个表单+校验,B,B-T01/B-T02,未执行
+COURSE06,列表处理,B,B-T06,未执行
+COURSE07,搜索/筛选/排序至少2项,B,B-T06,未执行
+COURSE08,Pinia共享状态,D,E01/E03/E05,未执行
+COURSE09,持久化或Mock；本项目要求真实持久化,D,D-T01/D-T02,未执行
+COURSE10,桌面与手机响应式,A,E10,未执行
+COURSE11,Git/个人贡献,A,四人PR与真实SHA,未执行
+COURSE12,ESLint/Prettier,A,E11,未执行
+COURSE13,npm install/dev/build,A,E11,未执行
+COURSE14,阶段3页+1流程+演示,A,E01/E03及教师实际阶段验收,未执行
+COURSE15,视频/报告/最终README,A,本轮排除，仅后续提交时提醒,未执行
+A01,工程与环境：根目录Vue3 JS Composition API、Vite、Router、Pinia；ESLint/Prettier/Vitest；真实锁文件、.nvmrc；无AI时npm三命令成功。,A,本人任务书及验收表,未执行
+A02,G0公共壳：按G0手册建立8个View具名路由/准确export/占位门面；发布parallel-ready-v1；公共工程验收后发布parallel-ready-v1，全员同时进入G1。,A,本人任务书及验收表,未执行
+A03,导航与布局：固定5菜单、面包屑、页面标题、404、手机抽屉；新建路由先于动态ID；无效query反馈。,A,本人任务书及验收表,未执行
+A04,总览知识地图：所有课程章节/标签与引用题数；搜索章节名/课程名、标签名、题名分组；点目录或标签带ID到列表。,A,本人任务书及验收表,未执行
+A05,总览真实指标：用D calculateMetrics读取错题总数、今日/逾期、训练自评比例；用C规则构造待复习；近7天复习日志和近期题、弱标签建议。,A,本人任务书及验收表,未执行
+A06,深色代码编辑器：JS/Python/Java/C++词法着色，other纯文本；同步滚动、Tab、光标、选区、输入法；readonly展示；20k上限。,A,本人任务书及验收表,未执行
+A07,截图与拼接：File/剪贴板/拖拽，顺序、上/下移、移除、等比统一宽度纵拼、压缩与限额、AbortSignal与旧任务取消。,A,本人任务书及验收表,未执行
+A08,备份界面和导出：用D预览服务展示计数/版本/警告，确认覆盖；exportDb生成JSON Blob；错误留窗口；成功统一提示。,A,本人任务书及验收表,未执行
+A09,公共视觉与适配：唯一token/按钮/卡片/输入/焦点；375/768/1440检查；代码区内部横滚；底部保存栏不挡内容。,A,本人任务书及验收表,未执行
+A10,集成和工程交付：持续PR/CI与冲突审查，G2在main走完整链路，记录真实SHA/命令/错误；服务器部署仅有权限时执行。,A,本人任务书及验收表,未执行
+B01,列表与搜索：课程章节树、全部/收藏、标题/题面/笔记/标签/目录搜索；章节/标签/状态与排序，空库/无匹配分开。,B,本人任务书及验收表,未执行
+B02,目录与标签：课程创建/重命名/空课删除；章节创建/重命名/空章删除；标签创建/重命名/引用时禁止删除；大小写去重。,B,本人任务书及验收表,未执行
+B03,独立录入页：/notebook/new及/:id/edit共用QuestionEditorView；title/chapterId必填、文字或截图至少其一，标签0–10。,B,本人任务书及验收表,未执行
+B04,题面自动分段：原始placeholder仅“支持整段粘贴自动识别”；支持中英/括号/编号/CRLF样例标题；原文和人工修正都保留。,B,本人任务书及验收表,未执行
+B05,深色代码与单笔记：接A公共SyntaxCodeEditor，分别绑定wrongCode/referenceCode；复盘仅note≤10000字。,B,本人任务书及验收表,未执行
+B06,截图接入与草稿：接A ImageCapture，父组件调readAndCompose/composeExisting，用任务token和AbortSignal更新draft。,B,本人任务书及验收表,未执行
+B07,保存与编辑：create/update动作通过workspace.execute及本人命令；校验失败定位字段，成功再跳；编辑保留mastery/日期与createdAt。,B,本人任务书及验收表,未执行
+B08,详情与删除：完整题面/样例/拼图/代码/单笔记/日志；收藏、复习/训练、编辑/删除；接入C QuestionAiAssistant。删除复习日志且断开训练源关联。,B,本人任务书及验收表,未执行
+B09,跨页传参：复习single带questionId；训练tag首标签或chapter回退、带sourceQuestionId；筛选序列化/解析白名单。,B,本人任务书及验收表,未执行
+B10,CRUD纯处理器：具名notebookCommands实现4个notebook命令及3个directory命令；只改D传入草案，准确Result/data/changedIds。,B,本人任务书及验收表,未执行
+B11,可用性与交付：dirty离开/取消/浏览器刷新提示，错误焦点，手机布局；测试与3道编程题，提供调用与文件清单。,B,本人任务书及验收表,未执行
+C01,复习入口队列：due/free/single三模式、可过滤课程；due非mastered且日期≤今天；free最多20，可用户主动选已掌握。,C,本人任务书及验收表,未执行
+C02,重新作答：使用A深色SyntaxCodeEditor输入code，1–20000字；参考代码与笔记默认隐藏，非空才揭晓。,C,本人任务书及验收表,未执行
+C03,提交状态与调度：forgot→weak/+1；uncertain→learning/+3；mastered→mastered/null；更新题与ReviewLog一次保存。,C,本人任务书及验收表,未执行
+C04,会话与重复提交：冻结ID队列；题被删除跳过，已提交结果保留；未提交退出确认；pending按钮锁和持久日志幂等。,C,本人任务书及验收表,未执行
+C05,训练查找：只按标签查找/按章节查找/AI出题。前两种使用同一D题库；标签OR、题名搜索AND、章归课明确。,C,本人任务书及验收表,未执行
+C06,训练作答与自评：新attemptId，必填代码→揭晓reference→选needs_work/partial/understood→提交状态→结果。,C,本人任务书及验收表,未执行
+C07,训练快照：提交完整Exercise快照、源题可空、标签/章节/课程快照；同attempt只一条，主动重练新attempt。,C,本人任务书及验收表,未执行
+C08,AI浮钮和对话：详情/复习挂同一渐变公共AI组件；面板有题目卡、建议问题、消息、输入、发送/取消/重试/关闭；按questionId隔离。,C,本人任务书及验收表,未执行
+C09,AI出题前端：1–3题、1–3标签、语言难度、same/advanced方向；发送告知/代码默认不传；结构校验和取消超时/限流提示。,C,本人任务书及验收表,未执行
+C10,前端AI客户端：getCapabilities/chat/generate准确导出，AbortSignal，400/401/429/503/504映射Result；历史/输入长度限制。,C,本人任务书及验收表,未执行
+C11,导入和跨页：watch workspace.importEpoch，恢复后清复习/训练/AI临时会话；切页面不串题；来源ID失效友好提示。,C,本人任务书及验收表,未执行
+C12,命令与测试：reviewCommands/practiceCommands、reviewRules/practiceRules、会话stores；日期/幂等/纯编程题/未配置AI测试。,C,本人任务书及验收表,未执行
+D01,公共模型与校验：维护schema4 domain/contracts与constants，长度/枚举/唯一ID/引用/日期/mastered=null/图片/日志幂等；补充端口必须经A和消费者确认。,D,本人任务书及验收表,未执行
+D02,初始化与存储：唯一key codereview.db.v4；空库选择、真实载入、损坏保留/恢复、写失败回滚、revision与storage事件。,D,本人任务书及验收表,未执行
+D03,execute协调：分发B/C/D纯处理器，深拷贝草案、校验、revision+1、setItem成功再发布；command缓存/持久日志查重。,D,本人任务书及验收表,未执行
+D04,并行数据交接：在G1并行阶段优先完成workspace/存储；B/C处理器暂未完成时用tests内fake验证协议，持续小PR接上真实处理器。,D,本人任务书及验收表,未执行
+D05,导入预览与迁移：≤5MiB JSON、schema1原型/schema3→4适配与明确排除旧选择题，预览计数警告/10分钟过期；note合并不截断。,D,本人任务书及验收表,未执行
+D06,恢复原子替换：workspace.replaceFromImport(previewId)，内部解已校验数据、替换、importEpoch+1，失败旧库不变。,D,本人任务书及验收表,未执行
+D07,题库读取：从四成员JSON按统一Exercise schema加载、ID去重、tag/chapter引用验证，SourceType local/ai，AI未核验。,D,本人任务书及验收表,未执行
+D08,统计口径：当前题/今日/逾期、复习/训练次数、自评比例、掌握与标签题目分布、趋势/弱标签；纯calculateMetrics供A和P06。,D,本人任务书及验收表,未执行
+D09,分析页面：课程时间筛选、图表/文字表、零分母、数据追溯/点击跳转、P1热力图；响应式与可访问性。,D,本人任务书及验收表,未执行
+D10,AI后端条件性：与C冻结capabilities/chat/exercises HTTP；服务端密钥、真正鉴权、限流/并发/额度、固定上游、大小超时/JSON校验。,D,本人任务书及验收表,未执行
+D11,数据测试与坏数据：事务失败、stale revision、重复attempt/session、坏JSON/图片、快照历史、时区边界、schema迁移。,D,本人任务书及验收表,未执行
+D12,联调与交付：给A/B/C实际接口数据示例、可复现fixture/注入时钟、错误码；3道编程题；交分支与真实证据。,D,本人任务书及验收表,未执行

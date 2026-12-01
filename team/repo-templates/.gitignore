@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+.vite/
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
+playwright-report/
+test-results/
+private-data/
+user-backups/
+# Keep tracked JSON fixtures, exercise data and team documents.

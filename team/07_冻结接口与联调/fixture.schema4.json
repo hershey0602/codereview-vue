@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 4,
+  "revision": 0,
+  "courses": [
+    {
+      "id": "course-ds",
+      "name": "数据结构",
+      "color": "#6156D9",
+      "createdAt": "2026-11-30T04:00:00.000Z"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch-search",
+      "courseId": "course-ds",
+      "name": "查找",
+      "createdAt": "2026-11-30T04:00:00.000Z"
+    },
+    {
+      "id": "ch-stack",
+      "courseId": "course-ds",
+      "name": "栈与队列",
+      "createdAt": "2026-11-30T04:00:00.000Z"
+    }
+  ],
+  "tags": [
+    {
+      "id": "tag-binary",
+      "name": "二分查找",
+      "createdAt": "2026-11-30T04:00:00.000Z"
+    },
+    {
+      "id": "tag-boundary",
+      "name": "边界条件",
+      "createdAt": "2026-11-30T04:00:00.000Z"
+    },
+    {
+      "id": "tag-stack",
+      "name": "栈",
+      "createdAt": "2026-11-30T04:00:00.000Z"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-binary-01",
+      "title": "二分查找边界更新遗漏",
+      "chapterId": "ch-search",
+      "tagIds": [
+        "tag-binary",
+        "tag-boundary"
+      ],
+      "language": "javascript",
+      "difficulty": "medium",
+      "rawStatement": "",
+      "description": "在升序数组中查找目标，返回下标，不存在返回 -1。",
+      "sampleInput": "nums=[1,3,5], target=3",
+      "sampleOutput": "1",
+      "images": [],
+      "mergedImage": null,
+      "wrongCode": "left = mid;",
+      "referenceCode": "left = mid + 1;",
+      "note": "区间没有缩小。\n\n来源：联调fixture，不是真实用户记录\n\n原错误类型：boundary",
+      "favorite": true,
+      "mastery": "weak",
+      "nextReviewDate": "2026-12-02",
+      "createdAt": "2026-11-30T04:00:00.000Z",
+      "updatedAt": "2026-11-30T04:00:00.000Z"
+    },
+    {
+      "id": "q-stack-01",
+      "title": "栈括号匹配遗漏空栈判断",
+      "chapterId": "ch-stack",
+      "tagIds": [
+        "tag-stack"
+      ],
+      "language": "javascript",
+      "difficulty": "medium",
+      "rawStatement": "",
+      "description": "判断括号字符串是否合法，空字符串也需要正确处理。",
+      "sampleInput": "s=\"([])\"",
+      "sampleOutput": "true",
+      "images": [],
+      "mergedImage": null,
+      "wrongCode": "stack.pop();",
+      "referenceCode": "if (stack.length === 0) return false;",
+      "note": "来源：联调fixture，不是真实用户记录\n\n原错误类型：boundary",
+      "favorite": false,
+      "mastery": "learning",
+      "nextReviewDate": "2026-12-01",
+      "createdAt": "2026-11-30T04:00:00.000Z",
+      "updatedAt": "2026-11-30T04:00:00.000Z"
+    },
+    {
+      "id": "q-mastered-01",
+      "title": "闭区间查找结束条件",
+      "chapterId": "ch-search",
+      "tagIds": [
+        "tag-binary"
+      ],
+      "language": "javascript",
+      "difficulty": "medium",
+      "rawStatement": "",
+      "description": "在升序数组中查找目标，返回下标，不存在返回 -1。",
+      "sampleInput": "nums=[1,3,5], target=3",
+      "sampleOutput": "1",
+      "images": [],
+      "mergedImage": null,
+      "wrongCode": "left = mid;",
+      "referenceCode": "left = mid + 1;",
+      "note": "区间没有缩小。\n\n来源：联调fixture，不是真实用户记录\n\n原错误类型：boundary",
+      "favorite": false,
+      "mastery": "mastered",
+      "nextReviewDate": null,
+      "createdAt": "2026-11-30T04:00:00.000Z",
+      "updatedAt": "2026-11-30T04:00:00.000Z"
+    }
+  ],
+  "reviewLogs": [
+    {
+      "id": "review-01",
+      "sessionId": "review-session-01",
+      "questionId": "q-stack-01",
+      "reviewedAt": "2026-11-28T04:00:00.000Z",
+      "rating": "uncertain",
+      "answerCode": "function isValid(s) { return s.length === 0; }",
+      "nextReviewDate": "2026-12-01",
+      "tagIdsSnapshot": [
+        "tag-stack"
+      ],
+      "chapterIdSnapshot": "ch-stack",
+      "courseIdSnapshot": "course-ds",
+      "questionTitleSnapshot": "栈括号匹配遗漏空栈判断"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-binary-first",
+      "title": "二分查找：返回第一次出现的位置",
+      "chapterId": "ch-search",
+      "tagIds": [
+        "tag-binary",
+        "tag-boundary"
+      ],
+      "language": "javascript",
+      "difficulty": "medium",
+      "description": "给定升序数组和目标值，返回第一次出现的位置，找不到返回 -1。",
+      "sampleInput": "nums=[1,2,2,5], target=2",
+      "sampleOutput": "1",
+      "referenceCode": "function firstIndex(nums, target) {\n  let left=0, right=nums.length-1, answer=-1;\n  while (left<=right) {\n    const mid=Math.floor((left+right)/2);\n    if(nums[mid]>=target) {\n      if(nums[mid]===target) answer=mid;\n      right=mid-1;\n    } else left=mid+1;\n  }\n  return answer;\n}",
+      "explanation": "找到目标仍向左缩小区间。此fixture标记未核验，不能称标准题库。",
+      "sourceType": "local",
+      "sourceRef": "AI辅助编写的联调示例，待人工核验",
+      "verified": false,
+      "createdAt": "2026-11-30T04:00:00.000Z"
+    }
+  ],
+  "practiceLogs": [
+    {
+      "id": "practice-01",
+      "attemptId": "attempt-01",
+      "sessionId": "practice-session-01",
+      "exerciseId": "ex-binary-first",
+      "sourceQuestionId": "q-binary-01",
+      "submittedCode": "function firstIndex(nums, target) {\n  let left=0, right=nums.length-1, answer=-1;\n  while (left<=right) {\n    const mid=Math.floor((left+right)/2);\n    if(nums[mid]>=target) {\n      if(nums[mid]===target) answer=mid;\n      right=mid-1;\n    } else left=mid+1;\n  }\n  return answer;\n}",
+      "selfRating": "needs_work",
+      "isCorrect": null,
+      "answeredAt": "2026-12-02T02:00:00.000Z",
+      "tagIdsSnapshot": [
+        "tag-binary",
+        "tag-boundary"
+      ],
+      "chapterIdSnapshot": "ch-search",
+      "courseIdSnapshot": "course-ds",
+      "exerciseSnapshot": {
+        "id": "ex-binary-first",
+        "title": "二分查找：返回第一次出现的位置",
+        "chapterId": "ch-search",
+        "tagIds": [
+          "tag-binary",
+          "tag-boundary"
+        ],
+        "language": "javascript",
+        "difficulty": "medium",
+        "description": "给定升序数组和目标值，返回第一次出现的位置，找不到返回 -1。",
+        "sampleInput": "nums=[1,2,2,5], target=2",
+        "sampleOutput": "1",
+        "referenceCode": "function firstIndex(nums, target) {\n  let left=0, right=nums.length-1, answer=-1;\n  while (left<=right) {\n    const mid=Math.floor((left+right)/2);\n    if(nums[mid]>=target) {\n      if(nums[mid]===target) answer=mid;\n      right=mid-1;\n    } else left=mid+1;\n  }\n  return answer;\n}",
+        "explanation": "找到目标仍向左缩小区间。此fixture标记未核验，不能称标准题库。",
+        "sourceType": "local",
+        "sourceRef": "AI辅助编写的联调示例，待人工核验",
+        "verified": false,
+        "createdAt": "2026-11-30T04:00:00.000Z"
+      }
+    },
+    {
+      "id": "practice-02",
+      "attemptId": "attempt-02",
+      "sessionId": "practice-session-01",
+      "exerciseId": "ex-binary-first",
+      "sourceQuestionId": "q-binary-01",
+      "submittedCode": "function firstIndex(nums, target) {\n  let left=0, right=nums.length-1, answer=-1;\n  while (left<=right) {\n    const mid=Math.floor((left+right)/2);\n    if(nums[mid]>=target) {\n      if(nums[mid]===target) answer=mid;\n      right=mid-1;\n    } else left=mid+1;\n  }\n  return answer;\n}",
+      "selfRating": "understood",
+      "isCorrect": null,
+      "answeredAt": "2026-12-02T03:00:00.000Z",
+      "tagIdsSnapshot": [
+        "tag-binary",
+        "tag-boundary"
+      ],
+      "chapterIdSnapshot": "ch-search",
+      "courseIdSnapshot": "course-ds",
+      "exerciseSnapshot": {
+        "id": "ex-binary-first",
+        "title": "二分查找：返回第一次出现的位置",
+        "chapterId": "ch-search",
+        "tagIds": [
+          "tag-binary",
+          "tag-boundary"
+        ],
+        "language": "javascript",
+        "difficulty": "medium",
+        "description": "给定升序数组和目标值，返回第一次出现的位置，找不到返回 -1。",
+        "sampleInput": "nums=[1,2,2,5], target=2",
+        "sampleOutput": "1",
+        "referenceCode": "function firstIndex(nums, target) {\n  let left=0, right=nums.length-1, answer=-1;\n  while (left<=right) {\n    const mid=Math.floor((left+right)/2);\n    if(nums[mid]>=target) {\n      if(nums[mid]===target) answer=mid;\n      right=mid-1;\n    } else left=mid+1;\n  }\n  return answer;\n}",
+        "explanation": "找到目标仍向左缩小区间。此fixture标记未核验，不能称标准题库。",
+        "sourceType": "local",
+        "sourceRef": "AI辅助编写的联调示例，待人工核验",
+        "verified": false,
+        "createdAt": "2026-11-30T04:00:00.000Z"
+      }
+    },
+    {
+      "id": "practice-03",
+      "attemptId": "attempt-03",
+      "sessionId": "practice-session-01",
+      "exerciseId": "ex-binary-first",
+      "sourceQuestionId": "q-binary-01",
+      "submittedCode": "function firstIndex(nums, target) {\n  let left=0, right=nums.length-1, answer=-1;\n  while (left<=right) {\n    const mid=Math.floor((left+right)/2);\n    if(nums[mid]>=target) {\n      if(nums[mid]===target) answer=mid;\n      right=mid-1;\n    } else left=mid+1;\n  }\n  return answer;\n}",
+      "selfRating": "understood",
+      "isCorrect": null,
+      "answeredAt": "2026-12-02T04:00:00.000Z",
+      "tagIdsSnapshot": [
+        "tag-binary",
+        "tag-boundary"
+      ],
+      "chapterIdSnapshot": "ch-search",
+      "courseIdSnapshot": "course-ds",
+      "exerciseSnapshot": {
+        "id": "ex-binary-first",
+        "title": "二分查找：返回第一次出现的位置",
+        "chapterId": "ch-search",
+        "tagIds": [
+          "tag-binary",
+          "tag-boundary"
+        ],
+        "language": "javascript",
+        "difficulty": "medium",
+        "description": "给定升序数组和目标值，返回第一次出现的位置，找不到返回 -1。",
+        "sampleInput": "nums=[1,2,2,5], target=2",
+        "sampleOutput": "1",
+        "referenceCode": "function firstIndex(nums, target) {\n  let left=0, right=nums.length-1, answer=-1;\n  while (left<=right) {\n    const mid=Math.floor((left+right)/2);\n    if(nums[mid]>=target) {\n      if(nums[mid]===target) answer=mid;\n      right=mid-1;\n    } else left=mid+1;\n  }\n  return answer;\n}",
+        "explanation": "找到目标仍向左缩小区间。此fixture标记未核验，不能称标准题库。",
+        "sourceType": "local",
+        "sourceRef": "AI辅助编写的联调示例，待人工核验",
+        "verified": false,
+        "createdAt": "2026-11-30T04:00:00.000Z"
+      }
+    }
+  ],
+  "settings": {
+    "initialized": true,
+    "mode": "demo"
+  }
+}

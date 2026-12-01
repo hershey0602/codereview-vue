@@ -1,0 +1,40 @@
+{
+  "role": "A",
+  "contract": "CR-API-1.0",
+  "required_documents": [
+    "team/00_队长从这里开始/03_第一步给Codex的完整指令.md",
+    "team/01_全员共同规则/全员必须遵守.md",
+    "team/01_全员共同规则/ENVIRONMENT_LOCK.md",
+    "team/06_产品UI与原型/产品PRD_V3.1.md",
+    "team/06_产品UI与原型/tokens.css",
+    "team/06_产品UI与原型/CodeReview_交互原型.html",
+    "team/07_冻结接口与联调/架构基线_V3.1.md",
+    "team/07_冻结接口与联调/执行补充契约.md",
+    "team/07_冻结接口与联调/domain-contracts.d.ts",
+    "team/07_冻结接口与联调/ports.d.ts",
+    "team/07_冻结接口与联调/API_REGISTRY.json",
+    "team/07_冻结接口与联调/FILE_OWNERSHIP.json",
+    "team/07_冻结接口与联调/fixture.schema4.json",
+    "team/07_冻结接口与联调/fixture预期.md",
+    "team/07_冻结接口与联调/CONTRACT_LOCK.json",
+    "team/07_冻结接口与联调/调用示例与交接场景.md",
+    "team/08_验收与交付/阶段验收计划.md",
+    "team/02_A首页与工程任务/A_学习总览与公共工程_完整任务书.md",
+    "team/07_冻结接口与联调/COMPONENT_REGISTRY.json"
+  ],
+  "required_runtime_after_bootstrap": [
+    "package.json",
+    "src/main.js",
+    "src/router/index.js",
+    "src/domain/contracts.d.ts",
+    "src/domain/ports.d.ts",
+    "src/stores/workspace.js",
+    "src/stores/ui.js",
+    "src/domain/syntaxHighlighter.js",
+    "src/media/imageComposer.js",
+    "src/services/backup.js"
+  ],
+  "runtime_missing_before_bootstrap": "expected only for A G0; B/C/D must use shared source not invent a project",
+  "optional_for_this_role": "none of videos/reports/final README",
+  "preparation_prompt": "team/00_队长从这里开始/03_第一步给Codex的完整指令.md"
+}
