@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-01",
+  "baseCommit": "fcc967d86b2bfc5b84ab896b69c9499be4cd5298",
+  "browser": "Chrome",
+  "searchSequence": [
+    {"action":"Click search once, then press a", "value":"a", "hash":"#/?q=a", "focus":"搜索章节、标签或题目名称"},
+    {"action":"Press b without refocusing", "value":"ab", "hash":"#/?q=ab", "focus":"搜索章节、标签或题目名称"},
+    {"action":"Click 我的错题本", "hash":"#/notebook", "focusTag":"H1", "focusText":"我的错题本"}
+  ],
+  "backupComponent": {
+    "page":"http://127.0.0.1:5173/tests/a/browser-harness.html",
+    "fixturePreviewId":"test-preview-A",
+    "fileName":"B-oversized.json",
+    "fileSize":5242881,
+    "event":"File/DataTransfer assigned to native file input, DOM change dispatched by test page",
+    "result":"PASS：超限文件选择事件已到达父组件，旧预览确认按钮已移除",
+    "consoleErrors":[],
+    "scope":"Isolated BackupDialog; actual AppLayout validation and stale-ID rejection covered by automated integration regression. No D import or storage success claimed."
+  },
+  "osFileChooser":"Not completed: browser extension requires file-URL permission. Browser permissions unchanged."
+}

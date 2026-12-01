@@ -1,9 +1,10 @@
 <script setup>
 // Test-only UI. It is not a production route and contains no storage fake.
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 import SyntaxCodeEditor from '../../src/components/common/SyntaxCodeEditor.vue'
 import ImageCapture from '../../src/components/editor/ImageCapture.vue'
 import BaseDialog from '../../src/components/common/BaseDialog.vue'
+import BackupDialog from '../../src/components/backup/BackupDialog.vue'
 import {
   IMAGE_OPTIONS,
   readAndCompose,
@@ -19,6 +20,57 @@ const code = ref(
   error = ref(null),
   dialogOpen = ref(false),
   results = ref([])
+const backupOpen = ref(false),
+  backupPreview = ref(null),
+  selectedBackup = ref(''),
+  backupFixture = ref(),
+  backupResult = ref('')
+function showBackupPreview() {
+  backupPreview.value = {
+    previewId: 'test-preview-A',
+    expectedRevision: 0,
+    schemaVersion: 4,
+    counts: {
+      courses: 0,
+      chapters: 0,
+      tags: 0,
+      questions: 0,
+      reviewLogs: 0,
+      exercises: 0,
+      practiceLogs: 0,
+    },
+    warnings: [],
+    excludedLegacyRecords: [],
+  }
+  selectedBackup.value = ''
+  backupOpen.value = true
+}
+function selectBackup(file) {
+  selectedBackup.value = file.name
+  backupPreview.value = null
+}
+async function runBackupRegression() {
+  showBackupPreview()
+  await nextTick()
+  const hadPreview =
+    backupFixture.value.textContent.includes('确认覆盖当前数据')
+  const picker = backupFixture.value.querySelector('input[type=file]')
+  const transfer = new DataTransfer()
+  transfer.items.add(
+    new File([new Uint8Array(5 * 1024 * 1024 + 1)], 'B-oversized.json', {
+      type: 'application/json',
+    }),
+  )
+  picker.files = transfer.files
+  picker.dispatchEvent(new Event('change', { bubbles: true }))
+  await nextTick()
+  const cleared = !backupFixture.value.textContent.includes('确认覆盖当前数据')
+  backupResult.value =
+    hadPreview && cleared && selectedBackup.value === 'B-oversized.json'
+      ? 'PASS：超限文件选择事件已到达父组件，旧预览确认按钮已移除'
+      : 'FAIL：旧预览未失效'
+  backupOpen.value = false
+}
 let controller,
   task = 0
 async function editImages(action) {
@@ -211,6 +263,22 @@ async function run() {
         @add-files="add"
         @move="reorder"
         @remove="remove"
+      />
+    </section>
+    <section ref="backupFixture" class="card">
+      <p>备份组件隔离回归：预览为测试夹具；不调用导入服务或写库。</p>
+      <button type="button" class="btn" @click="runBackupRegression">
+        运行超限文件选择回归
+      </button>
+      <output id="backup-regression-result">{{ backupResult }}</output>
+      <button type="button" class="btn" @click="showBackupPreview">
+        打开备份预览回归测试
+      </button>
+      <output id="selected-backup">{{ selectedBackup }}</output>
+      <BackupDialog
+        v-model="backupOpen"
+        :preview="backupPreview"
+        @select-file="selectBackup"
       />
     </section>
     <button type="button" class="btn" @click="dialogOpen = true">

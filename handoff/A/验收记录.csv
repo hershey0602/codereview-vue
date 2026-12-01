@@ -9,3 +9,5 @@ A-T07,Vitest与真实ChromeCanvas,parallel-ready-v1,二图拼接排序移除坏�
 A-T08,Vitest,parallel-ready-v1,导出预览确认失败及revision过期,未确认不写且失败保留,部分通过,Blob导出及代理预览确认ID失败保留和过期拒绝自动通过；真实恢复等待D,evidence/tests.txt；接口请求.md
 A-T09,Chrome375/768/1440,parallel-ready-v1,首页编辑器手机导航弹窗键盘,无整页横滚且焦点返回,通过,三档无整页横滚；手机菜单和原生弹窗Esc返回；跳到内容不破坏hash,evidence/browser-checks.json
 A-T10,生产调用审查与所有权检查,parallel-ready-v1,核对生产数据来源与main链路,无二次统计存储真实集成,待依赖联调,生产仅调用原合同；所有改动归A；main全链路等待B/C/D真实实现,evidence/ownership.txt；接口请求.md
+A-R01,Vitest与Chrome组件隔离回归,fcc967d,预览A后选择超限B再选择有效C,旧预览失效且旧ID不能覆盖,通过,实际AppLayout集成测试与Chrome组件File事件验证通过；OS文件选择器未完成,复审修复记录.md；evidence/review-fixes-browser.json；evidence/tests.txt
+A-R02,Vitest与Chrome,fcc967d,搜索框连续按a和b以及跨页与取消导航,query更新保留焦点且跨页仍定位标题,通过,Chrome连续输入得到ab且焦点保留；跨页H1定位通过；取消及选区自动测试通过,复审修复记录.md；evidence/review-fixes-browser.json；evidence/tests.txt

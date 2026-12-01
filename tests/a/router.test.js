@@ -1,4 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { nextTick } from 'vue'
 import { createPinia, setActivePinia } from 'pinia'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { installRouterGuards } from '../../src/router/guards.js'
@@ -63,7 +64,49 @@ function makeRouter() {
   installRouterGuards(router)
   return router
 }
+afterEach(() => {
+  document.body.replaceChildren()
+})
 describe('public routing assembly', () => {
+  it('keeps focus and selection during query-only search but focuses real page changes', async () => {
+    document.body.innerHTML =
+      '<main><h1 tabindex="-1">Page</h1><input aria-label="搜索" /></main>'
+    const router = makeRouter()
+    await router.push('/')
+    await nextTick()
+    const input = document.querySelector('input'),
+      heading = document.querySelector('h1')
+    input.focus()
+    input.value = 'ab'
+    input.setSelectionRange(1, 1)
+    await router.replace('/?q=a')
+    await nextTick()
+    expect(document.activeElement).toBe(input)
+    expect(input.selectionStart).toBe(1)
+    await router.replace('/?q=ab')
+    await nextTick()
+    expect(document.activeElement).toBe(input)
+    await router.push('/notebook')
+    await nextTick()
+    expect(document.activeElement).toBe(heading)
+    input.focus()
+    await router.push('/notebook/q-binary-01')
+    await nextTick()
+    expect(document.activeElement).toBe(heading)
+  })
+  it('keeps focus when navigation is cancelled', async () => {
+    document.body.innerHTML =
+      '<main><h1 tabindex="-1">Page</h1><input /></main>'
+    const router = makeRouter()
+    await router.push('/')
+    await nextTick()
+    const input = document.querySelector('input')
+    input.focus()
+    router.beforeEach((to) => (to.name === 'notebook' ? false : undefined))
+    await router.push('/notebook')
+    await nextTick()
+    expect(document.activeElement).toBe(input)
+  })
   it('validates dashboard search without forwarding unknown or sensitive fields', async () => {
     const router = makeRouter()
     await router.push({

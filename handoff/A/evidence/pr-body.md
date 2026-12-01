@@ -2,7 +2,9 @@
 
 沿用产品 V3.1、CR-API-1.0、schema4 和 parallel-ready-v1（d9f036e）。冻结资料、模型和 B/C/D 实现未改动；测试替身仅在 tests/a。当前 main 的日期/统计/队列、目录写入和导入仍为 G0 占位，生产显示实际失败，相关 G1/G2 联调在 handoff/A/接口请求.md 登记。因此保留 Draft，待对应 owner 合入后联调。
 
-验证：锁文件 npm ci 成功；38 项测试通过；lint、format:check、check:contracts、A 所有权检查及 build 全部退出 0；Vite 实际启动并完成 HTTP 检查。Chrome 验证了 375/768/1440 无整页横滚、导航/弹窗焦点、代码原文/HTML安全/Tab撤销/超限粘贴，以及 8 项真实 Canvas 图片检查。原始记录位于 handoff/A/evidence，逐项状态见验收记录.csv。
+验证：锁文件 npm ci 成功；41 项测试通过；lint、format:check、check:contracts、A 所有权检查及 build 全部退出 0；Vite 实际启动并完成 HTTP 检查。Chrome 验证了 375/768/1440 无整页横滚、导航/弹窗焦点、代码原文/HTML安全/Tab撤销/超限粘贴，以及 8 项真实 Canvas 图片检查。原始记录位于 handoff/A/evidence，逐项状态见验收记录.csv。
+
+复审修复：选择新备份时先使旧预览失效，超限文件不再保留旧确认入口，并拒绝过时的 previewId；同页面 query 更新及取消导航保持输入焦点，真正跨页才定位标题。新增回归在修复前均实际失败、修复后通过。Chrome 复测连续按 a、b 不失焦，组件浏览器回归确认超限文件选择移除旧预览；父组件大小校验与覆盖调用由自动集成测试验证。见 handoff/A/复审修复记录.md。
 
 附三道 A/Codex 辅助拟定的编程题草稿，已做独立算法对照测试，verified=false，等待 D 交叉复核。请 B 或 D 按任务书审查本 PR；G0 单次审核例外未延伸至本 PR。
 

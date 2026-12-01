@@ -1,3 +1,6 @@
+npm run format:check
+Started: 2026-12-01T07:45:24.107Z
+Exit: 0
 
 > codereview-vue@0.0.0 format:check
 > prettier --check .

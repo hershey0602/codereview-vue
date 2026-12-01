@@ -396,6 +396,69 @@ describe('backup and recovery boundary', () => {
     expect(dialog.props('preview')).toEqual(preview)
     expect(wrapper.get('[role=alert]').text()).toBe(failure.error.message)
   })
+  it('invalidates the old preview when the next selected file is oversized', async () => {
+    const workspace = useWorkspaceStore()
+    workspace.initialize()
+    const replace = vi
+      .spyOn(workspace, 'replaceFromImport')
+      .mockResolvedValue(failure)
+    createImportPreview.mockResolvedValue({ ok: true, value: preview })
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [
+        {
+          path: '/',
+          name: 'dashboard',
+          component: { template: '<h1>test</h1>' },
+        },
+        ...['notebook', 'review', 'practice', 'analytics'].map((name) => ({
+          path: '/' + name,
+          name,
+          component: { template: '<p>test</p>' },
+        })),
+      ],
+    })
+    await router.push('/')
+    const wrapper = render(AppLayout, { global: { plugins: [router] } })
+    useUiStore().openDialog('backup')
+    await flushPromises()
+    const dialog = wrapper.findComponent(BackupDialog)
+    const input = dialog.get('input[type=file]')
+    async function choose(file) {
+      Object.defineProperty(input.element, 'files', {
+        configurable: true,
+        value: [file],
+      })
+      await input.trigger('change')
+      await flushPromises()
+    }
+    await choose(new File(['{}'], 'A.json'))
+    expect(dialog.props('preview').previewId).toBe('preview-1')
+    expect(dialog.text()).toContain('确认覆盖当前数据')
+    const largeFile = new File(['x'], 'B.json')
+    Object.defineProperty(largeFile, 'size', { value: 5 * 1024 * 1024 + 1 })
+    await choose(largeFile)
+    expect(dialog.props('preview')).toBeNull()
+    expect(dialog.text()).not.toContain('确认覆盖当前数据')
+    expect(wrapper.get('[role=alert]').text()).toContain('文件不能超过 5 MiB')
+    expect(createImportPreview).toHaveBeenCalledTimes(1)
+    dialog.vm.$emit('confirmReplace', 'preview-1')
+    await flushPromises()
+    expect(replace).not.toHaveBeenCalled()
+    createImportPreview.mockResolvedValue({
+      ok: true,
+      value: { ...preview, previewId: 'preview-C' },
+    })
+    await choose(new File(['{}'], 'C.json'))
+    expect(dialog.props('preview').previewId).toBe('preview-C')
+    expect(wrapper.find('[role=alert]').exists()).toBe(false)
+    dialog.vm.$emit('confirmReplace', 'preview-1')
+    await flushPromises()
+    expect(replace).not.toHaveBeenCalled()
+    dialog.vm.$emit('confirmReplace', 'preview-C')
+    await flushPromises()
+    expect(replace).toHaveBeenCalledExactlyOnceWith('preview-C')
+  })
   it('rejects a stale import preview before calling workspace replacement', async () => {
     const workspace = useWorkspaceStore()
     workspace.initialize()

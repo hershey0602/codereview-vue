@@ -91,10 +91,13 @@ export function installRouterGuards(router) {
         replace: true,
       }
   })
-  router.afterEach(async (to) => {
+  router.afterEach(async (to, from, failure) => {
+    if (failure) return
     document.title = `${to.meta.title} · CodeReview`
+    if (to.path === from.path && from.matched.length) return
     useUiStore().navOpen = false
     await nextTick()
+    if (router.currentRoute.value.path !== to.path) return
     document.querySelector('main h1')?.focus({ preventScroll: true })
   })
 }

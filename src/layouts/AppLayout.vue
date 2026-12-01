@@ -48,9 +48,17 @@ function download() {
 }
 async function selectFile(file) {
   if (busy.value) return
-  busy.value = true
   error.value = null
   preview.value = null
+  if (file.size > 5 * 1024 * 1024) {
+    error.value = {
+      code: 'VALIDATION_ERROR',
+      message: '文件不能超过 5 MiB',
+      retryable: false,
+    }
+    return
+  }
+  busy.value = true
   try {
     const result = await prepareImport(file, workspace.db)
     if (result.ok) preview.value = result.value
@@ -66,7 +74,8 @@ async function selectFile(file) {
   }
 }
 async function confirmReplace(previewId) {
-  if (busy.value) return
+  if (busy.value || !preview.value || preview.value.previewId !== previewId)
+    return
   if (preview.value?.expectedRevision !== workspace.revision) {
     error.value = {
       code: 'STALE_REVISION',

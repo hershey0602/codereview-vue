@@ -15,17 +15,11 @@ const emit = defineEmits([
   'selectFile',
   'confirmReplace',
 ])
-const fileInput = ref(),
-  fileError = ref('')
+const fileInput = ref()
 function choose(event) {
   const file = event.target.files[0]
   event.target.value = ''
   if (!file) return
-  if (file.size > 5 * 1024 * 1024) {
-    fileError.value = '文件不能超过 5 MiB'
-    return
-  }
-  fileError.value = ''
   emit('selectFile', file)
 }
 </script>
@@ -59,8 +53,8 @@ function choose(event) {
         @click="fileInput.click()"
         >选择备份文件</BaseButton
       ><ImportPreview v-if="preview" :preview="preview" />
-      <p v-if="props.error || fileError" class="error-copy" role="alert">
-        {{ props.error?.message || fileError }}
+      <p v-if="props.error" class="error-copy" role="alert">
+        {{ props.error.message }}
       </p>
       <BaseButton
         v-if="preview"
