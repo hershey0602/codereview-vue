@@ -1,5 +1,29 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
+  "historicalCommandsDate": "2026-12-01",
+  "fixCommit": "8a3950308581ae3506fb5084238528556e93b952",
+  "mainBaseline": "a947a484918652247b06e3a44421ca1aaba05c5d",
+  "fixRound": {
+    "regressionBefore": { "passed": 2, "failed": 7, "log": "ac-before.log" },
+    "regressionAfter": { "passed": 9, "failed": 0, "log": "ac-after.log" },
+    "cTests": { "passed": 86, "failed": 0, "log": "ac-tests-c-main.log" },
+    "allTests": { "passed": 135, "failed": 1, "log": "ac-tests-all-main.log" },
+    "temporaryAMerge": {
+      "commit": "3c2cfd8",
+      "retainedInDelivery": false,
+      "passed": 138,
+      "failed": 0,
+      "log": "ac-tests-all-a-fix.log",
+      "lintExitCode": 0,
+      "formatExitCode": 1
+    },
+    "lintExitCode": 0,
+    "contractsExitCode": 0,
+    "buildExitCode": 0,
+    "formatExitCode": 1,
+    "formatFiles": ["index.html", "tests/a/browser-harness.html"],
+    "newBrowserQa": false
+  },
   "node": "24.13.0",
   "npm": "11.6.2",
   "baseline": "d9f036e231e87590c769c2927685d0908d64ab86",
@@ -43,8 +67,8 @@
   "browserEvidence": "browser-checks.md",
   "limitations": [
     "D G0 data/date/repository ports",
-    "A G0 syntax editor",
-    "B detail integration and exercise review",
+    "A stage-aware test fix pending main and two HTML formatting failures",
+    "B exercise review pending; detail assistant already mounted",
     "G2 integration not performed"
   ]
 }
