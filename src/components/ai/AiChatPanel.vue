@@ -69,13 +69,15 @@ watch(
   },
 )
 watch(
-  () => props.messages.length,
+  () => props.messages.at(-1)?.id,
   async () => {
     if (
       props.messages.at(-1)?.role === 'assistant' &&
       draft.value === sentDraft.value
-    )
+    ) {
       draft.value = ''
+      sentDraft.value = null
+    }
     await nextTick()
     if (stickToBottom.value && list.value)
       list.value.scrollTop = list.value.scrollHeight

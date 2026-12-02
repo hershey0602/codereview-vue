@@ -51,13 +51,18 @@ const chapters = computed(() =>
     (c) => !courseId.value || c.courseId === courseId.value,
   ),
 )
-const exercises = computed(() =>
-  mode.value === 'ai'
-    ? practice.generatedExercises
-    : practice.findExercises({ ...filter.value, mode: mode.value }),
+const exercises = computed(() => {
+  if (mode.value === 'ai') return practice.generatedExercises
+  const matches = practice.findExercises({ ...filter.value, mode: mode.value })
+  if (mode.value !== 'chapter' || !courseId.value) return matches
+  const chapterIds = new Set(chapters.value.map((chapter) => chapter.id))
+  return matches.filter((exercise) => chapterIds.has(exercise.chapterId))
+})
+const activeSourceId = computed(() =>
+  practice.attempt ? practice.attempt.sourceQuestionId : sourceQuestionId.value,
 )
 const source = computed(() =>
-  workspace.db.questions.find((q) => q.id === sourceQuestionId.value),
+  workspace.db.questions.find((q) => q.id === activeSourceId.value),
 )
 function report(response) {
   error.value = response.ok ? null : response.error

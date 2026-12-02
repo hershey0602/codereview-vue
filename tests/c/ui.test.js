@@ -24,6 +24,7 @@ vi.mock('../../src/services/aiClient.js', () => ({
 import ReviewView from '../../src/views/ReviewView.vue'
 import PracticeView from '../../src/views/PracticeView.vue'
 import AiChatPanel from '../../src/components/ai/AiChatPanel.vue'
+import SyntaxCodeEditor from '../../src/components/common/SyntaxCodeEditor.vue'
 import { useTestWorkspace } from './support.js'
 import { useReviewStore } from '../../src/stores/review.js'
 import { useAiStore } from '../../src/stores/ai.js'
@@ -73,6 +74,10 @@ async function page(_component, path) {
 }
 const button = (wrapper, name) =>
   wrapper.findAll('button').find((b) => b.text() === name)
+const editor = (wrapper, label) =>
+  wrapper
+    .findAllComponents(SyntaxCodeEditor)
+    .find((component) => component.props('label') === label)
 describe('C pages with injected D ports (jsdom, not device QA)', () => {
   it('uses the source selected in the AI generation form for the resulting attempt', async () => {
     const { wrapper, pinia } = await page(PracticeView, '/practice?mode=ai')
@@ -98,13 +103,13 @@ describe('C pages with injected D ports (jsdom, not device QA)', () => {
       ReviewView,
       '/review?mode=single&questionId=q-binary-01',
     )
-    expect(wrapper.find('[aria-label="参考实现"]').exists()).toBe(false)
+    expect(editor(wrapper, '参考实现')).toBeUndefined()
     expect(wrapper.text()).not.toContain('区间没有缩小')
     await button(wrapper, '查看参考实现').trigger('click')
     expect(wrapper.get('[role="alert"]').text()).toContain('请先编写代码')
-    await wrapper.get('[aria-label="重新作答"]').setValue('return 1;')
+    await editor(wrapper, '重新作答').get('textarea').setValue('return 1;')
     await button(wrapper, '查看参考实现').trigger('click')
-    expect(wrapper.get('[aria-label="参考实现"]').element.value).toBe(
+    expect(editor(wrapper, '参考实现').get('textarea').element.value).toBe(
       'left = mid + 1;',
     )
     await button(wrapper, '已掌握').trigger('click')
@@ -119,14 +124,16 @@ describe('C pages with injected D ports (jsdom, not device QA)', () => {
       ReviewView,
       '/review?mode=single&questionId=q-binary-01',
     )
-    await wrapper.get('[aria-label="重新作答"]').setValue('unsaved')
+    await editor(wrapper, '重新作答').get('textarea').setValue('unsaved')
     const pending = router.push('/dashboard')
     await flushPromises()
     expect(wrapper.text()).toContain('结束当前复习？')
     await button(wrapper, '继续作答').trigger('click')
     await pending
     expect(router.currentRoute.value.name).toBe('review')
-    expect(wrapper.get('[aria-label="重新作答"]').element.value).toBe('unsaved')
+    expect(editor(wrapper, '重新作答').get('textarea').element.value).toBe(
+      'unsaved',
+    )
   })
   it('renders retryable storage failure without losing the answer or counting success', async () => {
     const { wrapper, pinia } = await page(
@@ -139,13 +146,13 @@ describe('C pages with injected D ports (jsdom, not device QA)', () => {
       message: '存储空间不足',
       retryable: true,
     }
-    await wrapper.get('[aria-label="重新作答"]').setValue('return 1;')
+    await editor(wrapper, '重新作答').get('textarea').setValue('return 1;')
     await button(wrapper, '查看参考实现').trigger('click')
     await button(wrapper, '不熟练 · 3天').trigger('click')
     await button(wrapper, '提交状态').trigger('click')
     await flushPromises()
     expect(wrapper.get('[role="alert"]').text()).toContain('存储空间不足')
-    expect(wrapper.get('[aria-label="重新作答"]').element.value).toBe(
+    expect(editor(wrapper, '重新作答').get('textarea').element.value).toBe(
       'return 1;',
     )
     expect(useReviewStore(pinia).progress.completed).toBe(0)
@@ -156,8 +163,8 @@ describe('C pages with injected D ports (jsdom, not device QA)', () => {
       '/practice?mode=tag&tagId=tag-binary&sourceQuestionId=q-mastered-01',
     )
     await button(wrapper, '开始训练').trigger('click')
-    expect(wrapper.find('[aria-label="参考实现"]').exists()).toBe(false)
-    await wrapper.get('[aria-label="训练代码"]').setValue('return 1;')
+    expect(editor(wrapper, '参考实现')).toBeUndefined()
+    await editor(wrapper, '训练代码').get('textarea').setValue('return 1;')
     await button(wrapper, '查看参考实现').trigger('click')
     await button(wrapper, '理解').trigger('click')
     await button(wrapper, '提交状态').trigger('click')
