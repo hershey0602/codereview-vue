@@ -1,0 +1,731 @@
+
+> codereview-vue@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/26331/WorkBuddy/2026-12-02-19-13-16/codereview-vue[39m
+
+ [32m✓[39m tests/a/exercises.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m tests/d/analysisQuery.test.js [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m tests/d/validation.test.js [2m([22m[2m9 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m tests/d/dates.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m tests/d/persistence.test.js [2m([22m[2m6 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m tests/d/server.test.js [2m([22m[2m2 tests[22m[2m)[22m[32m 168[2mms[22m[39m
+ [32m✓[39m tests/d/statistics.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m tests/d/importService.test.js [2m([22m[2m7 tests[22m[2m)[22m[32m 126[2mms[22m[39m
+ [32m✓[39m tests/d/exerciseRepository.test.js [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m tests/d/workspace.test.js [2m([22m[2m13 tests[22m[2m)[22m[32m 102[2mms[22m[39m
+ [32m✓[39m tests/a/editor-limit.test.js [2m([22m[2m9 tests[22m[2m)[22m[32m 127[2mms[22m[39m
+ [31m❯[39m tests/a/router.test.js [2m([22m[2m6 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 83[2mms[22m[39m
+   [31m❯[39m public routing assembly [2m(6)[22m
+     [32m✓[39m keeps focus and selection during query-only search but focuses real page changes[32m 38[2mms[22m[39m
+     [32m✓[39m keeps focus when navigation is cancelled[32m 7[2mms[22m[39m
+     [32m✓[39m validates dashboard search without forwarding unknown or sensitive fields[32m 16[2mms[22m[39m
+     [32m✓[39m delegates each module query to its owner and preserves stable IDs[32m 5[2mms[22m[39m
+[31m     [31m×[31m rejects external returnTo and invalid prefilled chapter[39m[32m 14[2mms[22m[39m
+     [32m✓[39m removes invalid query once and keeps the page accessible when a dependency throws[32m 2[2mms[22m[39m
+ [32m✓[39m tests/d/analyticsView.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 202[2mms[22m[39m
+ [32m✓[39m tests/a/features.test.js [2m([22m[2m26 tests[22m[2m)[22m[33m 315[2mms[22m[39m
+ [31m❯[39m tests/a/bootstrap.test.js [2m([22m[2m5 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[32m 230[2mms[22m[39m
+   [31m❯[39m G0 common baseline [2m(5)[22m
+     [32m✓[39m provides every manifest file and runtime registry export[32m 125[2mms[22m[39m
+[31m     [31m×[31m keeps the schema4 fixture deeply readonly, shared, and detached from seed[39m[32m 13[2mms[22m[39m
+[31m     [31m×[31m fails every write without changing database, revision, sessions or browser storage[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m resolves new before dynamic IDs and handles the five menus and 404[39m[32m 73[2mms[22m[39m
+     [32m✓[39m preserves registered component props and events[32m 12[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/a/bootstrap.test.js[2m > [22mG0 common baseline[2m > [22mkeeps the schema4 fixture deeply readonly, shared, and detached from seed
+[31m[1mAssertionError[22m: expected { Object (schemaVersion, revision, ...) } to deeply equal { Object (schemaVersion, revision, ...) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "chapters": [[39m
+[32m-     {[39m
+[32m-       "courseId": "course-ds",[39m
+[32m-       "createdAt": "2026-11-30T04:00:00.000Z",[39m
+[32m-       "id": "ch-search",[39m
+[32m-       "name": "查找",[39m
+[32m-     },[39m
+[32m-     {[39m
+[32m-       "courseId": "course-ds",[39m
+[32m-       "createdAt": "2026-11-30T04:00:00.000Z",[39m
+[32m-       "id": "ch-stack",[39m
+[32m-       "name": "栈与队列",[39m
+[32m-     },[39m
+[32m-   ],[39m
+[32m-   "courses": [[39m
+[32m-     {[39m
+[32m-       "color": "#6156D9",[39m
+[32m-       "createdAt": "2026-11-30T04:00:00.000Z",[39m
+[32m-       "id": "course-ds",[39m
+[32m-       "name": "数据结构",[39m
+[32m-     },[39m
+[32m-   ],[39m
+[32m-   "exercises": [[39m
+[32m-     {[39m
+[32m-       "chapterId": "ch-search",[39m
+[32m-       "createdAt": "2026-11-30T04:00:00.000Z",[39m
+[32m-       "description": "给定升序数组和目标值，返回第一次出现的位置，找不到返回 -1。",[39m
+[32m-       "difficulty": "medium",[39m
+[32m-       "explanation": "找到目标仍向左缩小区间。此fixture标记未核验，不能称标准题库。",[39m
+[32m-       "id": "ex-binary-first",[39m
+[32m-       "language": "javascript",[39m
+[32m-       "referenceCode": "function firstIndex(nums, target) {[39m
+[32m-   let left=0, right=nums.length-1, answer=-1;[39m
+[32m-   while (left<=right) {[39m
+[32m-     const mid=Math.floor((left+right)/2);[39m
+[32m-     if(nums[mid]>=target) {[39m
+[32m-       if(nums[mid]===target) answer=mid;[39m
+[32m-       right=mid-1;[39m
+[32m-     } else left=mid+1;[39m
+[32m-   }[39m
+[32m-   return answer;[39m
+[32m- }",[39m
+[32m-       "sampleInput": "nums=[1,2,2,5], target=2",[39m
+[32m-       "sampleOutput": "1",[39m
+[32m-       "sourceRef": "AI辅助编写的联调示例，待人工核验",[39m
+[32m-       "sourceType": "local",[39m
+[32m-       "tagIds": [[39m
+[32m-         "tag-binary",[39m
+[32m-         "tag-boundary",[39m
+[32m-       ],[39m
+[32m-       "title": "二分查找：返回第一次出现的位置",[39m
+[32m-       "verified": false,[39m
+[32m-     },[39m
+[32m-   ],[39m
+[32m-   "practiceLogs": [[39m
+[32m-     {[39m
+[32m-       "answeredAt": "2026-12-02T02:00:00.000Z",[39m
+[32m-       "attemptId": "attempt-01",[39m
+[32m-       "chapterIdSnapshot": "ch-search",[39m
+[32m-       "courseIdSnapshot": "course-ds",[39m
+[32m-       "exerciseId": "ex-binary-first",[39m
+[32m-       "exerciseSnapshot": {[39m
+[32m-         "chapterId": "ch-search",[39m
+[32m-         "createdAt": "2026-11-30T04:00:00.000Z",[39m
+[32m-         "description": "给定升序数组和目标值，返回第一次出现的位置，找不到返回 -1。",[39m
+[32m-         "difficulty": "medium",[39m
+[32m-         "explanation": "找到目标仍向左缩小区间。此fixture标记未核验，不能称标准题库。",[39m
+[32m-         "id": "ex-binary-first",[39m
+[32m-         "language": "javascript",[39m
+[32m-         "referenceCode": "function firstIndex(nums, target) {[39m
+[32m-   let left=0, right=nums.length-1, answer=-1;[39m
+[32m-   while (left<=right) {[39m
+[32m-     const mid=Math.floor((left+right)/2);[39m
+[32m-     if(nums[mid]>=target) {[39m
+[32m-       if(nums[mid]===target) answer=mid;[39m
+[32m-       right=mid-1;[39m
+[32m-     } else left=mid+1;[39m
+[32m-   }[39m
+[32m-   return answer;[39m
+[32m- }",[39m
+[32m-         "sampleInput": "nums=[1,2,2,5], target=2",[39m
+[32m-         "sampleOutput": "1",[39m
+[32m-         "sourceRef": "AI辅助编写的联调示例，待人工核验",[39m
+[32m-         "sourceType": "local",[39m
+[32m-         "tagIds": [[39m
+[32m-           "tag-binary",[39m
+[32m-           "tag-boundary",[39m
+[32m-         ],[39m
+[32m-         "title": "二分查找：返回第一次出现的位置",[39m
+[32m-         "verified": false,[39m
+[32m-       },[39m
+[32m-       "id": "practice-01",[39m
+[32m-       "isCorrect": null,[39m
+[32m-       "selfRating": "needs_work",[39m
+[32m-       "sessionId": "practice-session-01",[39m
+[32m-       "sourceQuestionId": "q-binary-01",[39m
+[32m-       "submittedCode": "function firstIndex(nums, target) {[39m
+[32m-   let left=0, right=nums.length-1, answer=-1;[39m
+[32m-   while (left<=right) {[39m
+[32m-     const mid=Math.floor((left+right)/2);[39m
+[32m-     if(nums[mid]>=target) {[39m
+[32m-       if(nums[mid]===target) answer=mid;[39m
+[32m-       right=mid-1;[39m
+[32m-     } else left=mid+1;[39m
+[32m-   }[39m
+[32m-   return answer;[39m
+[32m- }",[39m
+[32m-       "tagIdsSnapshot": [[39m
+[32m-         "tag-binary",[39m
+[32m-         "tag-boundary",[39m
+[32m-       ],[39m
+[32m-     },[39m
+[32m-     {[39m
+[32m-       "answeredAt": "2026-12-02T03:00:00.000Z",[39m
+[32m-       "attemptId": "attempt-02",[39m
+[32m-       "chapterIdSnapshot": "ch-search",[39m
+[32m-       "courseIdSnapshot": "course-ds",[39m
+[32m-       "exerciseId": "ex-binary-first",[39m
+[32m-       "exerciseSnapshot": {[39m
+[32m-         "chapterId": "ch-search",[39m
+[32m-         "createdAt": "2026-11-30T04:00:00.000Z",[39m
+[32m-         "description": "给定升序数组和目标值，返回第一次出现的位置，找不到返回 -1。",[39m
+[32m-         "difficulty": "medium",[39m
+[32m-         "explanation": "找到目标仍向左缩小区间。此fixture标记未核验，不能称标准题库。",[39m
+[32m-         "id": "ex-binary-first",[39m
+[32m-         "language": "javascript",[39m
+[32m-         "referenceCode": "function firstIndex(nums, target) {[39m
+[32m-   let left=0, right=nums.length-1, answer=-1;[39m
+[32m-   while (left<=right) {[39m
+[32m-     const mid=Math.floor((left+right)/2);[39m
+[32m-     if(nums[mid]>=target) {[39m
+[32m-       if(nums[mid]===target) answer=mid;[39m
+[32m-       right=mid-1;[39m
+[32m-     } else left=mid+1;[39m
+[32m-   }[39m
+[32m-   return answer;[39m
+[32m- }",[39m
+[32m-         "sampleInput": "nums=[1,2,2,5], target=2",[39m
+[32m-         "sampleOutput": "1",[39m
+[32m-         "sourceRef": "AI辅助编写的联调示例，待人工核验",[39m
+[32m-         "sourceType": "local",[39m
+[32m-         "tagIds": [[39m
+[32m-           "tag-binary",[39m
+[32m-           "tag-boundary",[39m
+[32m-         ],[39m
+[32m-         "title": "二分查找：返回第一次出现的位置",[39m
+[32m-         "verified": false,[39m
+[32m-       },[39m
+[32m-       "id": "practice-02",[39m
+[32m-       "isCorrect": null,[39m
+[32m-       "selfRating": "understood",[39m
+[32m-       "sessionId": "practice-session-01",[39m
+[32m-       "sourceQuestionId": "q-binary-01",[39m
+[32m-       "submittedCode": "function firstIndex(nums, target) {[39m
+[32m-   let left=0, right=nums.length-1, answer=-1;[39m
+[32m-   while (left<=right) {[39m
+[32m-     const mid=Math.floor((left+right)/2);[39m
+[32m-     if(nums[mid]>=target) {[39m
+[32m-       if(nums[mid]===target) answer=mid;[39m
+[32m-       right=mid-1;[39m
+[32m-     } else left=mid+1;[39m
+[32m-   }[39m
+[32m-   return answer;[39m
+[32m- }",[39m
+[32m-       "tagIdsSnapshot": [[39m
+[32m-         "tag-binary",[39m
+[32m-         "tag-boundary",[39m
+[32m-       ],[39m
+[32m-     },[39m
+[32m-     {[39m
+[32m-       "answeredAt": "2026-12-02T04:00:00.000Z",[39m
+[32m-       "attemptId": "attempt-03",[39m
+[32m-       "chapterIdSnapshot": "ch-search",[39m
+[32m-       "courseIdSnapshot": "course-ds",[39m
+[32m-       "exerciseId": "ex-binary-first",[39m
+[32m-       "exerciseSnapshot": {[39m
+[32m-         "chapterId": "ch-search",[39m
+[32m-         "createdAt": "2026-11-30T04:00:00.000Z",[39m
+[32m-         "description": "给定升序数组和目标值，返回第一次出现的位置，找不到返回 -1。",[39m
+[32m-         "difficulty": "medium",[39m
+[32m-         "explanation": "找到目标仍向左缩小区间。此fixture标记未核验，不能称标准题库。",[39m
+[32m-         "id": "ex-binary-first",[39m
+[32m-         "language": "javascript",[39m
+[32m-         "referenceCode": "function firstIndex(nums, target) {[39m
+[32m-   let left=0, right=nums.length-1, answer=-1;[39m
+[32m-   while (left<=right) {[39m
+[32m-     const mid=Math.floor((left+right)/2);[39m
+[32m-     if(nums[mid]>=target) {[39m
+[32m-       if(nums[mid]===target) answer=mid;[39m
+[32m-       right=mid-1;[39m
+[32m-     } else left=mid+1;[39m
+[32m-   }[39m
+[32m-   return answer;[39m
+[32m- }",[39m
+[32m-         "sampleInput": "nums=[1,2,2,5], target=2",[39m
+[32m-         "sampleOutput": "1",[39m
+[32m-         "sourceRef": "AI辅助编写的联调示例，待人工核验",[39m
+[32m-         "sourceType": "local",[39m
+[32m-         "tagIds": [[39m
+[32m-           "tag-binary",[39m
+[32m-           "tag-boundary",[39m
+[32m-         ],[39m
+[32m-         "title": "二分查找：返回第一次出现的位置",[39m
+[32m-         "verified": false,[39m
+[32m-       },[39m
+[32m-       "id": "practice-03",[39m
+[32m-       "isCorrect": null,[39m
+[32m-       "selfRating": "understood",[39m
+[32m-       "sessionId": "practice-session-01",[39m
+[32m-       "sourceQuestionId": "q-binary-01",[39m
+[32m-       "submittedCode": "function firstIndex(nums, target) {[39m
+[32m-   let left=0, right=nums.length-1, answer=-1;[39m
+[32m-   while (left<=right) {[39m
+[32m-     const mid=Math.floor((left+right)/2);[39m
+[32m-     if(nums[mid]>=target) {[39m
+[32m-       if(nums[mid]===target) answer=mid;[39m
+[32m-       right=mid-1;[39m
+[32m-     } else left=mid+1;[39m
+[32m-   }[39m
+[32m-   return answer;[39m
+[32m- }",[39m
+[32m-       "tagIdsSnapshot": [[39m
+[32m-         "tag-binary",[39m
+[32m-         "tag-boundary",[39m
+[32m-       ],[39m
+[32m-     },[39m
+[32m-   ],[39m
+[32m-   "questions": [[39m
+[32m-     {[39m
+[32m-       "chapterId": "ch-search",[39m
+[32m-       "createdAt": "2026-11-30T04:00:00.000Z",[39m
+[32m-       "description": "在升序数组中查找目标，返回下标，不存在返回 -1。",[39m
+[32m-       "difficulty": "medium",[39m
+[32m-       "favorite": true,[39m
+[32m-       "id": "q-binary-01",[39m
+[32m-       "images": [],[39m
+[32m-       "language": "javascript",[39m
+[32m-       "mastery": "weak",[39m
+[32m-       "mergedImage": null,[39m
+[32m-       "nextReviewDate": "2026-12-02",[39m
+[32m-       "note": "区间没有缩小。[39m
+[32m-[39m
+[32m- 来源：联调fixture，不是真实用户记录[39m
+[32m-[39m
+[32m- 原错误类型：boundary",[39m
+[32m-       "rawStatement": "",[39m
+[32m-       "referenceCode": "left = mid + 1;",[39m
+[32m-       "sampleInput": "nums=[1,3,5], target=3",[39m
+[32m-       "sampleOutput": "1",[39m
+[32m-       "tagIds": [[39m
+[32m-         "tag-binary",[39m
+[32m-         "tag-boundary",[39m
+[32m-       ],[39m
+[32m-       "title": "二分查找边界更新遗漏",[39m
+[32m-       "updatedAt": "2026-11-30T04:00:00.000Z",[39m
+[32m-       "wrongCode": "left = mid;",[39m
+[32m-     },[39m
+[32m-     {[39m
+[32m-       "chapterId": "ch-stack",[39m
+[32m-       "createdAt": "2026-11-30T04:00:00.000Z",[39m
+[32m-       "description": "判断括号字符串是否合法，空字符串也需要正确处理。",[39m
+[32m-       "difficulty": "medium",[39m
+[32m-       "favorite": false,[39m
+[32m-       "id": "q-stack-01",[39m
+[32m-       "images": [],[39m
+[32m-       "language": "javascript",[39m
+[32m-       "mastery": "learning",[39m
+[32m-       "mergedImage": null,[39m
+[32m-       "nextReviewDate": "2026-12-01",[39m
+[32m-       "note": "来源：联调fixture，不是真实用户记录[39m
+[32m-[39m
+[32m- 原错误类型：boundary",[39m
+[32m-       "rawStatement": "",[39m
+[32m-       "referenceCode": "if (stack.length === 0) return false;",[39m
+[32m-       "sampleInput": "s=\"([])\"",[39m
+[32m-       "sampleOutput": "true",[39m
+[32m-       "tagIds": [[39m
+[32m-         "tag-stack",[39m
+[32m-       ],[39m
+[32m-       "title": "栈括号匹配遗漏空栈判断",[39m
+[32m-       "updatedAt": "2026-11-30T04:00:00.000Z",[39m
+[32m-       "wrongCode": "stack.pop();",[39m
+[32m-     },[39m
+[32m-     {[39m
+[32m-       "chapterId": "ch-search",[39m
+[32m-       "createdAt": "2026-11-30T04:00:00.000Z",[39m
+[32m-       "description": "在升序数组中查找目标，返回下标，不存在返回 -1。",[39m
+[32m-       "difficulty": "medium",[39m
+[32m-       "favorite": false,[39m
+[32m-       "id": "q-mastered-01",[39m
+[32m-       "images": [],[39m
+[32m-       "language": "javascript",[39m
+[32m-       "mastery": "mastered",[39m
+[32m-       "mergedImage": null,[39m
+[32m-       "nextReviewDate": null,[39m
+[32m-       "note": "区间没有缩小。[39m
+[32m-[39m
+[32m- 来源：联调fixture，不是真实用户记录[39m
+[32m-[39m
+[32m- 原错误类型：boundary",[39m
+[32m-       "rawStatement": "",[39m
+[32m-       "referenceCode": "left = mid + 1;",[39m
+[32m-       "sampleInput": "nums=[1,3,5], target=3",[39m
+[32m-       "sampleOutput": "1",[39m
+[32m-       "tagIds": [[39m
+[32m-         "tag-binary",[39m
+[32m-       ],[39m
+[32m-       "title": "闭区间查找结束条件",[39m
+[32m-       "updatedAt": "2026-11-30T04:00:00.000Z",[39m
+[32m-       "wrongCode": "left = mid;",[39m
+[32m-     },[39m
+[32m-   ],[39m
+[32m-   "reviewLogs": [[39m
+[32m-     {[39m
+[32m-       "answerCode": "function isValid(s) { return s.length === 0; }",[39m
+[32m-       "chapterIdSnapshot": "ch-stack",[39m
+[32m-       "courseIdSnapshot": "course-ds",[39m
+[32m-       "id": "review-01",[39m
+[32m-       "nextReviewDate": "2026-12-01",[39m
+[32m-       "questionId": "q-stack-01",[39m
+[32m-       "questionTitleSnapshot": "栈括号匹配遗漏空栈判断",[39m
+[32m-       "rating": "uncertain",[39m
+[32m-       "reviewedAt": "2026-11-28T04:00:00.000Z",[39m
+[32m-       "sessionId": "review-session-01",[39m
+[32m-       "tagIdsSnapshot": [[39m
+[32m-         "tag-stack",[39m
+[32m-       ],[39m
+[32m-     },[39m
+[32m-   ],[39m
+[31m+   "chapters": [],[39m
+[31m+   "courses": [],[39m
+[31m+   "exercises": [],[39m
+[31m+   "practiceLogs": [],[39m
+[31m+   "questions": [],[39m
+[31m+   "reviewLogs": [],[39m
+[2m    "revision": 0,[22m
+[2m    "schemaVersion": 4,[22m
+[2m    "settings": {[22m
+[32m-     "initialized": true,[39m
+[32m-     "mode": "demo",[39m
+[32m-   },[39m
+[32m-   "tags": [[39m
+[32m-     {[39m
+[32m-       "createdAt": "2026-11-30T04:00:00.000Z",[39m
+[32m-       "id": "tag-binary",[39m
+[32m-       "name": "二分查找",[39m
+[32m-     },[39m
+[32m-     {[39m
+[32m-       "createdAt": "2026-11-30T04:00:00.000Z",[39m
+[32m-       "id": "tag-boundary",[39m
+[32m-       "name": "边界条件",[39m
+[31m+     "initialized": false,[39m
+[31m+     "mode": "personal",[39m
+[2m    },[22m
+[32m-     {[39m
+[32m-       "createdAt": "2026-11-30T04:00:00.000Z",[39m
+[32m-       "id": "tag-stack",[39m
+[32m-       "name": "栈",[39m
+[32m-     },[39m
+[32m-   ],[39m
+[31m+   "tags": [],[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/a/bootstrap.test.js:[2m41:26[22m[39m
+    [90m 39|[39m     [34mexpect[39m(workspace[33m.[39m[34minitialize[39m()[33m.[39mok)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m 40|[39m     [34mexpect[39m(workspace[33m.[39mready)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m 41|[39m     [34mexpect[39m(workspace[33m.[39mdb)[33m.[39m[34mtoEqual[39m(
+    [90m   |[39m                          [31m^[39m
+    [90m 42|[39m       [34mreadJson[39m([32m'team/07_冻结接口与联调/fixture.schema4.json'[39m)[33m,[39m
+    [90m 43|[39m     )
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/a/bootstrap.test.js[2m > [22mG0 common baseline[2m > [22mfails every write without changing database, revision, sessions or browser storage
+[31m[1mAssertionError[22m: expected { ok: true, value: { …(10) } } to deeply equal { ok: false, error: { …(3) } }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "error": {[39m
+[32m-     "code": "INTERNAL_ERROR",[39m
+[32m-     "message": "真实数据层尚未接入",[39m
+[32m-     "retryable": false,[39m
+[31m+   "ok": true,[39m
+[31m+   "value": {[39m
+[31m+     "chapters": [],[39m
+[31m+     "courses": [],[39m
+[31m+     "exercises": [],[39m
+[31m+     "practiceLogs": [],[39m
+[31m+     "questions": [],[39m
+[31m+     "reviewLogs": [],[39m
+[31m+     "revision": 0,[39m
+[31m+     "schemaVersion": 4,[39m
+[31m+     "settings": {[39m
+[31m+       "initialized": true,[39m
+[31m+       "mode": "personal",[39m
+[2m      },[22m
+[32m-   "ok": false,[39m
+[31m+     "tags": [],[39m
+[31m+   },[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/a/bootstrap.test.js:[2m58:46[22m[39m
+    [90m 56|[39m     [35mconst[39m before [33m=[39m [33mJSON[39m[33m.[39m[34mstringify[39m(workspace[33m.[39mdb)[33m,[39m
+    [90m 57|[39m       save [33m=[39m vi[33m.[39m[34mspyOn[39m([33mStorage[39m[33m.[39mprototype[33m,[39m [32m'setItem'[39m)
+    [90m 58|[39m     [34mexpect[39m(workspace[33m.[39m[34minitialize[39m([32m'personal'[39m))[33m.[39m[34mtoEqual[39m(failure)
+    [90m   |[39m                                              [31m^[39m
+    [90m 59|[39m     [34mexpect[39m(
+    [90m 60|[39m       await workspace.execute('review.submit', {}, { expectedRevision:…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/a/bootstrap.test.js[2m > [22mG0 common baseline[2m > [22mresolves new before dynamic IDs and handles the five menus and 404
+[31m[1mError[22m[39m: Unable to get [role="status"] within: <div data-v-e7291ef4="" class="shell"><a data-v-e7291ef4="" class="skip-link" href="#main-content">跳到主要内容</a>
+  <!--v-if-->
+  <aside data-v-0355add9="" class="sidebar" aria-label="学习空间导航"><a data-v-0355add9="" aria-current="page" href="/" class="router-link-active router-link-exact-active logo"><span data-v-0355add9="" class="logo-mark"><svg data-v-0355add9="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5 m8-10 5 5-5 5 m-3-13-2 16"></path></svg></span>CodeReview</a>
+    <p data-v-0355add9="" class="brand-sub">RETHINK. REVIEW. GROW.</p>
+    <!--v-if-->
+    <p data-v-0355add9="" class="nav-caption">WORKSPACE</p>
+    <nav data-v-0355add9="" aria-label="主导航"><a data-v-0355add9="" aria-current="page" href="/" class="router-link-active router-link-exact-active nav-item active"><svg data-v-0355add9="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"></path>
+        </svg>学习总览
+        <!--v-if-->
+      </a><a data-v-0355add9="" href="/notebook" class="nav-item"><svg data-v-0355add9="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z M4 16a3 3 0 0 1 3-3h13 M8 7h7"></path>
+        </svg>我的错题本
+        <!--v-if-->
+      </a><a data-v-0355add9="" href="/review" class="nav-item"><svg data-v-0355add9="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path>
+        </svg>开始复习
+        <!--v-if-->
+      </a><a data-v-0355add9="" href="/practice" class="nav-item"><svg data-v-0355add9="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"></path>
+        </svg>强化训练
+        <!--v-if-->
+      </a><a data-v-0355add9="" href="/analytics" class="nav-item"><svg data-v-0355add9="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 3v18h17 M8 16v-5 M13 16V7 M18 16V8"></path>
+        </svg>学习分析
+        <!--v-if-->
+      </a></nav>
+    <div data-v-0355add9="" class="side-bottom">
+      <div data-v-0355add9="" class="side-tip"><strong data-v-0355add9="">每一道错题，都值得理解。</strong>
+        <p data-v-0355add9="">把错误留下，把理解带走。</p>
+      </div><button data-v-0355add9="" type="button" class="nav-item backup-entry"><svg data-v-0355add9="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12 m-4-4 4 4 4-4 M5 15v6h14v-6"></path>
+        </svg>备份与恢复 </button>
+      <div data-v-0355add9="" class="side-profile"><span data-v-0355add9="" class="avatar">CR</span>
+        <div data-v-0355add9="">我的学习空间<small data-v-0355add9="">LOCAL WORKSPACE</small></div>
+      </div>
+    </div>
+  </aside>
+  <div data-v-e7291ef4="" class="main">
+    <header data-v-855a51f8="" data-v-e7291ef4="" class="topbar"><button data-v-855a51f8="" class="mobile-toggle" type="button" aria-expanded="false" aria-label="打开导航"><svg data-v-855a51f8="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6h16 M4 12h16 M4 18h16"></path>
+        </svg></button>
+      <nav data-v-855a51f8="" class="breadcrumbs" aria-label="面包屑"><a data-v-855a51f8="" aria-current="page" href="/" class="router-link-active router-link-exact-active">学习空间</a><span data-v-855a51f8="" aria-hidden="true">/</span>
+        <!--v-if-->
+        <!--v-if--><b data-v-855a51f8="">学习总览</b>
+      </nav>
+      <div data-v-855a51f8="" class="top-actions"><span data-v-855a51f8="">我的学习空间</span><button data-v-855a51f8="" type="button" aria-label="备份与恢复"><svg data-v-855a51f8="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12 m-4-4 4 4 4-4 M5 15v6h14v-6"></path>
+          </svg></button><span data-v-855a51f8="" class="avatar">CR</span></div>
+    </header>
+    <!--v-if-->
+    <main data-v-e7291ef4="" id="main-content" class="content" tabindex="-1">
+      <div data-v-336c5134="" class="dashboard-view">
+        <section data-v-c5b31f5e="" data-v-336c5134="" class="workspace-hero">
+          <div data-v-c5b31f5e="" class="hero-copy">
+            <p data-v-c5b31f5e="" class="hero-kicker">A LITTLE BETTER, EVERY REVIEW</p>
+            <h1 data-v-c5b31f5e="" tabindex="-1" aria-label="学习总览"> 错题不是终点，<br data-v-c5b31f5e="">理解才是下一站。 </h1>
+            <p data-v-c5b31f5e="">把散落的题目，整理成属于自己的知识地图。</p>
+            <div data-v-c5b31f5e="" class="hero-actions"><a data-v-c5b31f5e="" href="/notebook/new" class="btn"><svg data-v-c5b31f5e="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14 M5 12h14"></path>
+                </svg>新建错题</a><a data-v-c5b31f5e="" href="/review?mode=due" class="btn secondary"><svg data-v-c5b31f5e="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path>
+                </svg>开始复习</a></div>
+          </div>
+          <div data-v-c5b31f5e="" class="hero-art" aria-hidden="true">
+            <div data-v-c5b31f5e="" class="orbit orbit-one"></div>
+            <div data-v-c5b31f5e="" class="orbit orbit-two"></div>
+            <div data-v-c5b31f5e="" class="art-chip chip-one">{ learn }</div>
+            <div data-v-c5b31f5e="" class="art-center"><svg data-v-c5b31f5e="" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m8 7-5 5 5 5 m8-10 5 5-5 5 m-3-13-2 16"></path>
+              </svg><small data-v-c5b31f5e="">CodeReview</small></div>
+            <div data-v-c5b31f5e="" class="art-chip chip-two">✓ understood</div><span data-v-c5b31f5e="" class="spark-one">✦</span><span data-v-c5b31f5e="" class="spark-two">✧</span>
+          </div>
+        </section>
+        <section data-v-6dae7351="" data-v-336c5134="" class="knowledge-map">
+          <header data-v-6dae7351="" class="panel-head">
+            <div data-v-6dae7351="">
+              <h2 data-v-6dae7351="">我的知识地图</h2>
+              <p data-v-6dae7351="">全部章节与标签，找到你想回看的那道题。</p>
+            </div><button data-v-6dae7351="" type="button" class="text-button"> 管理章节 </button>
+          </header>
+          <div data-v-6dae7351="" class="knowledge-search"><svg data-v-6dae7351="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0 M16 16l5 5"></path>
+            </svg><input data-v-6dae7351="" aria-label="搜索章节、标签或题目名称" placeholder="搜索章节、标签或题目名称" maxlength="100" value=""></div>
+          <section data-v-6dae7351="" class="directory-section">
+            <div data-v-6dae7351="" class="directory-label">
+              <h3 data-v-6dae7351=""><svg data-v-6dae7351="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 7V4h7l2 3h9v13H3z"></path>
+                </svg>全部章节 <span data-v-6dae7351="">0</span></h3><button data-v-6dae7351="" type="button" class="text-button"> ＋ 新建 </button>
+            </div>
+            <div data-v-6dae7351="" class="chapter-tiles"></div>
+            <p data-v-6dae7351="" class="muted">还没有章节，可以从新建章节开始。</p>
+          </section>
+          <section data-v-6dae7351="" class="directory-section tags-section">
+            <div data-v-6dae7351="" class="directory-label">
+              <h3 data-v-6dae7351=""> # 全部标签 <span data-v-6dae7351="">0</span></h3><button data-v-6dae7351="" type="button" class="text-button"> ＋ 新建标签 </button>
+            </div>
+            <div data-v-6dae7351="" class="tag-cloud"></div>
+            <p data-v-6dae7351="" class="muted">还没有标签，点击上方新建。</p>
+          </section>
+          <!--v-if-->
+        </section>
+        <div data-v-336c5134="" class="empty">
+          <h2>从第一道错题开始</h2>
+          <p>记录一道错题，开始建立自己的知识地图。</p><a data-v-336c5134="" href="/notebook/new" class="btn">新建错题</a>
+        </div>
+        <div data-v-336c5134="" class="dashboard-metrics">
+          <article data-v-4fca17c6="" data-v-336c5134="" class="metric-card">
+            <div data-v-4fca17c6=""><span data-v-4fca17c6="">当前错题数</span><span data-v-4fca17c6="" class="metric-icon"><svg data-v-4fca17c6="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z M4 16a3 3 0 0 1 3-3h13 M8 7h7"></path></svg></span></div><button data-v-4fca17c6="" type="button" class="metric-value" aria-label="当前错题数：0">0</button><small data-v-4fca17c6="">按课程和章节持续整理</small>
+          </article>
+          <article data-v-4fca17c6="" data-v-336c5134="" class="metric-card">
+            <div data-v-4fca17c6=""><span data-v-4fca17c6="">今日到期</span><span data-v-4fca17c6="" class="metric-icon"><svg data-v-4fca17c6="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path></svg></span></div><button data-v-4fca17c6="" type="button" class="metric-value" aria-label="今日到期：0">0</button><small data-v-4fca17c6="">不包含已逾期题目</small>
+          </article>
+          <article data-v-4fca17c6="" data-v-336c5134="" class="metric-card">
+            <div data-v-4fca17c6=""><span data-v-4fca17c6="">已逾期</span><span data-v-4fca17c6="" class="metric-icon"><svg data-v-4fca17c6="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path></svg></span></div><button data-v-4fca17c6="" type="button" class="metric-value" aria-label="已逾期：0">0</button><small data-v-4fca17c6="">优先完成，让计划回到正轨</small>
+          </article>
+          <article data-v-4fca17c6="" data-v-336c5134="" class="metric-card">
+            <div data-v-4fca17c6=""><span data-v-4fca17c6="">训练自评掌握比例</span><span data-v-4fca17c6="" class="metric-icon"><svg data-v-4fca17c6="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v18h17 M8 16v-5 M13 16V7 M18 16V8"></path></svg></span></div>
+            <p data-v-4fca17c6="" class="metric-value">—</p><small data-v-4fca17c6="">理解次数 / 训练自评次数</small>
+          </article>
+        </div>
+        <!--v-if-->
+        <div data-v-336c5134="" class="dashboard-columns">
+          <div data-v-336c5134="" class="dashboard-stack">
+            <section data-v-336c5134="" class="dashboard-panel">
+              <header data-v-336c5134="" class="panel-head">
+                <div data-v-336c5134="">
+                  <h2 data-v-336c5134=""> 今日待复习
+                    <!--v-if-->
+                  </h2>
+                  <p data-v-336c5134="">逾期优先，逐步巩固</p>
+                </div><a data-v-336c5134="" href="/review?mode=due" class="">查看全部</a>
+              </header>
+              <div data-v-336c5134="" class="empty">
+                <h2>复习队列暂不可用</h2>
+                <p>请稍后重试。</p>
+              </div>
+              <footer data-v-336c5134="" class="panel-footer"> 不需要一次全部掌握，坚持复盘就很好。 </footer>
+            </section>
+            <section data-v-336c5134="" class="dashboard-panel">
+              <section data-v-3ed9a36f="" data-v-336c5134="" class="activity-chart">
+                <div data-v-3ed9a36f="" class="chart-heading">
+                  <h2 data-v-3ed9a36f="">近 7 天复习</h2><span data-v-3ed9a36f="">已提交的复习次数</span>
+                </div>
+                <div data-v-3ed9a36f="" class="bars" role="img" aria-label="2026-11-26 0 次，2026-11-27 0 次，2026-11-28 0 次，2026-11-29 0 次，2026-11-30 0 次，2026-12-01 0 次，2026-12-02 0 次">
+                  <div data-v-3ed9a36f="" class="bar-column"><span data-v-3ed9a36f=""></span>
+                    <div data-v-3ed9a36f="" class="bar" style="height: 0%;" title="2026-11-26：0 次"></div><small data-v-3ed9a36f="">11/26</small>
+                  </div>
+                  <div data-v-3ed9a36f="" class="bar-column"><span data-v-3ed9a36f=""></span>
+                    <div data-v-3ed9a36f="" class="bar" style="height: 0%;" title="2026-11-27：0 次"></div><small data-v-3ed9a36f="">11/27</small>
+                  </div>
+                  <div data-v-3ed9a36f="" class="bar-column"><span data-v-3ed9a36f=""></span>
+                    <div data-v-3ed9a36f="" class="bar" style="height: 0%;" title="2026-11-28：0 次"></div><small data-v-3ed9a36f="">11/28</small>
+                  </div>
+                  <div data-v-3ed9a36f="" class="bar-column"><span data-v-3ed9a36f=""></span>
+                    <div data-v-3ed9a36f="" class="bar" style="height: 0%;" title="2026-11-29：0 次"></div><small data-v-3ed9a36f="">11/29</small>
+                  </div>
+                  <div data-v-3ed9a36f="" class="bar-column"><span data-v-3ed9a36f=""></span>
+                    <div data-v-3ed9a36f="" class="bar" style="height: 0%;" title="2026-11-30：0 次"></div><small data-v-3ed9a36f="">11/30</small>
+                  </div>
+                  <div data-v-3ed9a36f="" class="bar-column"><span data-v-3ed9a36f=""></span>
+                    <div data-v-3ed9a36f="" class="bar" style="height: 0%;" title="2026-12-01：0 次"></div><small data-v-3ed9a36f="">12/01</small>
+                  </div>
+                  <div data-v-3ed9a36f="" class="bar-column"><span data-v-3ed9a36f=""></span>
+                    <div data-v-3ed9a36f="" class="bar" style="height: 0%;" title="2026-12-02：0 次"></div><small data-v-3ed9a36f="">12/02</small>
+                  </div>
+                </div>
+                <p data-v-3ed9a36f="" class="chart-empty"> 近 7 天暂无复习记录 </p><button data-v-3ed9a36f="" type="button" class="text-button" aria-expanded="false">查看数值表</button>
+                <!--v-if-->
+              </section>
+            </section>
+          </div>
+          <div data-v-336c5134="" class="dashboard-stack">
+            <section data-v-336c5134="" class="dashboard-panel weak-panel">
+              <h2 data-v-336c5134="">建议强化标签</h2>
+              <p data-v-336c5134="" class="muted small">近 5 次训练自评 · 至少 3 次</p>
+              <p data-v-336c5134="" class="muted small">同标签完成至少 3 次训练自评后显示建议。</p>
+            </section>
+            <section data-v-336c5134="" class="dashboard-panel">
+              <header data-v-336c5134="" class="panel-head">
+                <h2 data-v-336c5134="">最近记录</h2><a data-v-336c5134="" href="/notebook" class="">全部错题</a>
+              </header>
+              <div data-v-336c5134="" class="empty">
+                <h2>还没有记录</h2>
+                <p>从一道错题开始。</p>
+              </div>
+            </section>
+            <aside data-v-336c5134="" class="learning-quote">
+              <h3 data-v-336c5134="">理解比记住答案更重要</h3>
+              <p data-v-336c5134="">复盘一次出错的原因，找到能迁移到下一道题的知识。</p>
+            </aside>
+          </div>
+        </div>
+        <dialog data-v-58f385ab="" data-v-336c5134="" class="dialog" aria-label="管理章节">
+          <header>
+            <h2>管理章节</h2><button type="button">关闭</button>
+          </header>
+          <div data-v-58f385ab="" class="directory-tabs" role="group" aria-label="目录类别"><button data-v-58f385ab="" type="button" aria-pressed="false">课程</button><button data-v-58f385ab="" type="button" aria-pressed="true">章节</button><button data-v-58f385ab="" type="button" aria-pressed="false">标签</button></div>
+          <form data-v-58f385ab=""><label data-v-58f385ab="">所属课程<select data-v-58f385ab="">
+                <option data-v-58f385ab="" value="">选择课程</option>
+              </select></label>
+            <div data-v-58f385ab="" class="muted"> 还没有课程。<button data-v-58f385ab="" type="button" class="text-button"> 先新建课程 </button></div><label data-v-58f385ab="">章节名称<input data-v-58f385ab="" maxlength="80" required="" aria-invalid="false"></label>
+            <!--v-if-->
+            <div data-v-58f385ab="" class="form-actions"><button data-v-58f385ab="" type="submit" class="btn primary" aria-busy="false">新建章节</button>
+              <!--v-if-->
+            </div>
+          </form>
+          <!--v-if-->
+          <!--v-if-->
+          <ul data-v-58f385ab="" class="directory-items"></ul>
+        </dialog>
+      </div>
+    </main>
+    <p data-v-e7291ef4="" class="workspace-footer">CodeReview · 让错误成为理解的起点</p>
+  </div>
+  <dialog data-v-aecf95d6="" data-v-e7291ef4="" class="dialog" aria-label="数据备份与恢复">
+    <header>
+      <h2>数据备份与恢复</h2><button type="button">关闭</button>
+    </header>
+    <section data-v-aecf95d6="" class="backup-section">
+      <h3 data-v-aecf95d6="">导出当前记录</h3>
+      <p data-v-aecf95d6="">保存课程、章节、标签、错题、截图与学习记录。</p><button data-v-aecf95d6="" type="button" class="btn primary" aria-busy="false">导出 JSON 备份</button>
+    </section>
+    <section data-v-aecf95d6="" class="backup-section">
+      <h3 data-v-aecf95d6="">恢复备份</h3>
+      <p data-v-aecf95d6="">选择 JSON 文件，查看校验后的预览，再确认覆盖。</p><input data-v-aecf95d6="" class="file-input" type="file" accept=".json,application/json" aria-label="选择 JSON 备份"><button data-v-aecf95d6="" type="button" class="btn secondary" aria-busy="false">选择备份文件</button>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </section>
+  </dialog>
+  <div data-v-e7291ef4="" class="toast-host" aria-live="polite"></div>
+</div>
+[90m [2m❯[22m BaseWrapper.get node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:[2m7279:15[22m[39m
+[36m [2m❯[22m tests/a/bootstrap.test.js:[2m105:20[22m[39m
+    [90m103|[39m     [35mawait[39m router[33m.[39m[34mpush[39m([32m'/'[39m)
+    [90m104|[39m     const wrapper = mount(App, { global: { plugins: [pinia, router] } …
+    [90m105|[39m     [34mexpect[39m(wrapper[33m.[39m[35mget[39m([32m'[role="status"]'[39m)[33m.[39m[34mtext[39m())[33m.[39m[34mtoContain[39m([32m'演示数据'[39m)
+    [90m   |[39m                    [31m^[39m
+    [90m106|[39m     expect(wrapper.get('nav[aria-label="主导航"]').findAll('a')).toHaveLe…
+    [90m107|[39m     [35mfor[39m ([35mconst[39m [path[33m,[39m title] [35mof[39m [
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/a/router.test.js[2m > [22mpublic routing assembly[2m > [22mrejects external returnTo and invalid prefilled chapter
+[31m[1mAssertionError[22m: expected { returnTo: '/notebook' } to deeply equal { returnTo: '/notebook', …(1) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "chapterId": "ch-search",[39m
+[2m    "returnTo": "/notebook",[22m
+[2m  }[22m
+
+[36m [2m❯[22m tests/a/router.test.js:[2m139:45[22m[39m
+    [90m137|[39m     [34mexpect[39m(router[33m.[39mcurrentRoute[33m.[39mvalue[33m.[39mquery)[33m.[39m[34mtoEqual[39m({})
+    [90m138|[39m     await router.push('/notebook/new?returnTo=/notebook&chapterId=ch-s…
+    [90m139|[39m     [34mexpect[39m(router[33m.[39mcurrentRoute[33m.[39mvalue[33m.[39mquery)[33m.[39m[34mtoEqual[39m({
+    [90m   |[39m                                             [31m^[39m
+    [90m140|[39m       returnTo[33m:[39m [32m'/notebook'[39m[33m,[39m
+    [90m141|[39m       chapterId[33m:[39m [32m'ch-search'[39m[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m13 passed[39m[22m[90m (15)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m103 passed[39m[22m[90m (107)[39m
+[2m   Start at [22m 19:55:27
+[2m   Duration [22m 7.01s[2m (environment 82%, transform 8%, import 8%, tests 2%)[22m
+
+EXIT=1
