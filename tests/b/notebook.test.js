@@ -3,6 +3,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import fixture from '../../team/07_冻结接口与联调/fixture.schema4.json'
 import catalog from '../../src/data/courseCatalog.json'
 import exercises from '../../src/data/exercises/member-b.json'
+import { STORAGE_KEY } from '../../src/domain/constants.js'
 import {
   notebookCommands as handlers,
   validateNotebookInput,
@@ -336,8 +337,19 @@ describe('URL 筛选与 notebook 门面', () => {
   })
 
   it('标签 OR、课程状态关键词 AND、默认数据计数和空日期排序', () => {
+    const workspace = useWorkspaceStore()
+    const readFixture = vi
+      .spyOn(Storage.prototype, 'getItem')
+      .mockImplementation((key) =>
+        key === STORAGE_KEY ? JSON.stringify(fixture) : null,
+      )
+    try {
+      expect(workspace.initialize().ok).toBe(true)
+    } finally {
+      readFixture.mockRestore()
+    }
     const store = useNotebookStore()
-    const db = useWorkspaceStore().db
+    const db = workspace.db
     const selection = (query) =>
       store
         .filterQuestions(parseNotebookQuery(query, db).filter)
