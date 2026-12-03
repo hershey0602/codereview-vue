@@ -4,8 +4,11 @@ import {
   aggregateExercises,
   loadLocal,
 } from '../../src/services/exerciseRepository.js'
+import memberB from '../../src/data/exercises/member-b.json'
+import memberC from '../../src/data/exercises/member-c.json'
 
 const catalog = fixtureDb()
+const fourMembersDelivered = memberB.length > 0 && memberC.length > 0
 
 describe('exercise repository', () => {
   it('aggregates real member files with checked references', async () => {
@@ -24,6 +27,22 @@ describe('exercise repository', () => {
       ),
     ).toBe(true)
   })
+
+  it.skipIf(!fourMembersDelivered)(
+    'includes checked questions from all four member files',
+    async () => {
+      const result = await loadLocal()
+      expect(result.ok).toBe(true)
+      const ids = result.value.map((exercise) => exercise.id)
+      for (const prefix of ['ex-a-', 'ex-b-', 'ex-c-', 'ex-d-'])
+        expect(
+          ids.filter((id) => id.startsWith(prefix)).length,
+        ).toBeGreaterThan(0)
+      expect(
+        result.value.every((exercise) => exercise.verified === false),
+      ).toBe(true)
+    },
+  )
 
   it('rejects duplicate ids with the offending source', () => {
     const exercise = fixtureDb().exercises[0]

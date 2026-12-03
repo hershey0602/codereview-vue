@@ -9,7 +9,7 @@ import { STORAGE_KEY } from '../../src/domain/constants.js'
 
 const Blank = { template: '<div />' }
 
-async function render(withFixture) {
+async function render(withFixture, query = {}) {
   const pinia = createPinia()
   setActivePinia(pinia)
   if (withFixture)
@@ -31,7 +31,7 @@ async function render(withFixture) {
       { path: '/practice', name: 'practice', component: Blank },
     ],
   })
-  router.push('/analytics')
+  router.push({ path: '/analytics', query })
   await router.isReady()
   const wrapper = mount(AnalyticsView, {
     global: { plugins: [pinia, router] },
@@ -73,6 +73,34 @@ describe('AnalyticsView', () => {
   it('separates an empty database from a filter with no match', async () => {
     const { wrapper } = await render(false)
     expect(wrapper.text()).toContain('从第一道错题开始')
+    wrapper.unmount()
+  })
+
+  it('shows a no-match state with a clear-filter action when a course has logs but no questions', async () => {
+    const db = fixtureDb()
+    db.courses.push({
+      id: 'course-empty',
+      name: '无题课程',
+      color: '#123456',
+      createdAt: '2026-11-30T04:00:00.000Z',
+    })
+    for (const log of db.practiceLogs) log.courseIdSnapshot = 'course-empty'
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db))
+    const { wrapper, router } = await render(false, {
+      courseId: 'course-empty',
+      range: '30d',
+    })
+    expect(wrapper.text()).toContain('没有符合条件的记录')
+    expect(wrapper.text()).not.toContain('从第一道错题开始')
+    const clear = wrapper
+      .findAll('button')
+      .find((button) => button.text() === '清除课程筛选')
+    expect(clear).toBeTruthy()
+    await clear.trigger('click')
+    await flushPromises()
+    expect(router.currentRoute.value.query.courseId).toBeUndefined()
+    expect(wrapper.text()).toContain('66.7%')
+    expect(wrapper.text()).not.toContain('没有符合条件的记录')
     wrapper.unmount()
   })
 
