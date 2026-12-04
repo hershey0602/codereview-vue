@@ -1,0 +1,52 @@
+{
+  "browser": "Microsoft Edge 158.0.4370.45",
+  "fixture": "Production routes with the read-only G0 workspace",
+  "sizes": [
+    {
+      "width": 375,
+      "result": "passed",
+      "checks": [
+        "refreshed filter",
+        "three routes fit viewport",
+        "local code scroll",
+        "review/practice hrefs",
+        "dirty cancel",
+        "retained filter",
+        "form error focus"
+      ]
+    },
+    {
+      "width": 768,
+      "result": "passed",
+      "checks": [
+        "refreshed filter",
+        "three routes fit viewport",
+        "local code scroll",
+        "review/practice hrefs",
+        "dirty cancel",
+        "retained filter",
+        "form error focus"
+      ]
+    },
+    {
+      "width": 1440,
+      "result": "passed",
+      "checks": [
+        "refreshed filter",
+        "three routes fit viewport",
+        "local code scroll",
+        "review/practice hrefs",
+        "dirty cancel",
+        "retained filter",
+        "form error focus"
+      ]
+    }
+  ],
+  "scenarios": [
+    "Read-only code comparison copied the original reference code",
+    "CRLF paste recognized, manual override canceled then confirmed, original statement remained",
+    "Real canvas composition, reorder, invalid image retained both prior images, image-only save passed B validation, G0 write rejection retained draft",
+    "Unknown question recovery, debounced search, clear filters"
+  ],
+  "errors": []
+}
