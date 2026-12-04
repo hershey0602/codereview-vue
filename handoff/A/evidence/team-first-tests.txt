@@ -1,0 +1,519 @@
+
+> codereview-vue@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/hershey/Documents/ChatGPT/前端开发实训
+
+ ❯ tests/a/bootstrap.test.js (5 tests | 2 failed) 212ms
+   ❯ shared baseline contracts and data safety (5)
+     × keeps the schema4 fixture deeply readonly, shared, and detached from seed 33ms
+     × resolves new before dynamic IDs and handles the five menus and 404 121ms
+ ❯ tests/a/router.test.js (6 tests | 1 failed) 99ms
+   ❯ public routing assembly (6)
+     × rejects external returnTo and invalid prefilled chapter 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/a/bootstrap.test.js > shared baseline contracts and data safety > keeps the schema4 fixture deeply readonly, shared, and detached from seed
+AssertionError: expected { Object (schemaVersion, revision, ...) } to deeply equal { Object (schemaVersion, revision, ...) }
+
+- Expected
++ Received
+
+  {
+-   "chapters": [
+-     {
+-       "courseId": "course-ds",
+-       "createdAt": "2026-11-30T04:00:00.000Z",
+-       "id": "ch-search",
+-       "name": "查找",
+-     },
+-     {
+-       "courseId": "course-ds",
+-       "createdAt": "2026-11-30T04:00:00.000Z",
+-       "id": "ch-stack",
+-       "name": "栈与队列",
+-     },
+-   ],
+-   "courses": [
+-     {
+-       "color": "#6156D9",
+-       "createdAt": "2026-11-30T04:00:00.000Z",
+-       "id": "course-ds",
+-       "name": "数据结构",
+-     },
+-   ],
+-   "exercises": [
+-     {
+-       "chapterId": "ch-search",
+-       "createdAt": "2026-11-30T04:00:00.000Z",
+-       "description": "给定升序数组和目标值，返回第一次出现的位置，找不到返回 -1。",
+-       "difficulty": "medium",
+-       "explanation": "找到目标仍向左缩小区间。此fixture标记未核验，不能称标准题库。",
+-       "id": "ex-binary-first",
+-       "language": "javascript",
+-       "referenceCode": "function firstIndex(nums, target) {
+-   let left=0, right=nums.length-1, answer=-1;
+-   while (left<=right) {
+-     const mid=Math.floor((left+right)/2);
+-     if(nums[mid]>=target) {
+-       if(nums[mid]===target) answer=mid;
+-       right=mid-1;
+-     } else left=mid+1;
+-   }
+-   return answer;
+- }",
+-       "sampleInput": "nums=[1,2,2,5], target=2",
+-       "sampleOutput": "1",
+-       "sourceRef": "AI辅助编写的联调示例，待人工核验",
+-       "sourceType": "local",
+-       "tagIds": [
+-         "tag-binary",
+-         "tag-boundary",
+-       ],
+-       "title": "二分查找：返回第一次出现的位置",
+-       "verified": false,
+-     },
+-   ],
+-   "practiceLogs": [
+-     {
+-       "answeredAt": "2026-12-02T02:00:00.000Z",
+-       "attemptId": "attempt-01",
+-       "chapterIdSnapshot": "ch-search",
+-       "courseIdSnapshot": "course-ds",
+-       "exerciseId": "ex-binary-first",
+-       "exerciseSnapshot": {
+-         "chapterId": "ch-search",
+-         "createdAt": "2026-11-30T04:00:00.000Z",
+-         "description": "给定升序数组和目标值，返回第一次出现的位置，找不到返回 -1。",
+-         "difficulty": "medium",
+-         "explanation": "找到目标仍向左缩小区间。此fixture标记未核验，不能称标准题库。",
+-         "id": "ex-binary-first",
+-         "language": "javascript",
+-         "referenceCode": "function firstIndex(nums, target) {
+-   let left=0, right=nums.length-1, answer=-1;
+-   while (left<=right) {
+-     const mid=Math.floor((left+right)/2);
+-     if(nums[mid]>=target) {
+-       if(nums[mid]===target) answer=mid;
+-       right=mid-1;
+-     } else left=mid+1;
+-   }
+-   return answer;
+- }",
+-         "sampleInput": "nums=[1,2,2,5], target=2",
+-         "sampleOutput": "1",
+-         "sourceRef": "AI辅助编写的联调示例，待人工核验",
+-         "sourceType": "local",
+-         "tagIds": [
+-           "tag-binary",
+-           "tag-boundary",
+-         ],
+-         "title": "二分查找：返回第一次出现的位置",
+-         "verified": false,
+-       },
+-       "id": "practice-01",
+-       "isCorrect": null,
+-       "selfRating": "needs_work",
+-       "sessionId": "practice-session-01",
+-       "sourceQuestionId": "q-binary-01",
+-       "submittedCode": "function firstIndex(nums, target) {
+-   let left=0, right=nums.length-1, answer=-1;
+-   while (left<=right) {
+-     const mid=Math.floor((left+right)/2);
+-     if(nums[mid]>=target) {
+-       if(nums[mid]===target) answer=mid;
+-       right=mid-1;
+-     } else left=mid+1;
+-   }
+-   return answer;
+- }",
+-       "tagIdsSnapshot": [
+-         "tag-binary",
+-         "tag-boundary",
+-       ],
+-     },
+-     {
+-       "answeredAt": "2026-12-02T03:00:00.000Z",
+-       "attemptId": "attempt-02",
+-       "chapterIdSnapshot": "ch-search",
+-       "courseIdSnapshot": "course-ds",
+-       "exerciseId": "ex-binary-first",
+-       "exerciseSnapshot": {
+-         "chapterId": "ch-search",
+-         "createdAt": "2026-11-30T04:00:00.000Z",
+-         "description": "给定升序数组和目标值，返回第一次出现的位置，找不到返回 -1。",
+-         "difficulty": "medium",
+-         "explanation": "找到目标仍向左缩小区间。此fixture标记未核验，不能称标准题库。",
+-         "id": "ex-binary-first",
+-         "language": "javascript",
+-         "referenceCode": "function firstIndex(nums, target) {
+-   let left=0, right=nums.length-1, answer=-1;
+-   while (left<=right) {
+-     const mid=Math.floor((left+right)/2);
+-     if(nums[mid]>=target) {
+-       if(nums[mid]===target) answer=mid;
+-       right=mid-1;
+-     } else left=mid+1;
+-   }
+-   return answer;
+- }",
+-         "sampleInput": "nums=[1,2,2,5], target=2",
+-         "sampleOutput": "1",
+-         "sourceRef": "AI辅助编写的联调示例，待人工核验",
+-         "sourceType": "local",
+-         "tagIds": [
+-           "tag-binary",
+-           "tag-boundary",
+-         ],
+-         "title": "二分查找：返回第一次出现的位置",
+-         "verified": false,
+-       },
+-       "id": "practice-02",
+-       "isCorrect": null,
+-       "selfRating": "understood",
+-       "sessionId": "practice-session-01",
+-       "sourceQuestionId": "q-binary-01",
+-       "submittedCode": "function firstIndex(nums, target) {
+-   let left=0, right=nums.length-1, answer=-1;
+-   while (left<=right) {
+-     const mid=Math.floor((left+right)/2);
+-     if(nums[mid]>=target) {
+-       if(nums[mid]===target) answer=mid;
+-       right=mid-1;
+-     } else left=mid+1;
+-   }
+-   return answer;
+- }",
+-       "tagIdsSnapshot": [
+-         "tag-binary",
+-         "tag-boundary",
+-       ],
+-     },
+-     {
+-       "answeredAt": "2026-12-02T04:00:00.000Z",
+-       "attemptId": "attempt-03",
+-       "chapterIdSnapshot": "ch-search",
+-       "courseIdSnapshot": "course-ds",
+-       "exerciseId": "ex-binary-first",
+-       "exerciseSnapshot": {
+-         "chapterId": "ch-search",
+-         "createdAt": "2026-11-30T04:00:00.000Z",
+-         "description": "给定升序数组和目标值，返回第一次出现的位置，找不到返回 -1。",
+-         "difficulty": "medium",
+-         "explanation": "找到目标仍向左缩小区间。此fixture标记未核验，不能称标准题库。",
+-         "id": "ex-binary-first",
+-         "language": "javascript",
+-         "referenceCode": "function firstIndex(nums, target) {
+-   let left=0, right=nums.length-1, answer=-1;
+-   while (left<=right) {
+-     const mid=Math.floor((left+right)/2);
+-     if(nums[mid]>=target) {
+-       if(nums[mid]===target) answer=mid;
+-       right=mid-1;
+-     } else left=mid+1;
+-   }
+-   return answer;
+- }",
+-         "sampleInput": "nums=[1,2,2,5], target=2",
+-         "sampleOutput": "1",
+-         "sourceRef": "AI辅助编写的联调示例，待人工核验",
+-         "sourceType": "local",
+-         "tagIds": [
+-           "tag-binary",
+-           "tag-boundary",
+-         ],
+-         "title": "二分查找：返回第一次出现的位置",
+-         "verified": false,
+-       },
+-       "id": "practice-03",
+-       "isCorrect": null,
+-       "selfRating": "understood",
+-       "sessionId": "practice-session-01",
+-       "sourceQuestionId": "q-binary-01",
+-       "submittedCode": "function firstIndex(nums, target) {
+-   let left=0, right=nums.length-1, answer=-1;
+-   while (left<=right) {
+-     const mid=Math.floor((left+right)/2);
+-     if(nums[mid]>=target) {
+-       if(nums[mid]===target) answer=mid;
+-       right=mid-1;
+-     } else left=mid+1;
+-   }
+-   return answer;
+- }",
+-       "tagIdsSnapshot": [
+-         "tag-binary",
+-         "tag-boundary",
+-       ],
+-     },
+-   ],
+-   "questions": [
+-     {
+-       "chapterId": "ch-search",
+-       "createdAt": "2026-11-30T04:00:00.000Z",
+-       "description": "在升序数组中查找目标，返回下标，不存在返回 -1。",
+-       "difficulty": "medium",
+-       "favorite": true,
+-       "id": "q-binary-01",
+-       "images": [],
+-       "language": "javascript",
+-       "mastery": "weak",
+-       "mergedImage": null,
+-       "nextReviewDate": "2026-12-02",
+-       "note": "区间没有缩小。
+-
+- 来源：联调fixture，不是真实用户记录
+-
+- 原错误类型：boundary",
+-       "rawStatement": "",
+-       "referenceCode": "left = mid + 1;",
+-       "sampleInput": "nums=[1,3,5], target=3",
+-       "sampleOutput": "1",
+-       "tagIds": [
+-         "tag-binary",
+-         "tag-boundary",
+-       ],
+-       "title": "二分查找边界更新遗漏",
+-       "updatedAt": "2026-11-30T04:00:00.000Z",
+-       "wrongCode": "left = mid;",
+-     },
+-     {
+-       "chapterId": "ch-stack",
+-       "createdAt": "2026-11-30T04:00:00.000Z",
+-       "description": "判断括号字符串是否合法，空字符串也需要正确处理。",
+-       "difficulty": "medium",
+-       "favorite": false,
+-       "id": "q-stack-01",
+-       "images": [],
+-       "language": "javascript",
+-       "mastery": "learning",
+-       "mergedImage": null,
+-       "nextReviewDate": "2026-12-01",
+-       "note": "来源：联调fixture，不是真实用户记录
+-
+- 原错误类型：boundary",
+-       "rawStatement": "",
+-       "referenceCode": "if (stack.length === 0) return false;",
+-       "sampleInput": "s=\"([])\"",
+-       "sampleOutput": "true",
+-       "tagIds": [
+-         "tag-stack",
+-       ],
+-       "title": "栈括号匹配遗漏空栈判断",
+-       "updatedAt": "2026-11-30T04:00:00.000Z",
+-       "wrongCode": "stack.pop();",
+-     },
+-     {
+-       "chapterId": "ch-search",
+-       "createdAt": "2026-11-30T04:00:00.000Z",
+-       "description": "在升序数组中查找目标，返回下标，不存在返回 -1。",
+-       "difficulty": "medium",
+-       "favorite": false,
+-       "id": "q-mastered-01",
+-       "images": [],
+-       "language": "javascript",
+-       "mastery": "mastered",
+-       "mergedImage": null,
+-       "nextReviewDate": null,
+-       "note": "区间没有缩小。
+-
+- 来源：联调fixture，不是真实用户记录
+-
+- 原错误类型：boundary",
+-       "rawStatement": "",
+-       "referenceCode": "left = mid + 1;",
+-       "sampleInput": "nums=[1,3,5], target=3",
+-       "sampleOutput": "1",
+-       "tagIds": [
+-         "tag-binary",
+-       ],
+-       "title": "闭区间查找结束条件",
+-       "updatedAt": "2026-11-30T04:00:00.000Z",
+-       "wrongCode": "left = mid;",
+-     },
+-   ],
+-   "reviewLogs": [
+-     {
+-       "answerCode": "function isValid(s) { return s.length === 0; }",
+-       "chapterIdSnapshot": "ch-stack",
+-       "courseIdSnapshot": "course-ds",
+-       "id": "review-01",
+-       "nextReviewDate": "2026-12-01",
+-       "questionId": "q-stack-01",
+-       "questionTitleSnapshot": "栈括号匹配遗漏空栈判断",
+-       "rating": "uncertain",
+-       "reviewedAt": "2026-11-28T04:00:00.000Z",
+-       "sessionId": "review-session-01",
+-       "tagIdsSnapshot": [
+-         "tag-stack",
+-       ],
+-     },
+-   ],
++   "chapters": [],
++   "courses": [],
++   "exercises": [],
++   "practiceLogs": [],
++   "questions": [],
++   "reviewLogs": [],
+    "revision": 0,
+    "schemaVersion": 4,
+    "settings": {
+-     "initialized": true,
+-     "mode": "demo",
+-   },
+-   "tags": [
+-     {
+-       "createdAt": "2026-11-30T04:00:00.000Z",
+-       "id": "tag-binary",
+-       "name": "二分查找",
+-     },
+-     {
+-       "createdAt": "2026-11-30T04:00:00.000Z",
+-       "id": "tag-boundary",
+-       "name": "边界条件",
++     "initialized": false,
++     "mode": "personal",
+    },
+-     {
+-       "createdAt": "2026-11-30T04:00:00.000Z",
+-       "id": "tag-stack",
+-       "name": "栈",
+-     },
+-   ],
++   "tags": [],
+  }
+
+ ❯ tests/a/bootstrap.test.js:46:26
+     44|     expect(workspace.initialize().ok).toBe(true)
+     45|     expect(workspace.ready).toBe(true)
+     46|     expect(workspace.db).toEqual(
+       |                          ^
+     47|       readJson('team/07_冻结接口与联调/fixture.schema4.json'),
+     48|     )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/a/bootstrap.test.js > shared baseline contracts and data safety > resolves new before dynamic IDs and handles the five menus and 404
+Error: Unable to get [role="status"] within: <div data-v-e7291ef4="" class="shell"><a data-v-e7291ef4="" class="skip-link" href="#main-content">跳到主要内容</a>
+  <!--v-if-->
+  <aside data-v-0355add9="" class="sidebar" aria-label="学习空间导航"><a data-v-0355add9="" aria-current="page" href="/" class="router-link-active router-link-exact-active logo"><span data-v-0355add9="" class="logo-mark"><svg data-v-0355add9="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5 m8-10 5 5-5 5 m-3-13-2 16"></path></svg></span>CodeReview</a>
+    <p data-v-0355add9="" class="brand-sub">RETHINK. REVIEW. GROW.</p>
+    <!--v-if-->
+    <p data-v-0355add9="" class="nav-caption">WORKSPACE</p>
+    <nav data-v-0355add9="" aria-label="主导航"><a data-v-0355add9="" aria-current="page" href="/" class="router-link-active router-link-exact-active nav-item active"><svg data-v-0355add9="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"></path>
+        </svg>学习总览
+        <!--v-if-->
+      </a><a data-v-0355add9="" href="/notebook" class="nav-item"><svg data-v-0355add9="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z M4 16a3 3 0 0 1 3-3h13 M8 7h7"></path>
+        </svg>我的错题本
+        <!--v-if-->
+      </a><a data-v-0355add9="" href="/review" class="nav-item"><svg data-v-0355add9="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path>
+        </svg>开始复习
+        <!--v-if-->
+      </a><a data-v-0355add9="" href="/practice" class="nav-item"><svg data-v-0355add9="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"></path>
+        </svg>强化训练
+        <!--v-if-->
+      </a><a data-v-0355add9="" href="/analytics" class="nav-item"><svg data-v-0355add9="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 3v18h17 M8 16v-5 M13 16V7 M18 16V8"></path>
+        </svg>学习分析
+        <!--v-if-->
+      </a></nav>
+    <div data-v-0355add9="" class="side-bottom">
+      <div data-v-0355add9="" class="side-tip"><strong data-v-0355add9="">每一道错题，都值得理解。</strong>
+        <p data-v-0355add9="">把错误留下，把理解带走。</p>
+      </div><button data-v-0355add9="" type="button" class="nav-item backup-entry"><svg data-v-0355add9="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12 m-4-4 4 4 4-4 M5 15v6h14v-6"></path>
+        </svg>备份与恢复 </button>
+      <div data-v-0355add9="" class="side-profile"><span data-v-0355add9="" class="avatar">CR</span>
+        <div data-v-0355add9="">我的学习空间<small data-v-0355add9="">LOCAL WORKSPACE</small></div>
+      </div>
+    </div>
+  </aside>
+  <div data-v-e7291ef4="" class="main">
+    <header data-v-855a51f8="" data-v-e7291ef4="" class="topbar"><button data-v-855a51f8="" class="mobile-toggle" type="button" aria-expanded="false" aria-label="打开导航"><svg data-v-855a51f8="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6h16 M4 12h16 M4 18h16"></path>
+        </svg></button>
+      <nav data-v-855a51f8="" class="breadcrumbs" aria-label="面包屑"><a data-v-855a51f8="" aria-current="page" href="/" class="router-link-active router-link-exact-active">学习空间</a><span data-v-855a51f8="" aria-hidden="true">/</span>
+        <!--v-if-->
+        <!--v-if--><b data-v-855a51f8="">学习总览</b>
+      </nav>
+      <div data-v-855a51f8="" class="top-actions"><span data-v-855a51f8="">我的学习空间</span><button data-v-855a51f8="" type="button" aria-label="备份与恢复"><svg data-v-855a51f8="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12 m-4-4 4 4 4-4 M5 15v6h14v-6"></path>
+          </svg></button><span data-v-855a51f8="" class="avatar">CR</span></div>
+    </header>
+    <!--v-if-->
+    <main data-v-e7291ef4="" id="main-content" class="content" tabindex="-1">
+      <section data-v-e7291ef4="" class="card initialize-panel">
+        <h1 data-v-e7291ef4="">开启你的学习空间</h1>
+        <p data-v-e7291ef4="">载入演示数据了解工作台，或从第一道错题开始。</p>
+        <div data-v-e7291ef4=""><button data-v-e7291ef4="" type="button" class="btn primary" aria-busy="false">载入演示数据</button><button data-v-e7291ef4="" type="button" class="btn secondary" aria-busy="false">空白开始</button></div>
+        <!--v-if-->
+      </section>
+    </main>
+    <p data-v-e7291ef4="" class="workspace-footer">CodeReview · 让错误成为理解的起点</p>
+  </div>
+  <dialog data-v-aecf95d6="" data-v-e7291ef4="" class="dialog" aria-label="数据备份与恢复">
+    <header>
+      <h2>数据备份与恢复</h2><button type="button">关闭</button>
+    </header>
+    <section data-v-aecf95d6="" class="backup-section">
+      <h3 data-v-aecf95d6="">导出当前记录</h3>
+      <p data-v-aecf95d6="">保存课程、章节、标签、错题、截图与学习记录。</p><button data-v-aecf95d6="" type="button" class="btn primary" aria-busy="false">导出 JSON 备份</button>
+    </section>
+    <section data-v-aecf95d6="" class="backup-section">
+      <h3 data-v-aecf95d6="">恢复备份</h3>
+      <p data-v-aecf95d6="">选择 JSON 文件，查看校验后的预览，再确认覆盖。</p><input data-v-aecf95d6="" class="file-input" type="file" accept=".json,application/json" aria-label="选择 JSON 备份"><button data-v-aecf95d6="" type="button" class="btn secondary" aria-busy="false">选择备份文件</button>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </section>
+  </dialog>
+  <div data-v-e7291ef4="" class="toast-host" aria-live="polite"></div>
+</div>
+ ❯ BaseWrapper.get node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:7279:15
+ ❯ tests/a/bootstrap.test.js:110:20
+    108|     await router.push('/')
+    109|     const wrapper = mount(App, { global: { plugins: [pinia, router] } …
+    110|     expect(wrapper.get('[role="status"]').text()).toContain('演示数据')
+       |                    ^
+    111|     expect(wrapper.get('nav[aria-label="主导航"]').findAll('a')).toHaveLe…
+    112|     for (const [path, title] of [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/a/router.test.js > public routing assembly > rejects external returnTo and invalid prefilled chapter
+AssertionError: expected { returnTo: '/notebook' } to deeply equal { returnTo: '/notebook', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "chapterId": "ch-search",
+    "returnTo": "/notebook",
+  }
+
+ ❯ tests/a/router.test.js:139:45
+    137|     expect(router.currentRoute.value.query).toEqual({})
+    138|     await router.push('/notebook/new?returnTo=/notebook&chapterId=ch-s…
+    139|     expect(router.currentRoute.value.query).toEqual({
+       |                                             ^
+    140|       returnTo: '/notebook',
+    141|       chapterId: 'ch-search',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 23 passed (25)
+      Tests  3 failed | 214 passed (217)
+   Start at  09:09:39
+   Duration  7.68s (environment 69%, transform 18%, import 7%, tests 6%, worker 1%)
+
+Environment  jsdom was created 25 times · 60.50s total, 69% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

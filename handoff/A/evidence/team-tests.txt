@@ -1,0 +1,17 @@
+
+> codereview-vue@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/hershey/Documents/ChatGPT/前端开发实训
+
+
+ Test Files  25 passed (25)
+      Tests  217 passed (217)
+   Start at  09:15:04
+   Duration  7.19s (environment 74%, import 10%, tests 9%, transform 7%, worker 1%)
+
+Environment  jsdom was created 25 times · 59.56s total, 74% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
