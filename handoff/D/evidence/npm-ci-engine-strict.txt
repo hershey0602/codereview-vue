@@ -1,0 +1,7 @@
+npm error code EBADENGINE
+npm error engine Unsupported engine
+npm error engine Not compatible with your version of node/npm: codereview-vue@0.0.0
+npm error notsup Not compatible with your version of node/npm: codereview-vue@0.0.0
+npm error notsup Required: {"node":"24.13.0","npm":"11.6.2"}
+npm error notsup Actual:   {"npm":"10.9.9","node":"v22.23.4"}
+npm error A complete log of this run can be found in: C:\Users\26331\AppData\Local\npm-cache\_logs\2026-12-02T11_43_59_853Z-debug-0.log

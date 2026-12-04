@@ -1,12 +1,51 @@
-// G0 placeholder. Owner: D. Replace in G1; see src/domain/ports.d.ts.
-/** G0 signature: see team/07_冻结接口与联调/API_REGISTRY.json and src/domain/ports.d.ts. */
-export async function loadLocal() {
-  return {
-    ok: false,
-    error: {
-      code: 'INTERNAL_ERROR',
-      message: '真实数据层尚未接入',
-      retryable: false,
-    },
+// Owner D. Aggregates four independent member files into one checked collection.
+import catalog from '../data/courseCatalog.json'
+import memberA from '../data/exercises/member-a.json'
+import memberB from '../data/exercises/member-b.json'
+import memberC from '../data/exercises/member-c.json'
+import memberD from '../data/exercises/member-d.json'
+import { ERROR_CODES } from '../domain/constants.js'
+import { fail, ok, validateExercise } from '../domain/validation.js'
+
+/**
+ * Pure aggregator; `sources` can be replaced by tests with in-memory fixtures.
+ * @param {{file:string;items:unknown[]}[]} sources
+ * @param {{chapters:unknown[];tags:unknown[]}} references
+ */
+export function aggregateExercises(sources, references) {
+  const result = [],
+    ids = new Map()
+  for (const source of sources) {
+    if (!Array.isArray(source.items))
+      return fail(ERROR_CODES.VALIDATION_ERROR, `${source.file} 不是题目数组`)
+    for (const [index, item] of source.items.entries()) {
+      const checked = validateExercise(item, {
+        catalog: references,
+        path: `${source.file}[${index}]`,
+      })
+      if (!checked.ok) return checked
+      const id = checked.value.id
+      if (ids.has(id))
+        return fail(
+          ERROR_CODES.VALIDATION_ERROR,
+          `训练题 ID 重复：${id}（${ids.get(id)} 与 ${source.file}[${index}]）`,
+        )
+      ids.set(id, `${source.file}[${index}]`)
+      result.push(checked.value)
+    }
   }
+  return ok(result)
+}
+
+/** @returns {Promise<import('../domain/contracts').Result<import('../domain/contracts').Exercise[]>>} */
+export async function loadLocal() {
+  return aggregateExercises(
+    [
+      { file: 'member-a.json', items: memberA },
+      { file: 'member-b.json', items: memberB },
+      { file: 'member-c.json', items: memberC },
+      { file: 'member-d.json', items: memberD },
+    ],
+    catalog,
+  )
 }
