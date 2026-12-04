@@ -1,0 +1,13 @@
+
+> codereview-vue@0.0.0 test
+> vitest run tests/c --pool=threads
+
+
+ RUN  v5.1.2 C:/Users/hi/Documents/Codex/2026-12-01/codereview-https-github-com-hershey0602-codereview/work/codereview-vue
+
+
+ Test Files  6 passed (6)
+      Tests  86 passed (86)
+   Start at  20:53:10
+   Duration  2.82s (environment 79%, import 9%, tests 7%, transform 5%, worker 1%)
+
