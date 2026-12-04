@@ -1,1 +1,53 @@
-[]
+[
+  {
+    "id": "ex-d-count-target",
+    "title": "统计有序数组中目标值出现次数",
+    "chapterId": "ch-search",
+    "tagIds": ["tag-binary", "tag-boundary"],
+    "language": "javascript",
+    "difficulty": "medium",
+    "description": "给定非递减整数数组 nums 和整数 target，返回 target 在 nums 中出现的次数。要求 O(log n) 时间：分别求第一个不小于 target 与第一个大于 target 的下标。空数组、全为 target、target 不存在都要正确处理。",
+    "sampleInput": "nums = [1, 2, 2, 2, 4], target = 2",
+    "sampleOutput": "3",
+    "referenceCode": "function countTarget(nums, target) {\n  function lowerBound(value) {\n    let left = 0, right = nums.length;\n    while (left < right) {\n      const mid = left + Math.floor((right - left) / 2);\n      if (nums[mid] < value) left = mid + 1;\n      else right = mid;\n    }\n    return left;\n  }\n  return lowerBound(target + 1) - lowerBound(target);\n}",
+    "explanation": "左闭右开区间 [left,right) 每次比较都能排除一半。lowerBound(target) 是首个可插入 target 的位置，lowerBound(target + 1) 是首个大于 target 的位置；两者之差即出现次数。整数溢出语言需改用 upperBound(target)。",
+    "sourceType": "local",
+    "sourceRef": "成员 D 原创题目，待成员 A 交叉复核；不可视为已审核权威题库",
+    "verified": false,
+    "createdAt": "2026-12-01T06:00:00.000Z"
+  },
+  {
+    "id": "ex-d-bracket-stack",
+    "title": "三种括号的栈匹配与首个错误位置",
+    "chapterId": "ch-stack",
+    "tagIds": ["tag-stack", "tag-boundary"],
+    "language": "javascript",
+    "difficulty": "medium",
+    "description": "给定只含 ()[]{} 的字符串 s，判断是否合法匹配；若不合法，返回第一个使匹配失败的下标，合法则返回 -1。空字符串合法。要求一次线性扫描，遇到右括号时先检查栈是否为空。",
+    "sampleInput": "s = \"([{}])\"；s = \"([)]\"",
+    "sampleOutput": "-1；2",
+    "referenceCode": "function firstBracketError(s) {\n  const stack = [];\n  const pairs = { ')': '(', ']': '[', '}': '{' };\n  for (let i = 0; i < s.length; i++) {\n    const ch = s[i];\n    if (ch === '(' || ch === '[' || ch === '{') {\n      stack.push({ ch, index: i });\n    } else {\n      if (stack.length === 0) return i;\n      const top = stack.pop();\n      if (top.ch !== pairs[ch]) return i;\n    }\n  }\n  return stack.length ? stack[stack.length - 1].index : -1;\n}",
+    "explanation": "左括号连字符与下标入栈；右括号先判断空栈，再比对栈顶类型。扫描结束后仍有剩余左括号时，最靠内的一对最先出错，因此返回栈顶下标。",
+    "sourceType": "local",
+    "sourceRef": "成员 D 原创题目，待成员 A 交叉复核；不可视为已审核权威题库",
+    "verified": false,
+    "createdAt": "2026-12-01T06:00:00.000Z"
+  },
+  {
+    "id": "ex-d-longest-window",
+    "title": "非负数组中的最长合规子数组",
+    "chapterId": "ch-search",
+    "tagIds": ["tag-boundary"],
+    "language": "javascript",
+    "difficulty": "hard",
+    "description": "给定非负整数数组 nums 与整数 limit，返回总和不超过 limit 的最长连续子数组长度。要求 O(n) 滑动窗口；nums 全为 0、limit 为 0、数组为空都要正确处理，不要求返回子数组本身。",
+    "sampleInput": "nums = [3, 1, 2, 4, 0], limit = 5",
+    "sampleOutput": "3",
+    "referenceCode": "function longestWithinLimit(nums, limit) {\n  let left = 0, sum = 0, best = 0;\n  for (let right = 0; right < nums.length; right++) {\n    sum += nums[right];\n    while (left <= right && sum > limit) {\n      sum -= nums[left];\n      left++;\n    }\n    best = Math.max(best, right - left + 1);\n  }\n  return best;\n}",
+    "explanation": "右边界只增不减，左边界仅在总和超出 limit 时右移；非负前提保证 shrinking 不会错过更优窗口。每次收缩后以当前窗口长度更新答案，空数组自然返回 0。",
+    "sourceType": "local",
+    "sourceRef": "成员 D 原创题目，待成员 A 交叉复核；不可视为已审核权威题库",
+    "verified": false,
+    "createdAt": "2026-12-01T06:00:00.000Z"
+  }
+]

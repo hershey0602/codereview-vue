@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 C:/Users/hershey/Documents/ChatGPT/前端开发实训
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  09:42:36
+   Duration  1.77s (environment 77%, tests 15%, transform 5%, import 2%, worker 1%)
+

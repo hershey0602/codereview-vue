@@ -1,0 +1,18 @@
+
+> codereview-vue@0.0.0 test
+> vitest run tests/c --pool=threads
+
+
+ RUN  v5.1.2 C:/Users/hi/Documents/Codex/2026-12-01/codereview-https-github-com-hershey0602-codereview/work/codereview-vue
+
+
+ Test Files  5 passed (5)
+      Tests  77 passed (77)
+   Start at  16:42:02
+   Duration  3.33s (environment 80%, import 9%, transform 6%, tests 4%, worker 1%)
+
+npm notice
+npm notice New minor version of npm available! 11.6.2 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice

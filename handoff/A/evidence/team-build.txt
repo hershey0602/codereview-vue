@@ -1,0 +1,14 @@
+
+> codereview-vue@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 159 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:   0.31 kB
+dist/assets/index-Ia4T0VAB.css   46.04 kB │ gzip:   9.38 kB
+dist/assets/index-BOJIuf0V.js   328.16 kB │ gzip: 109.95 kB
+
+✓ built in 834ms

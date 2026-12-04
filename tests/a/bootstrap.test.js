@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import { mount, flushPromises } from '@vue/test-utils'
@@ -10,6 +10,7 @@ import { useNotebookStore } from '../../src/stores/notebook.js'
 import { useReviewStore } from '../../src/stores/review.js'
 import { usePracticeStore } from '../../src/stores/practice.js'
 import { commandHandlers } from '../../src/domain/commands/index.js'
+import { STORAGE_KEY } from '../../src/domain/constants.js'
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'))
 function expectRejected(result) {
   expect(result).toMatchObject({
@@ -24,7 +25,17 @@ function expectRejected(result) {
   })
   expect(result.error.message.trim()).not.toBe('')
 }
-beforeEach(() => setActivePinia(createPinia()))
+beforeEach(() => {
+  localStorage.clear()
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date('2026-12-02T04:00:00.000Z'))
+  setActivePinia(createPinia())
+})
+afterEach(() => {
+  vi.restoreAllMocks()
+  vi.useRealTimers()
+  localStorage.clear()
+})
 describe('shared baseline contracts and data safety', () => {
   it('provides every manifest file and runtime registry export', async () => {
     const base = 'team/07_冻结接口与联调/'
@@ -37,20 +48,41 @@ describe('shared baseline contracts and data safety', () => {
       expect(module[e.export], e.file + ':' + e.export).toBeDefined()
     }
   })
-  it('keeps the schema4 fixture deeply readonly, shared, and detached from seed', () => {
+  it('starts empty, selects the shared demo explicitly and persists commands without changing the seed', async () => {
     const workspace = useWorkspaceStore(),
       notebook = useNotebookStore()
     expect(workspace.ready).toBe(false)
     expect(workspace.initialize().ok).toBe(true)
     expect(workspace.ready).toBe(true)
+    expect(workspace.db.settings.initialized).toBe(false)
+    expect(workspace.db.questions).toEqual([])
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(null)
+    expect(workspace.initialize('demo').ok).toBe(true)
     expect(workspace.db).toEqual(
       readJson('team/07_冻结接口与联调/fixture.schema4.json'),
     )
     expect(notebook.questionById('q-binary-01')).toBe(workspace.db.questions[0])
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    workspace.db.questions[0].title = 'mutation'
-    expect(workspace.db.questions[0].title).toBe('二分查找边界更新遗漏')
-    warn.mockRestore()
+    const seed = JSON.stringify(
+      (await import('../../src/data/demoDb.json')).default,
+    )
+    const originalFavorite = notebook.questionById('q-binary-01').favorite
+    const result = await notebook.setFavorite(
+      'q-binary-01',
+      !originalFavorite,
+      'a-real-favorite',
+    )
+    expect(result.ok).toBe(true)
+    expect(workspace.revision).toBe(1)
+    expect(notebook.questionById('q-binary-01').favorite).toBe(
+      !originalFavorite,
+    )
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY))).toEqual(workspace.db)
+    expect(
+      JSON.stringify((await import('../../src/data/demoDb.json')).default),
+    ).toBe(seed)
+    const reloaded = useWorkspaceStore(createPinia())
+    expect(reloaded.initialize().ok).toBe(true)
+    expect(reloaded.db).toEqual(workspace.db)
   })
   it('rejects invalid writes without changing database, revision, sessions or browser storage', async () => {
     const workspace = useWorkspaceStore(),
@@ -104,7 +136,8 @@ describe('shared baseline contracts and data safety', () => {
     )
     expect(router.resolve('/notebook/q-binary-01').name).toBe('question-detail')
     const pinia = createPinia()
-    useWorkspaceStore(pinia).initialize()
+    const workspace = useWorkspaceStore(pinia)
+    workspace.initialize('demo')
     await router.push('/')
     const wrapper = mount(App, { global: { plugins: [pinia, router] } })
     expect(wrapper.get('[role="status"]').text()).toContain('演示数据')
@@ -124,9 +157,17 @@ describe('shared baseline contracts and data safety', () => {
     }
     await router.push('/notebook/new')
     await flushPromises()
-    await wrapper.get('main button').trigger('click')
+    const before = localStorage.getItem(STORAGE_KEY)
+    await wrapper.get('main form').trigger('submit')
     await flushPromises()
-    expect(wrapper.get('[role="alert"]').text()).toBe('真实数据层尚未接入')
+    expect(wrapper.get('#notebook-title').attributes('aria-invalid')).toBe(
+      'true',
+    )
+    expect(wrapper.get('#notebook-chapter').attributes('aria-invalid')).toBe(
+      'true',
+    )
+    expect(router.currentRoute.value.name).toBe('question-create')
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(before)
     wrapper.unmount()
   })
   it('preserves registered component props and events', async () => {

@@ -1,0 +1,186 @@
+
+> codereview-vue@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/hershey/Documents/ChatGPT/前端开发实训
+
+ ❯ tests/a/team-integration.test.js (7 tests | 7 failed) 599ms
+   ❯ leader review of real combined modules (7)
+     × returns focus to the floating AI button after closing its panel 387ms
+     × preserves trailing newlines and indentation through notebook, review and practice saves 29ms
+     × reports malformed directory entries as a Result instead of throwing during startup 31ms
+     × restores a validated backup after a damaged local snapshot without clearing first 81ms
+     × accepts a valid PNG screenshot through the shared database validator 7ms
+     × makes the shipped local practice bank usable after choosing personal mode 30ms
+     × rejects a changed session when an already persisted attempt is resubmitted 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/a/team-integration.test.js > leader review of real combined modules > returns focus to the floating AI button after closing its panel
+AssertionError: expected <textarea …(4)></textarea> to be <button data-v-14053f42 …(3)>…(1)</button> // Object.is equality
+
+- Expected
++ Received
+
+- <button
+-   aria-label="AI 助手"
+-   class="ai-floating"
+-   data-v-14053f42=""
+-   type="button"
+- >
+-   <span
+-     aria-hidden="true"
+-     data-v-14053f42=""
+-   >
+-     ✦
+-   </span>
+-    AI 助手 
+- </button>
++ <textarea
++   data-v-ba633215=""
++   maxlength="2000"
++   placeholder="描述你的疑惑…"
++   rows="3"
++ />
+
+ ❯ tests/a/team-integration.test.js:64:38
+     62|       await close.trigger('click')
+     63|       await flushPromises()
+     64|       expect(document.activeElement).toBe(
+       |                                      ^
+     65|         wrapper.get('button[aria-label="AI 助手"]').element,
+     66|       )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/a/team-integration.test.js > leader review of real combined modules > preserves trailing newlines and indentation through notebook, review and practice saves
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/a/team-integration.test.js:111:7
+    109|     expect(
+    110|       (await notebook.createQuestion(input, 'whitespace-question')).ok,
+    111|     ).toBe(true)
+       |       ^
+    112|     const review = useReviewStore()
+    113|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/a/team-integration.test.js > leader review of real combined modules > reports malformed directory entries as a Result instead of throwing during startup
+AssertionError: expected [Function] to not throw an error but 'TypeError: Cannot read properties of …' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"TypeError: Cannot read properties of null (reading 'id')"
+
+ ❯ tests/a/team-integration.test.js:140:12
+    138|     expect(() => {
+    139|       result = workspace.initialize()
+    140|     }).not.toThrow()
+       |            ^
+    141|     expect(result).toMatchObject({
+    142|       ok: false,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/a/team-integration.test.js > leader review of real combined modules > restores a validated backup after a damaged local snapshot without clearing first
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/a/team-integration.test.js:166:23
+    164|     expect(localStorage.getItem(STORAGE_KEY)).toBe(damaged)
+    165|     const result = await workspace.replaceFromImport(preview.value.pre…
+    166|     expect(result.ok).toBe(true)
+       |                       ^
+    167|     expect(workspace.initializationError).toBe(null)
+    168|     expect(workspace.db.questions).toEqual(fixture.questions)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/a/team-integration.test.js > leader review of real combined modules > accepts a valid PNG screenshot through the shared database validator
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/a/team-integration.test.js:184:43
+    182|       },
+    183|     ]
+    184|     expect(validateDatabase(database).ok).toBe(true)
+       |                                           ^
+    185|   })
+    186|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/a/team-integration.test.js > leader review of real combined modules > makes the shipped local practice bank usable after choosing personal mode
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/a/team-integration.test.js:194:49
+    192|     expect(workspace.db.practiceLogs).toEqual([])
+    193|     const practice = usePracticeStore()
+    194|     expect((await practice.loadExercises()).ok).toBe(true)
+       |                                                 ^
+    195|     expect(practice.exercises.length).toBeGreaterThanOrEqual(12)
+    196|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/a/team-integration.test.js > leader review of real combined modules > rejects a changed session when an already persisted attempt is resubmitted
+AssertionError: expected { ok: true, value: { …(3) } } to match object { ok: false, …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": {
+-     "code": "DUPLICATE_SUBMISSION",
+-   },
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ tests/a/team-integration.test.js:226:20
+    224|       { expectedRevision: workspace.revision },
+    225|     )
+    226|     expect(result).toMatchObject({
+       |                    ^
+    227|       ok: false,
+    228|       error: { code: 'DUPLICATE_SUBMISSION' },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed | 26 passed (27)
+      Tests  7 failed | 220 passed (227)
+   Start at  09:43:59
+   Duration  15.37s (environment 74%, tests 9%, import 9%, transform 8%, worker 1%)
+
+Environment  jsdom was created 27 times · 137.39s total, 74% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

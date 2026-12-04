@@ -1,6 +1,30 @@
-// G0 placeholder. Owner: D. Replace in G1; see src/domain/ports.d.ts.
-/** G0 signature: see team/07_冻结接口与联调/API_REGISTRY.json and src/domain/ports.d.ts. */
+// Owner D. Route query parsing for P06; never throws at the page boundary.
+import { ANALYSIS_RANGES } from '../constants.js'
+
+function first(value) {
+  return Array.isArray(value) ? value[0] : value
+}
+
+/**
+ * @param {Record<string, unknown>} query
+ * @param {{courses: {id: string}[]}} catalog
+ * @returns {{filter: import('../contracts').AnalysisFilter, warnings: string[]}}
+ */
 export function parseAnalysisQuery(query, catalog) {
-  void [query, catalog]
-  throw new Error('G0: parseAnalysisQuery 尚未实现，由 D 在 G1 接手')
+  const warnings = []
+  const requestedRange = first(query?.range)
+  const range = ANALYSIS_RANGES.includes(requestedRange)
+    ? requestedRange
+    : '30d'
+  if (requestedRange !== undefined && range !== requestedRange)
+    warnings.push('时间范围无效，已使用近 30 天')
+  const requestedCourse = first(query?.courseId)
+  const courseId =
+    typeof requestedCourse === 'string' &&
+    catalog?.courses?.some((course) => course.id === requestedCourse)
+      ? requestedCourse
+      : null
+  if (typeof requestedCourse === 'string' && requestedCourse && !courseId)
+    warnings.push('课程不存在或已删除，已显示全部课程')
+  return { filter: { courseId, range }, warnings }
 }

@@ -1,0 +1,154 @@
+
+> codereview-vue@0.0.0 test
+> vitest run tests/c/ac-review-regression.test.js --pool=threads
+
+
+ RUN  v5.1.2 C:/Users/hi/Documents/Codex/2026-12-01/codereview-https-github-com-hershey0602-codereview/work/codereview-vue
+
+ ❯ tests/c/ac-review-regression.test.js (9 tests | 7 failed) 325ms
+   ❯ C-01 course boundaries (injected catalog) (2)
+     × limits all chapters to the selected course, including courses with no chapters 102ms
+   ❯ C-02 active attempt source (4)
+     × links to the form source for /practice?mode=ai 52ms
+     × links to the form source for /practice?mode=ai&sourceQuestionId=q-binary-01 32ms
+     × honors an explicitly cleared source instead of restoring the URL source 30ms
+     × warns only when the actual attempt source is deleted and never links to the old URL source 25ms
+   ❯ C-03 capped chat history (3)
+     × clears the matching sent draft and scrolls when a new answer keeps the history length at 20 15ms
+     × retains the draft on failure, then clears it after a successful retry 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/c/ac-review-regression.test.js > C-01 course boundaries (injected catalog) > limits all chapters to the selected course, including courses with no chapters
+AssertionError: expected '强化训练当前支持参考实现对照与自评，尚未接入自动判题。按标签查找按章节查找…' not to contain '另一课程测试题'
+
+Expected: "另一课程测试题"
+Received: "强化训练当前支持参考实现对照与自评，尚未接入自动判题。按标签查找按章节查找AI出题搜索题目排序最近入库题名排序 清除筛选 课程全部课程数据结构其他课程空课程章节全部章节数据结构 / 查找数据结构 / 栈与队列2 道编程题 二分查找：返回第一次出现的位置javascriptmedium查找二分查找边界条件给定升序数组和目标值，返回第一次出现的位置，找不到返回 -1。本地题目·待核验 开始训练 另一课程测试题javascriptmedium其他章节二分查找边界条件给定升序数组和目标值，返回第一次出现的位置，找不到返回 -1。本地题目·待核验 开始训练"
+
+ ❯ tests/c/ac-review-regression.test.js:88:32
+     86|     await courseSelect().setValue(workspace.db.courses[0].id)
+     87|     expect(wrapper.text()).toContain(original)
+     88|     expect(wrapper.text()).not.toContain('另一课程测试题')
+       |                                ^
+     89|     await courseSelect().setValue('course-empty')
+     90|     expect(wrapper.findAll('article')).toHaveLength(0)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/c/ac-review-regression.test.js > C-02 active attempt source > links to the form source for /practice?mode=ai
+TypeError: Cannot read properties of undefined (reading 'attributes')
+ ❯ tests/c/ac-review-regression.test.js:133:24
+    131|     const { practice } = await startGenerated(path, selected)
+    132|     expect(practice.attempt.sourceQuestionId).toBe(selected)
+    133|     expect(link('返回原题').attributes('href')).toBe(`/notebook/${selected…
+       |                        ^
+    134|     expect(wrapper.text()).not.toContain('来源错题已删除')
+    135|     practice.setCode('return 1')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/c/ac-review-regression.test.js > C-02 active attempt source > links to the form source for /practice?mode=ai&sourceQuestionId=q-binary-01
+AssertionError: expected '/notebook/q-binary-01' to be '/notebook/q-mastered-01' // Object.is equality
+
+Expected: "/notebook/q-mastered-01"
+Received: "/notebook/q-binary-01"
+
+ ❯ tests/c/ac-review-regression.test.js:133:45
+    131|     const { practice } = await startGenerated(path, selected)
+    132|     expect(practice.attempt.sourceQuestionId).toBe(selected)
+    133|     expect(link('返回原题').attributes('href')).toBe(`/notebook/${selected…
+       |                                             ^
+    134|     expect(wrapper.text()).not.toContain('来源错题已删除')
+    135|     practice.setCode('return 1')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/c/ac-review-regression.test.js > C-02 active attempt source > honors an explicitly cleared source instead of restoring the URL source
+AssertionError: expected DOMWrapper{ …(2) } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+DOMWrapper {
+  "isDisabled": [Function anonymous],
+  "wrapperElement": <a
+    class=""
+    href="/notebook/q-binary-01"
+  >
+    返回原题
+  </a>,
+}
+
+ ❯ tests/c/ac-review-regression.test.js:147:26
+    145|     )
+    146|     expect(practice.attempt.sourceQuestionId).toBe(null)
+    147|     expect(link('返回原题')).toBeUndefined()
+       |                          ^
+    148|     expect(wrapper.text()).not.toContain('来源错题已删除')
+    149|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/c/ac-review-regression.test.js > C-02 active attempt source > warns only when the actual attempt source is deleted and never links to the old URL source
+AssertionError: expected '强化训练当前支持参考实现对照与自评，尚未接入自动判题。 返回查找 返回原题…' to contain '来源错题已删除'
+
+- Expected
++ Received
+
+- 来源错题已删除
++ 强化训练当前支持参考实现对照与自评，尚未接入自动判题。 返回查找 返回原题二分查找：返回第一次出现的位置本地题目·待核验 · javascript · medium给定升序数组和目标值，返回第一次出现的位置，找不到返回 -1。输入样例nums=[1,2,2,5], target=2输出样例1训练代码javascript
++ Tab 两空格 · Shift+Tab 离开编辑区 · 不执行代码0 / 20000 查看参考实现 训练自评需加强部分理解理解提交状态
+
+ ❯ tests/c/ac-review-regression.test.js:156:28
+    154|     workspace.db.questions = workspace.db.questions.filter(q => q.id !…
+    155|     await flushPromises()
+    156|     expect(wrapper.text()).toContain('来源错题已删除')
+       |                            ^
+    157|     expect(link('返回原题')).toBeUndefined()
+    158|     expect(workspace.db.questions.some(q => q.id === 'q-binary-01')).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/c/ac-review-regression.test.js > C-03 capped chat history > clears the matching sent draft and scrolls when a new answer keeps the history length at 20
+AssertionError: expected 'new question' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ new question
+
+ ❯ tests/c/ac-review-regression.test.js:192:51
+    190|     await wrapper.setProps({ messages: appendAnswer(messages) })
+    191|     await flushPromises()
+    192|     expect(wrapper.get('textarea').element.value).toBe('')
+       |                                                   ^
+    193|     expect(list.scrollTop).toBe(500)
+    194|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/c/ac-review-regression.test.js > C-03 capped chat history > retains the draft on failure, then clears it after a successful retry
+AssertionError: expected 'new question' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ new question
+
+ ❯ tests/c/ac-review-regression.test.js:201:51
+    199|     await button('重试').trigger('click')
+    200|     await wrapper.setProps({ error: null, messages: appendAnswer(messa…
+    201|     expect(wrapper.get('textarea').element.value).toBe('')
+       |                                                   ^
+    202|   })
+    203|   it('preserves a draft edited after sending when the earlier response…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 2 passed (9)
+   Start at  20:50:41
+   Duration  25.59s (environment 91%, transform 4%, import 3%, tests 1%)
+
