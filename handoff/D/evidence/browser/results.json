@@ -1,0 +1,160 @@
+{
+  "results": [
+    {
+      "name": "375x812 no horizontal page overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":375,\"innerWidth\":375,\"overflow\":false}"
+    },
+    {
+      "name": "375x812 analytics buttons have accessible names",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "375x812 fixture metrics render",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375x812 activity chart renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375x812 click-through day detail",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375x812 numeric table available",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375x812 tag trace navigation",
+      "pass": true,
+      "detail": "二分查找 -> http://127.0.0.1:4173/#/notebook"
+    },
+    {
+      "name": "768x1024 no horizontal page overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":768,\"innerWidth\":768,\"overflow\":false}"
+    },
+    {
+      "name": "768x1024 analytics buttons have accessible names",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "768x1024 fixture metrics render",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "768x1024 activity chart renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "768x1024 click-through day detail",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "768x1024 numeric table available",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "768x1024 tag trace navigation",
+      "pass": true,
+      "detail": "二分查找 -> http://127.0.0.1:4173/#/notebook"
+    },
+    {
+      "name": "1440x900 no horizontal page overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":1440,\"innerWidth\":1440,\"overflow\":false}"
+    },
+    {
+      "name": "1440x900 analytics buttons have accessible names",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "1440x900 fixture metrics render",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1440x900 activity chart renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1440x900 click-through day detail",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1440x900 numeric table available",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1440x900 tag trace navigation",
+      "pass": true,
+      "detail": "二分查找 -> http://127.0.0.1:4173/#/notebook"
+    },
+    {
+      "name": "keyboard focus trail has named targets",
+      "pass": true,
+      "detail": "[{\"tag\":\"select\",\"name\":\"全部课程\\n数据结构\",\"outline\":\"solid/3px\",\"shadow\":\"none\"},{\"tag\":\"select\",\"name\":\"近 7 天\\n近 30 天\\n全部时间\",\"outline\":\"solid/3px\",\"shadow\":\"none\"},{\"tag\":\"button\",\"name\":\"清除筛选\",\"outline\":\"solid/3px\",\"shadow\":\"none\"},{\"tag\":\"button\",\"name\":\"0\",\"outline\":\"solid/3px\",\"shadow\":\"none\"},{\"tag\":\"button\",\"name\":\"2\",\"outline\":\"solid/3px\",\"shadow\":\"none\"},{\"tag\":\"button\",\"name\":\"11-04\",\"outline\":\"solid/3px\",\"shadow\":\"none\"},{\"tag\":\"button\",\"name\":\"11-05\",\"outline\":\"solid/3px\",\"shadow\":\"none\"},{\"tag\":\"button\",\"name\":\"11-06\",\"outline\":\"solid/3px\",\"shadow\":\"none\"},{\"tag\":\"button\",\"name\":\"11-07\",\"outline\":\"solid/3px\",\"shadow\":\"none\"},{\"tag\":\"button\",\"name\":\"11-08\",\"outline\":\"solid/3px\",\"shadow\":\"none\"}]"
+    },
+    {
+      "name": "keyboard focus indicator visible",
+      "pass": true,
+      "detail": "[{\"tag\":\"select\",\"name\":\"全部课程\\n数据结构\",\"outline\":\"solid/3px\",\"shadow\":\"none\"},{\"tag\":\"select\",\"name\":\"近 7 天\\n近 30 天\\n全部时间\",\"outline\":\"solid/3px\",\"shadow\":\"none\"},{\"tag\":\"button\",\"name\":\"清除筛选\",\"outline\":\"solid/3px\",\"shadow\":\"none\"},{\"tag\":\"button\",\"name\":\"0\",\"outline\":\"solid/3px\",\"shadow\":\"none\"},{\"tag\":\"button\",\"name\":\"2\",\"outline\":\"solid/3px\",\"shadow\":\"none\"},{\"tag\":\"button\",\"name\":\"11-04\",\"outline\":\"solid/3px\",\"shadow\":\"none\"},{\"tag\":\"button\",\"name\":\"11-05\",\"outline\":\"solid/3px\",\"shadow\":\"none\"},{\"tag\":\"button\",\"name\":\"11-06\",\"outline\":\"solid/3px\",\"shadow\":\"none\"},{\"tag\":\"button\",\"name\":\"11-07\",\"outline\":\"solid/3px\",\"shadow\":\"none\"},{\"tag\":\"button\",\"name\":\"11-08\",\"outline\":\"solid/3px\",\"shadow\":\"none\"}]"
+    },
+    {
+      "name": "keyboard Enter activates day detail",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no-match state rendered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "clear course filter action",
+      "pass": true,
+      "detail": "http://127.0.0.1:4173/#/analytics?range=30d"
+    },
+    {
+      "name": "empty 375 state rendered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "empty 375 no horizontal page overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":375,\"innerWidth\":375,\"overflow\":false}"
+    },
+    {
+      "name": "empty 1440 state rendered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "empty 1440 no horizontal page overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":1440,\"innerWidth\":1440,\"overflow\":false}"
+    },
+    {
+      "name": "no unexpected browser JS errors",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "consoleErrors": []
+}
