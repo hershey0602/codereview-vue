@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useWorkspaceStore } from '../../stores/workspace.js'
 import { useAiStore } from '../../stores/ai.js'
 import AiChatPanel from './AiChatPanel.vue'
@@ -14,6 +14,8 @@ const workspace = useWorkspaceStore(),
 const open = ref(false),
   error = ref(null),
   requestId = ref(null)
+let focusReturn = null,
+  disposed = false
 const question = computed(() =>
   workspace.db.questions.find((q) => q.id === props.questionId),
 )
@@ -33,7 +35,34 @@ function cancel() {
   if (requestId.value) ai.cancel(requestId.value)
 }
 function show() {
-  if (question.value && props.enabled) open.value = true
+  if (!question.value || !props.enabled || open.value) return
+  focusReturn = {
+    element: document.activeElement,
+    questionId: props.questionId,
+    epoch: workspace.importEpoch,
+  }
+  open.value = true
+}
+function reset() {
+  focusReturn = null
+  cancel()
+  open.value = false
+  error.value = null
+  requestId.value = null
+}
+function canRestore(element) {
+  if (
+    !(element instanceof HTMLButtonElement) ||
+    !element.isConnected ||
+    element.matches(':disabled') ||
+    element.closest('[hidden], [inert], [aria-hidden="true"]')
+  )
+    return false
+  for (let node = element; node; node = node.parentElement) {
+    const style = getComputedStyle(node)
+    if (style.display === 'none' || style.visibility !== 'visible') return false
+  }
+  return true
 }
 async function send(input) {
   const id = props.questionId
@@ -51,36 +80,46 @@ async function send(input) {
   }
 }
 watch(
-  () => props.questionId,
-  () => {
-    cancel()
-    open.value = false
-    error.value = null
-    requestId.value = null
-  },
+  [() => props.questionId, () => workspace.importEpoch, () => props.enabled],
+  reset,
+  { flush: 'sync' },
 )
 watch(
   () => question.value?.id,
   (id) => {
     if (!id) {
-      cancel()
-      open.value = false
+      reset()
     }
   },
+  { flush: 'sync' },
 )
-watch(open, (value) => {
-  if (!value) cancel()
-})
 watch(
-  () => workspace.importEpoch,
-  () => {
+  open,
+  async (value) => {
+    if (value) return
     cancel()
-    open.value = false
-    error.value = null
+    const origin = focusReturn
+    focusReturn = null
+    // Run after the shared dialog closes and the floating button becomes visible.
+    await nextTick()
+    if (
+      !disposed &&
+      !open.value &&
+      origin?.questionId === props.questionId &&
+      origin.epoch === workspace.importEpoch &&
+      question.value &&
+      props.enabled &&
+      canRestore(origin.element)
+    )
+      origin.element.focus()
   },
+  { flush: 'post' },
 )
 onMounted(() => ai.refreshCapabilities())
-onBeforeUnmount(cancel)
+onBeforeUnmount(() => {
+  disposed = true
+  reset()
+})
 defineExpose({ open: show })
 </script>
 <template>

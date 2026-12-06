@@ -4,7 +4,7 @@ defineEmits(['toggle'])
 </script>
 <template>
   <button
-    v-if="!expanded"
+    v-show="!expanded"
     type="button"
     class="ai-floating"
     aria-label="AI 助手"
