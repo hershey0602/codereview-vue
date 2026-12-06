@@ -1,0 +1,19 @@
+{
+  "date":"2026-12-01",
+  "main":"a947a484918652247b06e3a44421ca1aaba05c5d",
+  "C":"83db7533d547bdd5c6a1b312d039687f6469c49f",
+  "integrationBase":"2abd2df57c7a785c11128bfb14036ba7f7ff066a",
+  "includesAWorkingFixes":true,
+  "browser":"Chrome, real Vue application using readonly demo workspace",
+  "checks":[
+    {"action":"Reveal empty answer","error":"请先编写代码","focus":"重新作答"},
+    {"action":"Review reveal and submit uncertain","answer":"const answer = 1;\n","error":"真实数据层尚未接入","progressText":"已完成 0/1","keywordSpans":1},
+    {"action":"Open AI panel","status":"AI服务尚未连接","fakeReplies":false},
+    {"action":"Cancel dirty navigation","answerRetained":true},
+    {"action":"Train, reveal, rate understood, submit","code":"function firstIndex() { return 0; }\n","error":"真实数据层尚未接入","savedTextPresent":false},
+    {"action":"Close conditional exit dialog before A fix","consoleError":"TypeError: Cannot read properties of null (reading 'getBoundingClientRect')"},
+    {"action":"Continue answer then confirm leave after A fix","draftRetainedOnCancel":true,"returnedToSetup":true,"consoleErrors":[]}
+  ],
+  "trainingViewports":[{"width":375,"scrollWidth":360},{"width":768,"scrollWidth":753},{"width":1440,"scrollWidth":1425}],
+  "CLogicDiagnostics":"Three isolated failing tests, separately recorded. These browser checks do not claim a real AI provider or successful storage."
+}

@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "command": "npm run lint",
+      "startedAt": "2026-12-01T10:55:29.589Z",
+      "exitCode": 0,
+      "error": null,
+      "evidence": "handoff/A/evidence/ac-integration/lint.txt"
+    },
+    {
+      "command": "npm run format:check",
+      "startedAt": "2026-12-01T10:56:55.5557354Z",
+      "exitCode": 0,
+      "error": null,
+      "evidence": "handoff/A/evidence/ac-integration/format.txt"
+    },
+    {
+      "command": "npm run test",
+      "startedAt": "2026-12-01T10:55:40.899Z",
+      "exitCode": 0,
+      "error": null,
+      "evidence": "handoff/A/evidence/ac-integration/tests.txt"
+    },
+    {
+      "command": "npm run check:contracts",
+      "startedAt": "2026-12-01T10:55:51.297Z",
+      "exitCode": 0,
+      "error": null,
+      "evidence": "handoff/A/evidence/ac-integration/contracts.txt"
+    },
+    {
+      "command": "node scripts/check-a-ownership.mjs",
+      "startedAt": "2026-12-01T10:55:52.565Z",
+      "exitCode": 0,
+      "error": null,
+      "evidence": "handoff/A/evidence/ac-integration/ownership.txt"
+    },
+    {
+      "command": "npm run build",
+      "startedAt": "2026-12-01T10:55:53.434Z",
+      "exitCode": 0,
+      "error": null,
+      "evidence": "handoff/A/evidence/ac-integration/build.txt"
+    }
+  ]
+}
