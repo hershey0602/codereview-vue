@@ -21,6 +21,7 @@ const draft = ref(''),
   consent = ref(false),
   composer = ref(null)
 const list = ref(null),
+  panel = ref(null),
   stickToBottom = ref(true),
   sentDraft = ref(null)
 const canSend = computed(
@@ -50,6 +51,39 @@ function keydown(event) {
     event.preventDefault()
     send()
   }
+}
+function trapFocus(event) {
+  if (event.key !== 'Tab' || !props.modelValue) return
+  const root = panel.value?.$el
+  if (!root) return
+  const controls = [
+    ...root.querySelectorAll(
+      'button, a[href], input, select, textarea, [tabindex]',
+    ),
+  ].filter((element) => {
+    if (
+      element.tabIndex < 0 ||
+      element.matches(':disabled') ||
+      element.closest('[hidden], [inert], [aria-hidden="true"]')
+    )
+      return false
+    for (let node = element; node; node = node.parentElement) {
+      const style = getComputedStyle(node)
+      if (style.display === 'none' || style.visibility !== 'visible')
+        return false
+    }
+    return true
+  })
+  if (!controls.length) return
+  event.preventDefault()
+  const index = controls.indexOf(document.activeElement)
+  const next =
+    index < 0
+      ? event.shiftKey
+        ? controls.length - 1
+        : 0
+      : (index + (event.shiftKey ? -1 : 1) + controls.length) % controls.length
+  controls[next].focus()
 }
 watch(
   () => props.modelValue,
@@ -86,10 +120,12 @@ watch(
 </script>
 <template>
   <BaseDialog
+    ref="panel"
     :model-value="modelValue"
     title="与这道题聊一聊"
     class="ai-panel"
     @update:model-value="$emit('update:modelValue', $event)"
+    @keydown="trapFocus"
   >
     <p class="muted">CodeReview 学习助手</p>
     <section class="context">

@@ -174,4 +174,50 @@ describe('G2-07 AI trigger focus (jsdom with dialog API adapters)', () => {
     expect(ai.sessionsByQuestionId).toEqual({})
     await close(wrapper, 'escape')
   })
+  it('cycles Tab in both directions inside the panel, skipping disabled and hidden controls', async () => {
+    const { wrapper } = await setup()
+    await openFrom(wrapper, 'button[aria-label="AI 助手"]')
+    const closeButton = wrapper.get('dialog header button').element
+    const lastCheckbox = wrapper.findAll('dialog input').at(-1).element
+    const hiddenButton = wrapper.findAll('dialog .suggestions button')[0]
+      .element
+    hiddenButton.style.display = 'none'
+    lastCheckbox.focus()
+    const forward = new KeyboardEvent('keydown', {
+      key: 'Tab',
+      bubbles: true,
+      cancelable: true,
+    })
+    lastCheckbox.dispatchEvent(forward)
+    expect(forward.defaultPrevented).toBe(true)
+    expect(document.activeElement).toBe(closeButton)
+    const backward = new KeyboardEvent('keydown', {
+      key: 'Tab',
+      shiftKey: true,
+      bubbles: true,
+      cancelable: true,
+    })
+    closeButton.dispatchEvent(backward)
+    expect(backward.defaultPrevented).toBe(true)
+    expect(document.activeElement).toBe(lastCheckbox)
+    closeButton.focus()
+    for (let index = 0; index < 20; index++) {
+      document.activeElement.dispatchEvent(
+        new KeyboardEvent('keydown', {
+          key: 'Tab',
+          bubbles: true,
+          cancelable: true,
+        }),
+      )
+      expect(
+        wrapper.get('dialog').element.contains(document.activeElement),
+      ).toBe(true)
+      expect(document.activeElement).not.toBe(hiddenButton)
+      expect(document.activeElement.matches(':disabled')).toBe(false)
+    }
+    await close(wrapper, 'escape')
+    expect(document.activeElement).toBe(
+      wrapper.get('button[aria-label="AI 助手"]').element,
+    )
+  })
 })
