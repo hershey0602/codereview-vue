@@ -162,6 +162,7 @@ function tab(event) {
         ref="input"
         :value="modelValue"
         :readonly="readonly"
+        :aria-label="label || undefined"
         :placeholder="placeholder"
         :aria-describedby="`${id}-help`"
         spellcheck="false"

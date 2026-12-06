@@ -15,6 +15,17 @@ function close() {
     emit('cancel')
   }
 }
+function backdropClick(event) {
+  if (event.target !== event.currentTarget || !props.closeOnBackdrop) return
+  const bounds = event.currentTarget.getBoundingClientRect()
+  if (
+    event.clientX < bounds.left ||
+    event.clientX > bounds.right ||
+    event.clientY < bounds.top ||
+    event.clientY > bounds.bottom
+  )
+    close()
+}
 watch(
   () => props.modelValue,
   async (open) => {
@@ -40,20 +51,7 @@ onBeforeUnmount(() => {
     class="dialog"
     :aria-label="title"
     @cancel.prevent="close"
-    @click="
-      (event) => {
-        const bounds = dialog.getBoundingClientRect()
-        if (
-          event.target === dialog &&
-          closeOnBackdrop &&
-          (event.clientX < bounds.left ||
-            event.clientX > bounds.right ||
-            event.clientY < bounds.top ||
-            event.clientY > bounds.bottom)
-        )
-          close()
-      }
-    "
+    @click="backdropClick"
   >
     <header>
       <h2>{{ title }}</h2>

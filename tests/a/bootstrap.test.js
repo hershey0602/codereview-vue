@@ -11,16 +11,21 @@ import { useReviewStore } from '../../src/stores/review.js'
 import { usePracticeStore } from '../../src/stores/practice.js'
 import { commandHandlers } from '../../src/domain/commands/index.js'
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'))
-const failure = {
-  ok: false,
-  error: {
-    code: 'INTERNAL_ERROR',
-    message: '真实数据层尚未接入',
-    retryable: false,
-  },
+function expectRejected(result) {
+  expect(result).toMatchObject({
+    ok: false,
+    error: {
+      code: expect.stringMatching(
+        /^(INTERNAL_ERROR|NOT_FOUND|VALIDATION_ERROR)$/,
+      ),
+      message: expect.any(String),
+      retryable: expect.any(Boolean),
+    },
+  })
+  expect(result.error.message.trim()).not.toBe('')
 }
 beforeEach(() => setActivePinia(createPinia()))
-describe('G0 common baseline', () => {
+describe('shared baseline contracts and data safety', () => {
   it('provides every manifest file and runtime registry export', async () => {
     const base = 'team/07_冻结接口与联调/'
     for (const file of readJson(base + 'BOOTSTRAP_MANIFEST.json')
@@ -47,7 +52,7 @@ describe('G0 common baseline', () => {
     expect(workspace.db.questions[0].title).toBe('二分查找边界更新遗漏')
     warn.mockRestore()
   })
-  it('fails every write without changing database, revision, sessions or browser storage', async () => {
+  it('rejects invalid writes without changing database, revision, sessions or browser storage', async () => {
     const workspace = useWorkspaceStore(),
       notebook = useNotebookStore(),
       review = useReviewStore(),
@@ -55,11 +60,11 @@ describe('G0 common baseline', () => {
     workspace.initialize()
     const before = JSON.stringify(workspace.db),
       save = vi.spyOn(Storage.prototype, 'setItem')
-    expect(workspace.initialize('personal')).toEqual(failure)
-    expect(
+    const revisionBefore = workspace.revision
+    expectRejected(
       await workspace.execute('review.submit', {}, { expectedRevision: 0 }),
-    ).toEqual(failure)
-    expect(await workspace.replaceFromImport('preview')).toEqual(failure)
+    )
+    expectRejected(await workspace.replaceFromImport('missing-preview'))
     for (const method of [
       'createQuestion',
       'updateQuestion',
@@ -71,23 +76,23 @@ describe('G0 common baseline', () => {
       'renameDirectory',
       'deleteDirectory',
     ])
-      expect(await notebook[method]()).toEqual(failure)
+      expectRejected(await notebook[method]())
     for (const store of [review, practice])
-      expect(await store.submitStatus()).toEqual(failure)
-    expect(review.startSession({ mode: 'due' })).toEqual(failure)
-    expect(practice.startAttempt({ exerciseId: 'ex-binary-first' })).toEqual(
-      failure,
+      expectRejected(await store.submitStatus())
+    expectRejected(
+      review.startSession({ mode: 'single', questionId: 'missing-question' }),
     )
+    expectRejected(practice.startAttempt({ exerciseId: 'missing-exercise' }))
     expect(review.session).toBe(null)
     expect(practice.attempt).toBe(null)
     for (const handler of Object.values(commandHandlers)) {
       const draft = structuredClone(JSON.parse(before))
-      expect(handler(draft, {}, {})).toEqual(failure)
+      expectRejected(handler(draft, {}, {}))
       expect(JSON.stringify(draft)).toBe(before)
     }
     expect(Object.keys(commandHandlers)).toHaveLength(10)
     expect(JSON.stringify(workspace.db)).toBe(before)
-    expect(workspace.revision).toBe(0)
+    expect(workspace.revision).toBe(revisionBefore)
     expect(save).not.toHaveBeenCalled()
     save.mockRestore()
   })

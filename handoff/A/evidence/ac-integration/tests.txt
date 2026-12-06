@@ -1,0 +1,16 @@
+npm run test
+Started: 2026-12-01T10:55:40.899Z
+Exit: 0
+
+> codereview-vue@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/hershey/Documents/ChatGPT/前端开发实训
+
+
+ Test Files  11 passed (11)
+      Tests  129 passed (129)
+   Start at  18:55:43
+   Duration  8.11s (environment 91%, import 5%, tests 3%, transform 2%)
+

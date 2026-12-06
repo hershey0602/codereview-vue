@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
-const directory = 'handoff/A/evidence'
+const directory = process.argv[2] ?? 'handoff/A/evidence'
 mkdirSync(directory, { recursive: true })
 const commands = [
   ['lint', 'npm run lint'],
