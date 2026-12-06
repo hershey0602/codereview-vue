@@ -44,7 +44,7 @@
     "sampleInput": "readings = [18, 18, 21, 16, 17, 15]",
     "sampleOutput": "[3, 2, 1, 2, 1, 0]",
     "referenceCode": "function nextCooler(readings) {\n  const distances = Array(readings.length).fill(0);\n  const pending = [];\n  for (let i = 0; i < readings.length; i++) {\n    while (pending.length && readings[i] < readings[pending.at(-1)]) {\n      const index = pending.pop();\n      distances[index] = i - index;\n    }\n    pending.push(i);\n  }\n  return distances;\n}",
-    "explanation": "栈按温度非递增维护尚未遇到更低温度的下标。当前温度严格下降时逐个解答栈顶，相等时保留。每个下标最多进出栈各一次，额外空间 O(n)。",
+    "explanation": "栈保存尚未遇到更低温度的下标，对应温度从栈底到栈顶非递减。当前温度严格低于栈顶温度时，弹出下标并记录距离。相等温度保留在栈中。每个下标最多入栈和出栈各一次，时间复杂度为 O(n)，额外空间复杂度为 O(n)。",
     "sourceType": "local",
     "sourceRef": "成员 B 使用 Codex 辅助拟定的原创练习，待 A 交叉复核",
     "verified": false,
