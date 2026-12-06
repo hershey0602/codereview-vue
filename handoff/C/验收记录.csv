@@ -14,3 +14,6 @@ C-T12,375宽长行组合Enter与键盘,不横滚不误发可离开,历史三档�
 C-01,课程全部章节与空课程,训练结果限于所选课程,新增回归通过,通过前端回归,Node24.13.0 Vitest threads,8a39503,handoff/C/evidence/ac-after.log,冻结接口未改
 C-02,AI表单来源与URL不同及删除取消,活动训练按attempt来源导航,新增回归通过,通过前端回归,Node24.13.0 Vitest threads,8a39503,handoff/C/evidence/ac-after.log,无真实provider验收
 C-03,固定20条历史失败重试编辑草稿,成功清对应草稿并滚动且保护失败编辑,新增回归通过,通过前端回归,Node24.13.0 Vitest threads,8a39503,handoff/C/evidence/ac-after.log,无新增浏览器验收
+G2-07-UNIT,三入口焦点恢复与失效入口取消及Tab循环,关闭返回原触发点且焦点留在面板,15项新增回归通过且C共101项通过,通过组件回归,Node24.13.0 Vitest threads,7bb6fa7,handoff/C/evidence/g2-r1-c-tests.log,测试替身不替代浏览器
+G2-07-A,组长原始焦点诊断,浮钮关闭后回到原按钮,1通过且6项D诊断不参与定向运行,通过定向诊断,临时集成Vitest threads,12eb68b,handoff/C/evidence/g2-r1-diagnostic.log,全量236通过6失败均为D
+G2-07-MANUAL,详情与复习入口关闭及Esc后Enter重开并测Tab循环,返回原入口且面板内循环,用户在本对话确认正常,通过人工交互未确认精确宽度,用户浏览器操作及对话反馈,见G2-R1修复记录,handoff/C/G2-R1修复记录.md,375与1440宽度和删除导入浏览器矩阵待补

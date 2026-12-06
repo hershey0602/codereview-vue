@@ -1,5 +1,18 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-06",
+  "g2R1": {
+    "sourceCommit": "7bb6fa70a968b08fd9e6c07684a48ba133614824",
+    "mainBaseline": "b314517f12254063de413701852d0e7fac59d5f0",
+    "integrationCommit": "12eb68b21eca2b78b8e1873c3bb549bcd1b8f0d3",
+    "cTests": { "passed": 101, "failed": 0 },
+    "featureTests": { "passed": 153, "failed": 0 },
+    "leaderFocusDiagnostic": { "passed": 1, "excludedByTitle": 6 },
+    "integrationTests": { "passed": 236, "failed": 6, "failureOwner": "D" },
+    "browserEvidence": "User-operated browser and conversation feedback; see G2-R1修复记录.md",
+    "verifiedExactViewportWidths": [],
+    "automatedBrowserQa": false,
+    "publicInterfaceRequests": []
+  },
   "historicalCommandsDate": "2026-12-01",
   "fixCommit": "8a3950308581ae3506fb5084238528556e93b952",
   "mainBaseline": "a947a484918652247b06e3a44421ca1aaba05c5d",
