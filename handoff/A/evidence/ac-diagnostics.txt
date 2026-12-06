@@ -1,0 +1,73 @@
+
+> codereview-vue@0.0.0 test
+> vitest run tests/a/ac-diagnostics.test.js
+
+
+ RUN  v5.1.2 C:/Users/hershey/Documents/ChatGPT/前端开发实训
+
+ ❯ tests/a/ac-diagnostics.test.js (3 tests | 3 failed) 229ms
+   × clears the sent draft when a new answer replaces an old capped history entry 86ms
+   × selected course excludes exercises from another course even with all chapters 67ms
+   × AI-selected source provides a return link to that question 74ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/a/ac-diagnostics.test.js > clears the sent draft when a new answer replaces an old capped history entry
+AssertionError: expected 'new question' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ new question
+
+ ❯ tests/a/ac-diagnostics.test.js:36:49
+     34|   await wrapper.setProps({messages:[...messages.slice(2),{id:'new-user…
+     35|   await flushPromises()
+     36|   expect(wrapper.get('textarea').element.value).toBe('')
+       |                                                 ^
+     37| })
+     38| it('selected course excludes exercises from another course even with a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/a/ac-diagnostics.test.js > selected course excludes exercises from another course even with all chapters
+AssertionError: expected '强化训练当前支持参考实现对照与自评，尚未接入自动判题。按标签查找按章节查找…' not to contain '另一课程测试题'
+
+Expected: "另一课程测试题"
+Received: "强化训练当前支持参考实现对照与自评，尚未接入自动判题。按标签查找按章节查找AI出题搜索题目排序最近入库题名排序 清除筛选 课程全部课程数据结构其他课程章节全部章节数据结构 / 查找数据结构 / 栈与队列2 道编程题 二分查找：返回第一次出现的位置javascriptmedium查找二分查找边界条件给定升序数组和目标值，返回第一次出现的位置，找不到返回 -1。本地题目·待核验 开始训练 另一课程测试题javascriptmedium其他章节二分查找边界条件给定升序数组和目标值，返回第一次出现的位置，找不到返回 -1。本地题目·待核验 开始训练"
+
+ ❯ tests/a/ac-diagnostics.test.js:48:30
+     46|   await course.setValue(workspace.db.courses[0].id)
+     47|   await flushPromises()
+     48|   expect(wrapper.text()).not.toContain('另一课程测试题')
+       |                              ^
+     49| })
+     50| it('AI-selected source provides a return link to that question', async…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/a/ac-diagnostics.test.js > AI-selected source provides a return link to that question
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/a/ac-diagnostics.test.js:63:70
+     61|   await button('开始训练').trigger('click')
+     62|   await flushPromises()
+     63|   expect(wrapper.find('a[href="/notebook/q-mastered-01"]').exists()).t…
+       |                                                                      ^
+     64| })
+     65|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  18:54:34
+   Duration  3.51s (environment 75%, import 10%, tests 7%, transform 7%)
+

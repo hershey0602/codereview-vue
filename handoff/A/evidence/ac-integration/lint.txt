@@ -1,0 +1,7 @@
+npm run lint
+Started: 2026-12-01T10:55:29.589Z
+Exit: 0
+
+> codereview-vue@0.0.0 lint
+> eslint .
+
