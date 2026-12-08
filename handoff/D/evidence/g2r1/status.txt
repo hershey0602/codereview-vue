@@ -1,0 +1,8 @@
+ M handoff/D/evidence/browser/results.json
+ M src/domain/validation.js
+ M src/services/persistence.js
+ M src/stores/workspace.js
+?? "handoff/D/G2-04\345\210\235\345\247\213\345\214\226\347\255\226\347\225\245\346\226\271\346\241\210.md"
+?? handoff/D/evidence/g2r1/
+?? tests/d/g2-validation-repairs.test.js
+?? tests/d/g2-workspace-repairs.test.js

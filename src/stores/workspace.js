@@ -16,7 +16,13 @@ import {
   stableStringify,
   validateDatabase,
 } from '../domain/validation.js'
-import { load, readRawSnapshot, save } from '../services/persistence.js'
+import { resolveImportPreview } from '../services/importService.js'
+import {
+  load,
+  readRawSnapshot,
+  save,
+  saveValidatedRecovery,
+} from '../services/persistence.js'
 
 function nextId() {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID()
@@ -57,6 +63,8 @@ export const useWorkspaceStore = defineStore('workspace', () => {
   const externalChange = ref(false)
   const commandCache = new Map()
   let pending = Promise.resolve()
+  // Raw damaged snapshot observed by initialize(); only a confirmed preview can replace it.
+  let recoveryRaw = null
 
   if (
     typeof window !== 'undefined' &&
@@ -74,12 +82,22 @@ export const useWorkspaceStore = defineStore('workspace', () => {
       if (result.ok && result.value) {
         db.value = result.value
         initializationError.value = null
+        recoveryRaw = null
       } else if (result.ok) {
         db.value = createEmptyDatabase()
         initializationError.value = null
+        recoveryRaw = null
       } else {
         db.value = createEmptyDatabase()
         initializationError.value = result.error
+        // Any load failure with an observable raw snapshot is recoverable only
+        // through a confirmed import preview. Keep the exact damaged string so
+        // a concurrent overwrite can be detected before replacing it.
+        const rawResult = readRawSnapshot()
+        recoveryRaw =
+          rawResult.ok && typeof rawResult.value === 'string'
+            ? rawResult.value
+            : null
       }
       ready.value = true
       externalChange.value = false
@@ -109,6 +127,7 @@ export const useWorkspaceStore = defineStore('workspace', () => {
     db.value = next
     initializationError.value = null
     externalChange.value = false
+    recoveryRaw = null
     commandCache.clear()
     return ok(db.value)
   }
@@ -135,6 +154,7 @@ export const useWorkspaceStore = defineStore('workspace', () => {
       if (!found) return null
       if (
         !samePayload(payload, found, [
+          'sessionId',
           'submittedCode',
           'selfRating',
           'sourceQuestionId',
@@ -242,13 +262,47 @@ export const useWorkspaceStore = defineStore('workspace', () => {
   async function replaceFromImport(previewId) {
     if (typeof previewId !== 'string' || previewId === '')
       return fail(ERROR_CODES.VALIDATION_ERROR, '缺少导入预览 ID')
-    const result = await execute(
-      'import.replace',
-      { previewId, commandId: nextId() },
-      { expectedRevision: db.value.revision },
-    )
-    if (result.ok) importEpoch.value += 1
-    return result
+    if (initializationError.value && recoveryRaw === null)
+      return fail(
+        initializationError.value.code,
+        initializationError.value.message,
+      )
+    if (recoveryRaw === null) {
+      const result = await execute(
+        'import.replace',
+        { previewId, commandId: nextId() },
+        { expectedRevision: db.value.revision },
+      )
+      if (result.ok) importEpoch.value += 1
+      return result
+    }
+    const observedRaw = recoveryRaw
+    return runExclusive(() => {
+      if (recoveryRaw !== observedRaw || externalChange.value)
+        return fail(
+          ERROR_CODES.STALE_REVISION,
+          '损坏记录已变化，请重新选择文件生成预览',
+        )
+      const resolved = resolveImportPreview(previewId, db.value.revision)
+      if (!resolved.ok) return resolved
+      const nextDb = deepClone(resolved.value)
+      nextDb.revision = db.value.revision + 1
+      const validated = validateDatabase(nextDb)
+      if (!validated.ok) return validated
+      const saved = saveValidatedRecovery(validated.value, observedRaw)
+      if (!saved.ok) return saved
+      db.value = validated.value
+      initializationError.value = null
+      externalChange.value = false
+      recoveryRaw = null
+      commandCache.clear()
+      importEpoch.value += 1
+      return ok({
+        data: { revision: validated.value.revision },
+        revision: validated.value.revision,
+        changedIds: [],
+      })
+    })
   }
 
   return {

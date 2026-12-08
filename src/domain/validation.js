@@ -59,12 +59,19 @@ function checkKeys(value, allowed, path, errors) {
 }
 
 function readText(value, path, errors, options = {}) {
-  const { max = LIMITS.text, required = false, min = 0 } = options
+  const {
+    max = LIMITS.text,
+    required = false,
+    min = 0,
+    preserveWhitespace = false,
+  } = options
   if (typeof value !== 'string') {
     errors[path] = '必须是字符串'
     return null
   }
   const length = chars(value)
+  // trim() decides only whether a required field is entirely blank. Content
+  // fields opt into preserving their exact indentation and trailing newline.
   if (required && value.trim().length === 0) {
     errors[path] = '不能为空'
     return null
@@ -73,11 +80,18 @@ function readText(value, path, errors, options = {}) {
     errors[path] = `长度需在 ${min}–${max} 字之间`
     return null
   }
-  if (value !== value.trim() && options.trimmed !== false) {
+  if (!preserveWhitespace && value !== value.trim()) {
     errors[path] = '首尾不能有空白'
     return null
   }
   return value
+}
+
+function readRawText(value, path, errors, options = {}) {
+  return readText(value, path, errors, {
+    ...options,
+    preserveWhitespace: true,
+  })
 }
 
 function readEnum(value, allowed, path, errors) {
@@ -114,16 +128,32 @@ function readIds(value, path, errors, max = LIMITS.maxTags) {
   return result
 }
 
+const MAX_IMAGE_CHARS = 8 * 1024 * 1024
+
 function readImageDataUrl(value, path, errors) {
   if (typeof value !== 'string') {
     errors[path] = '图片必须是 data URL'
     return null
   }
   const match = DATA_URL.exec(value)
+  if (!match) {
+    errors[path] = '仅支持 png/jpeg/webp 的合法 base64 图片'
+    return null
+  }
+  // match[1] is the MIME subtype; match[2] is the actual base64 payload.
+  // Check the body length and canonical '=' padding rather than the MIME name.
+  const encoded = match[2]
+  const padding = encoded.endsWith('==') ? 2 : encoded.endsWith('=') ? 1 : 0
+  const body = padding ? encoded.slice(0, -padding) : encoded
+  const canonicalPadding =
+    (padding === 0 && body.length % 4 === 0) ||
+    (padding === 1 && body.length % 4 === 3) ||
+    (padding === 2 && body.length % 4 === 2)
   if (
-    !match ||
-    match[1].length === 0 ||
-    match[1].length % 4 !== 0 ||
+    encoded.length === 0 ||
+    encoded.length % 4 !== 0 ||
+    !canonicalPadding ||
+    !/^[A-Za-z0-9+/]+$/.test(body) ||
     chars(value) > MAX_IMAGE_CHARS
   ) {
     errors[path] = '仅支持 png/jpeg/webp 的合法 base64 图片'
@@ -131,8 +161,6 @@ function readImageDataUrl(value, path, errors) {
   }
   return value
 }
-
-const MAX_IMAGE_CHARS = 8 * 1024 * 1024
 
 function readScreenshot(value, path, errors) {
   if (!isObject(value)) {
@@ -187,13 +215,19 @@ function readQuestionInput(
   const title = readText(input.title, `${path}.title`, errors, {
     max: LIMITS.title,
     required: true,
-    trimmed: false,
+    preserveWhitespace: true,
   })
   const chapterId = readId(input.chapterId, `${path}.chapterId`, errors)
-  if (chapterId && !db.chapters.some((chapter) => chapter.id === chapterId))
+  if (
+    chapterId &&
+    !db.chapters.some((chapter) => chapter && chapter.id === chapterId)
+  )
     errors[`${path}.chapterId`] = '章节不存在'
   const tagIds = readIds(input.tagIds, `${path}.tagIds`, errors)
-  if (tagIds && !tagIds.every((id) => db.tags.some((tag) => tag.id === id)))
+  if (
+    tagIds &&
+    !tagIds.every((id) => db.tags.some((tag) => tag && tag.id === id))
+  )
     errors[`${path}.tagIds`] = '存在未知标签'
   const language = readEnum(
     input.language,
@@ -207,7 +241,7 @@ function readQuestionInput(
     `${path}.difficulty`,
     errors,
   )
-  const rawStatement = readText(
+  const rawStatement = readRawText(
     input.rawStatement,
     `${path}.rawStatement`,
     errors,
@@ -215,7 +249,7 @@ function readQuestionInput(
       max: LIMITS.rawStatement,
     },
   )
-  const description = readText(
+  const description = readRawText(
     input.description,
     `${path}.description`,
     errors,
@@ -223,7 +257,7 @@ function readQuestionInput(
       max: LIMITS.text,
     },
   )
-  const sampleInput = readText(
+  const sampleInput = readRawText(
     input.sampleInput,
     `${path}.sampleInput`,
     errors,
@@ -231,7 +265,7 @@ function readQuestionInput(
       max: LIMITS.text,
     },
   )
-  const sampleOutput = readText(
+  const sampleOutput = readRawText(
     input.sampleOutput,
     `${path}.sampleOutput`,
     errors,
@@ -239,10 +273,10 @@ function readQuestionInput(
       max: LIMITS.text,
     },
   )
-  const wrongCode = readText(input.wrongCode, `${path}.wrongCode`, errors, {
+  const wrongCode = readRawText(input.wrongCode, `${path}.wrongCode`, errors, {
     max: LIMITS.code,
   })
-  const referenceCode = readText(
+  const referenceCode = readRawText(
     input.referenceCode,
     `${path}.referenceCode`,
     errors,
@@ -250,7 +284,7 @@ function readQuestionInput(
       max: LIMITS.code,
     },
   )
-  const note = readText(input.note, `${path}.note`, errors, {
+  const note = readRawText(input.note, `${path}.note`, errors, {
     max: LIMITS.note,
   })
   let images = null
@@ -368,7 +402,7 @@ function validateCourse(value, path, errors) {
   const name = readText(value.name, `${path}.name`, errors, {
     max: LIMITS.name,
     required: true,
-    trimmed: false,
+    preserveWhitespace: true,
   })
   if (typeof value.color !== 'string' || !COLOR.test(value.color))
     errors[`${path}.color`] = '必须是 #RRGGBB'
@@ -389,7 +423,7 @@ function validateChapter(value, path, errors) {
   const name = readText(value.name, `${path}.name`, errors, {
     max: LIMITS.name,
     required: true,
-    trimmed: false,
+    preserveWhitespace: true,
   })
   if (!isStamp(value.createdAt)) errors[`${path}.createdAt`] = '时间戳无效'
   return errors[path]
@@ -407,7 +441,7 @@ function validateTag(value, path, errors) {
   const name = readText(value.name, `${path}.name`, errors, {
     max: LIMITS.tagName,
     required: true,
-    trimmed: false,
+    preserveWhitespace: true,
   })
   if (!isStamp(value.createdAt)) errors[`${path}.createdAt`] = '时间戳无效'
   return errors[path] ? null : { id, name, createdAt: value.createdAt }
@@ -441,10 +475,15 @@ function validateReviewLog(value, path, errors) {
     `${path}.rating`,
     errors,
   )
-  const answerCode = readText(value.answerCode, `${path}.answerCode`, errors, {
-    max: LIMITS.code,
-    required: true,
-  })
+  const answerCode = readRawText(
+    value.answerCode,
+    `${path}.answerCode`,
+    errors,
+    {
+      max: LIMITS.code,
+      required: true,
+    },
+  )
   const date = value.nextReviewDate
   if (rating === 'mastered' && date !== null)
     errors[`${path}.nextReviewDate`] = '已掌握复习记录的日期必须为 null'
@@ -466,7 +505,7 @@ function validateReviewLog(value, path, errors) {
     `${path}.courseIdSnapshot`,
     errors,
   )
-  readText(
+  readRawText(
     value.questionTitleSnapshot,
     `${path}.questionTitleSnapshot`,
     errors,
@@ -522,7 +561,7 @@ export function validateExercise(value, options = {}) {
   const title = readText(value.title, `${path}.title`, errors, {
     max: LIMITS.title,
     required: true,
-    trimmed: false,
+    preserveWhitespace: true,
   })
   const chapterId =
     value.chapterId === null
@@ -531,7 +570,7 @@ export function validateExercise(value, options = {}) {
   if (
     chapterId &&
     options.catalog &&
-    !options.catalog.chapters.some((c) => c.id === chapterId)
+    !options.catalog.chapters.some((c) => c && c.id === chapterId)
   )
     errors[`${path}.chapterId`] = '章节不存在'
   const tagIds = readIds(value.tagIds, `${path}.tagIds`, errors)
@@ -540,7 +579,9 @@ export function validateExercise(value, options = {}) {
   if (
     tagIds &&
     options.catalog &&
-    !tagIds.every((id) => options.catalog.tags.some((tag) => tag.id === id))
+    !tagIds.every((id) =>
+      options.catalog.tags.some((tag) => tag && tag.id === id),
+    )
   )
     errors[`${path}.tagIds`] = '存在未知标签'
   const language = readEnum(
@@ -555,7 +596,7 @@ export function validateExercise(value, options = {}) {
     `${path}.difficulty`,
     errors,
   )
-  const description = readText(
+  const description = readRawText(
     value.description,
     `${path}.description`,
     errors,
@@ -564,19 +605,19 @@ export function validateExercise(value, options = {}) {
       required: true,
     },
   )
-  const sampleInput = readText(
+  const sampleInput = readRawText(
     value.sampleInput,
     `${path}.sampleInput`,
     errors,
     { max: LIMITS.text },
   )
-  const sampleOutput = readText(
+  const sampleOutput = readRawText(
     value.sampleOutput,
     `${path}.sampleOutput`,
     errors,
     { max: LIMITS.text },
   )
-  const referenceCode = readText(
+  const referenceCode = readRawText(
     value.referenceCode,
     `${path}.referenceCode`,
     errors,
@@ -585,7 +626,7 @@ export function validateExercise(value, options = {}) {
       required: true,
     },
   )
-  const explanation = readText(
+  const explanation = readRawText(
     value.explanation,
     `${path}.explanation`,
     errors,
@@ -658,7 +699,7 @@ function validatePracticeLog(value, path, errors) {
     value.sourceQuestionId === null
       ? null
       : readId(value.sourceQuestionId, `${path}.sourceQuestionId`, errors)
-  const submittedCode = readText(
+  const submittedCode = readRawText(
     value.submittedCode,
     `${path}.submittedCode`,
     errors,
@@ -760,6 +801,46 @@ export function validateDatabase(input) {
     claim(value?.id, `tags[${i}].id`)
     return value
   })
+  // Invalid base-directory entries must not reach chapter/tag .some() lookups.
+  if (
+    courses.some((item) => !item) ||
+    chapters.some((item) => !item) ||
+    tags.some((item) => !item) ||
+    Object.keys(errors).length
+  )
+    return fail(ERROR_CODES.VALIDATION_ERROR, '基础目录校验失败', {
+      fieldErrors: errors,
+    })
+
+  const names = (list, collection) => {
+    const seenNames = new Set()
+    list.forEach((item, i) => {
+      const normalized = item.name.trim().toLowerCase()
+      if (seenNames.has(normalized))
+        errors[`${collection}[${i}].name`] = '名称重复'
+      seenNames.add(normalized)
+    })
+  }
+  names(courses, 'courses')
+  names(tags, 'tags')
+  const courseIds = new Set(courses.map((course) => course.id))
+  chapters.forEach((chapter, i) => {
+    const key = `${chapter.courseId}\u0000${chapter.name.trim().toLowerCase()}`
+    if (!courseIds.has(chapter.courseId))
+      errors[`chapters[${i}].courseId`] = '课程不存在'
+    const duplicate = chapters.findIndex(
+      (other, j) =>
+        j !== i &&
+        `${other.courseId}\u0000${other.name.trim().toLowerCase()}` === key,
+    )
+    if (duplicate >= 0 && duplicate < i)
+      errors[`chapters[${i}].name`] = '同课程名称重复'
+  })
+  if (Object.keys(errors).length)
+    return fail(ERROR_CODES.VALIDATION_ERROR, '基础目录引用校验失败', {
+      fieldErrors: errors,
+    })
+
   const dbRefs = { chapters, tags }
   const questions = input.questions.map((q, i) => {
     const value = validateQuestion(q, dbRefs, `questions[${i}]`, errors)
@@ -811,32 +892,6 @@ export function validateDatabase(input) {
     if (attempts.has(log.attemptId))
       errors[`practiceLogs[${i}].attemptId`] = 'attemptId 重复'
     attempts.add(log.attemptId)
-  })
-  const names = (list, key) => {
-    const seenNames = new Set()
-    list.forEach((item, i) => {
-      if (!item) return
-      const normalized = item[key].trim().toLowerCase()
-      if (seenNames.has(normalized)) errors[`${key}[${i}].name`] = '名称重复'
-      seenNames.add(normalized)
-    })
-  }
-  names(courses, 'name')
-  names(tags, 'name')
-  const courseIds = new Set(courses.filter(Boolean).map((course) => course.id))
-  chapters.forEach((chapter, i) => {
-    if (!chapter) return
-    const key = `${chapter.courseId}\u0000${chapter.name.trim().toLowerCase()}`
-    if (!courseIds.has(chapter.courseId))
-      errors[`chapters[${i}].courseId`] = '课程不存在'
-    const duplicate = chapters.findIndex(
-      (other, j) =>
-        j !== i &&
-        other &&
-        `${other.courseId}\u0000${other.name.trim().toLowerCase()}` === key,
-    )
-    if (duplicate >= 0 && duplicate < i)
-      errors[`chapters[${i}].name`] = '同课程名称重复'
   })
   const settings = input.settings
   if (typeof settings.initialized !== 'boolean')

@@ -55,6 +55,31 @@ export function load() {
   return ok(validated.value)
 }
 
+function writeSnapshot(storage, serialized) {
+  try {
+    storage.setItem(STORAGE_KEY, serialized)
+  } catch (error) {
+    if (isQuotaError(error))
+      return fail(
+        ERROR_CODES.STORAGE_FULL,
+        '本机存储空间不足，草稿未保存，请减少截图或导出备份后重试',
+      )
+    if (error?.name === 'SecurityError')
+      return fail(ERROR_CODES.STORAGE_UNAVAILABLE, '浏览器拒绝写入本机存储')
+    return fail(ERROR_CODES.STORAGE_UNAVAILABLE, '写入本机存储失败，数据未更改')
+  }
+  let written
+  try {
+    written = storage.getItem(STORAGE_KEY)
+  } catch {
+    // The write already succeeded; a failed verification is reported honestly.
+    return fail(ERROR_CODES.STORAGE_UNAVAILABLE, '无法确认写入结果，请刷新核对')
+  }
+  if (written !== serialized)
+    return fail(ERROR_CODES.INTERNAL_ERROR, '写入结果与预期不一致，请刷新核对')
+  return ok(undefined)
+}
+
 /**
  * @param {import('../domain/contracts').Database} db
  * @param {number} expectedRevision
@@ -93,26 +118,38 @@ export function save(db, expectedRevision) {
   } catch {
     return fail(ERROR_CODES.INTERNAL_ERROR, '记录无法序列化')
   }
+  return writeSnapshot(storage, serialized)
+}
+
+/**
+ * Replace an observed damaged raw snapshot with a revalidated backup.
+ * This path is used only by the confirmed import-recovery flow; ordinary
+ * commands still go through save() and keep rejecting damaged storage.
+ *
+ * @param {import('../domain/contracts').Database} db
+ * @param {string} expectedRaw
+ */
+export function saveValidatedRecovery(db, expectedRaw) {
+  const storage = getStorage()
+  if (!storage) return fail(ERROR_CODES.STORAGE_UNAVAILABLE, '本机存储不可用')
+  let raw
   try {
-    storage.setItem(STORAGE_KEY, serialized)
-  } catch (error) {
-    if (isQuotaError(error))
-      return fail(
-        ERROR_CODES.STORAGE_FULL,
-        '本机存储空间不足，草稿未保存，请减少截图或导出备份后重试',
-      )
-    if (error?.name === 'SecurityError')
-      return fail(ERROR_CODES.STORAGE_UNAVAILABLE, '浏览器拒绝写入本机存储')
-    return fail(ERROR_CODES.STORAGE_UNAVAILABLE, '写入本机存储失败，数据未更改')
-  }
-  let written
-  try {
-    written = storage.getItem(STORAGE_KEY)
+    raw = storage.getItem(STORAGE_KEY)
   } catch {
-    // The write already succeeded; a failed verification is reported honestly.
-    return fail(ERROR_CODES.STORAGE_UNAVAILABLE, '无法确认写入结果，请刷新核对')
+    return fail(ERROR_CODES.STORAGE_UNAVAILABLE, '本机存储读取失败')
   }
-  if (written !== serialized)
-    return fail(ERROR_CODES.INTERNAL_ERROR, '写入结果与预期不一致，请刷新核对')
-  return ok(undefined)
+  if (typeof expectedRaw !== 'string' || raw !== expectedRaw)
+    return fail(
+      ERROR_CODES.STALE_REVISION,
+      '损坏记录已变化，请重新生成预览后恢复',
+    )
+  const validated = validateDatabase(db)
+  if (!validated.ok) return validated
+  let serialized
+  try {
+    serialized = JSON.stringify(validated.value)
+  } catch {
+    return fail(ERROR_CODES.INTERNAL_ERROR, '记录无法序列化')
+  }
+  return writeSnapshot(storage, serialized)
 }

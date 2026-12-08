@@ -1,0 +1,6 @@
+lint exit=0
+format:check exit=1
+tests/d exit=0
+check:contracts exit=0
+build exit=0
+git diff --check exit=0
