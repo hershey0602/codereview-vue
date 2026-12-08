@@ -1,0 +1,40 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/26331/WorkBuddy/2026-12-02-19-13-16/codereview-vue[39m
+
+ [31m❯[39m tests/a/team-integration.test.js [2m([22m[2m7 tests[22m[2m | [22m[31m1 failed[39m[2m | [22m[33m1 skipped[39m[2m)[22m[32m 43[2mms[22m[39m
+   [31m❯[39m leader review of real combined modules [2m(7)[22m
+     [2m[90m↓[39m[22m returns focus to the floating AI button after closing its panel
+     [32m✓[39m preserves trailing newlines and indentation through notebook, review and practice saves[32m 14[2mms[22m[39m
+     [32m✓[39m reports malformed directory entries as a Result instead of throwing during startup[32m 2[2mms[22m[39m
+     [32m✓[39m restores a validated backup after a damaged local snapshot without clearing first[32m 17[2mms[22m[39m
+     [32m✓[39m accepts a valid PNG screenshot through the shared database validator[32m 1[2mms[22m[39m
+[31m     [31m×[31m makes the shipped local practice bank usable after choosing personal mode[39m[32m 5[2mms[22m[39m
+     [32m✓[39m rejects a changed session when an already persisted attempt is resubmitted[32m 2[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/a/team-integration.test.js[2m > [22mleader review of real combined modules[2m > [22mmakes the shipped local practice bank usable after choosing personal mode
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/a/team-integration.test.js:[2m194:49[22m[39m
+    [90m192|[39m     [34mexpect[39m(workspace[33m.[39mdb[33m.[39mpracticeLogs)[33m.[39m[34mtoEqual[39m([])
+    [90m193|[39m     [35mconst[39m practice [33m=[39m [34musePracticeStore[39m()
+    [90m194|[39m     [34mexpect[39m(([35mawait[39m practice[33m.[39m[34mloadExercises[39m())[33m.[39mok)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   |[39m                                                 [31m^[39m
+    [90m195|[39m     [34mexpect[39m(practice[33m.[39mexercises[33m.[39mlength)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m12[39m)
+    [90m196|[39m     [34mexpect[39m(
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (7)[39m
+[2m   Start at [22m 17:29:06
+[2m   Duration [22m 2.15s[2m (environment 58%, transform 23%, import 16%, tests 2%)[22m
+

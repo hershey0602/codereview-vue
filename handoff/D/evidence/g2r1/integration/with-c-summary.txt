@@ -1,0 +1,3 @@
+tests/d exit=0
+targeted(run with C fix) exit=1
+npm test(run with C fix) exit=1
