@@ -1,0 +1,22 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/26331/WorkBuddy/2026-12-02-19-13-16/codereview-vue[39m
+
+ [32m✓[39m tests/d/statistics.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m tests/d/validation.test.js [2m([22m[2m9 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m tests/d/importService.test.js [2m([22m[2m7 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m tests/d/dates.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m tests/d/g2-workspace-repairs.test.js [2m([22m[2m20 tests[22m[2m)[22m[32m 127[2mms[22m[39m
+ [32m✓[39m tests/d/g2-validation-repairs.test.js [2m([22m[2m20 tests[22m[2m)[22m[32m 180[2mms[22m[39m
+ [32m✓[39m tests/d/server.test.js [2m([22m[2m2 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m tests/d/analysisQuery.test.js [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m tests/d/persistence.test.js [2m([22m[2m6 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m tests/d/workspace.test.js [2m([22m[2m13 tests[22m[2m)[22m[32m 51[2mms[22m[39m
+ [32m✓[39m tests/d/exerciseRepository.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m tests/d/integration-real-handlers.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m tests/d/analyticsView.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 135[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m      Tests [22m [1m[32m104 passed[39m[22m[90m (104)[39m
+[2m   Start at [22m 17:29:02
+[2m   Duration [22m 3.30s[2m (environment 91%, import 4%, transform 2%, tests 2%, worker 1%)[22m
+

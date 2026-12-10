@@ -1,0 +1,86 @@
+
+> codereview-vue@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/26331/WorkBuddy/2026-12-02-19-13-16/codereview-vue[39m
+
+ [32m✓[39m tests/a/b-exercise-review.test.js [2m([22m[2m3 tests[22m[2m)[22m[32m 135[2mms[22m[39m
+ [32m✓[39m tests/d/workspace.test.js [2m([22m[2m13 tests[22m[2m)[22m[32m 109[2mms[22m[39m
+ [32m✓[39m tests/b/notebook.test.js [2m([22m[2m12 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m tests/a/editor-limit.test.js [2m([22m[2m9 tests[22m[2m)[22m[33m 356[2mms[22m[39m
+ [32m✓[39m tests/d/g2-validation-repairs.test.js [2m([22m[2m20 tests[22m[2m)[22m[32m 224[2mms[22m[39m
+ [32m✓[39m tests/d/g2-workspace-repairs.test.js [2m([22m[2m20 tests[22m[2m)[22m[32m 167[2mms[22m[39m
+ [32m✓[39m tests/a/router.test.js [2m([22m[2m6 tests[22m[2m)[22m[32m 128[2mms[22m[39m
+ [31m❯[39m tests/a/team-integration.test.js [2m([22m[2m7 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 311[2mms[22m[39m
+   [31m❯[39m leader review of real combined modules [2m(7)[22m
+     [32m✓[39m returns focus to the floating AI button after closing its panel[32m 215[2mms[22m[39m
+     [32m✓[39m preserves trailing newlines and indentation through notebook, review and practice saves[32m 18[2mms[22m[39m
+     [32m✓[39m reports malformed directory entries as a Result instead of throwing during startup[32m 3[2mms[22m[39m
+     [32m✓[39m restores a validated backup after a damaged local snapshot without clearing first[32m 50[2mms[22m[39m
+     [32m✓[39m accepts a valid PNG screenshot through the shared database validator[32m 2[2mms[22m[39m
+[31m     [31m×[31m makes the shipped local practice bank usable after choosing personal mode[39m[32m 15[2mms[22m[39m
+     [32m✓[39m rejects a changed session when an already persisted attempt is resubmitted[32m 6[2mms[22m[39m
+ [32m✓[39m tests/d/analyticsView.test.js [2m([22m[2m5 tests[22m[2m)[22m[33m 603[2mms[22m[39m
+ [32m✓[39m tests/c/ac-review-regression.test.js [2m([22m[2m9 tests[22m[2m)[22m[33m 1055[2mms[22m[39m
+ [32m✓[39m tests/c/ui.test.js [2m([22m[2m7 tests[22m[2m)[22m[33m 893[2mms[22m[39m
+ [32m✓[39m tests/a/features.test.js [2m([22m[2m26 tests[22m[2m)[22m[33m 797[2mms[22m[39m
+ [32m✓[39m tests/b/editor.test.js [2m([22m[2m3 tests[22m[2m)[22m[33m 1072[2mms[22m[39m
+   [32m✓[39m 编辑页与 NotebookPort 的集成（注入测试数据层） [2m(3)[22m
+     [33m[2m✓[22m[39m 双击只会产生一次事务；存储配额失败后同一命令 ID 重试，成功回到原列表[33m 413[2mms[22m[39m
+     [33m[2m✓[22m[39m 换章编辑时维持已掌握和 null 日期，重新计算两章计数[33m 476[2mms[22m[39m
+ [32m✓[39m tests/a/bootstrap.test.js [2m([22m[2m5 tests[22m[2m)[22m[33m 1210[2mms[22m[39m
+   [32m✓[39m shared baseline contracts and data safety [2m(5)[22m
+     [33m[2m✓[22m[39m resolves new before dynamic IDs and handles the five menus and 404[33m 1152[2mms[22m[39m
+ [32m✓[39m tests/c/ai-focus.test.js [2m([22m[2m15 tests[22m[2m)[22m[33m 2226[2mms[22m[39m
+   [32m✓[39m G2-07 AI trigger focus (jsdom with dialog API adapters) [2m(15)[22m
+     [33m[2m✓[22m[39m cycles Tab in both directions inside the panel, skipping disabled and hidden controls[33m 1090[2mms[22m[39m
+ [32m✓[39m tests/d/importService.test.js [2m([22m[2m7 tests[22m[2m)[22m[32m 67[2mms[22m[39m
+ [32m✓[39m tests/c/stores.test.js [2m([22m[2m12 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m tests/d/server.test.js [2m([22m[2m2 tests[22m[2m)[22m[32m 242[2mms[22m[39m
+ [32m✓[39m tests/c/exercises.test.js [2m([22m[2m9 tests[22m[2m)[22m[33m 379[2mms[22m[39m
+   [32m✓[39m C authored programming exercise drafts (human review pending) [2m(9)[22m
+     [33m[2m✓[22m[39m checks upper-bound references against a linear oracle across empty/repeated/boundary values[33m 323[2mms[22m[39m
+ [32m✓[39m tests/a/exercises.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m tests/d/integration-real-handlers.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m tests/a/dialog.test.js [2m([22m[2m2 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m tests/c/domain.test.js [2m([22m[2m31 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m tests/d/statistics.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m tests/c/aiClient.test.js [2m([22m[2m18 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m tests/d/validation.test.js [2m([22m[2m9 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m tests/d/persistence.test.js [2m([22m[2m6 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m tests/d/dates.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m tests/d/analysisQuery.test.js [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m tests/d/exerciseRepository.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/a/team-integration.test.js[2m > [22mleader review of real combined modules[2m > [22mmakes the shipped local practice bank usable after choosing personal mode
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/a/team-integration.test.js:[2m194:49[22m[39m
+    [90m192|[39m     [34mexpect[39m(workspace[33m.[39mdb[33m.[39mpracticeLogs)[33m.[39m[34mtoEqual[39m([])
+    [90m193|[39m     [35mconst[39m practice [33m=[39m [34musePracticeStore[39m()
+    [90m194|[39m     [34mexpect[39m(([35mawait[39m practice[33m.[39m[34mloadExercises[39m())[33m.[39mok)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   |[39m                                                 [31m^[39m
+    [90m195|[39m     [34mexpect[39m(practice[33m.[39mexercises[33m.[39mlength)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m12[39m)
+    [90m196|[39m     [34mexpect[39m(
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m29 passed[39m[22m[90m (30)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m281 passed[39m[22m[90m (282)[39m
+[2m   Start at [22m 17:29:55
+[2m   Duration [22m 8.34s[2m (environment 74%, tests 11%, import 7%, transform 7%)[22m
+
+[2mEnvironment [22m [33mjsdom was created 30 times[39m[2m · 68.30s total, 74% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+

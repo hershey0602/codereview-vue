@@ -1,0 +1,51 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/26331/WorkBuddy/2026-12-02-19-13-16/codereview-vue[39m
+
+ [32m✓[39m tests/d/persistence.test.js [2m([22m[2m6 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m tests/d/server.test.js [2m([22m[2m2 tests[22m[2m)[22m[32m 85[2mms[22m[39m
+ [32m✓[39m tests/d/importService.test.js [2m([22m[2m7 tests[22m[2m)[22m[32m 93[2mms[22m[39m
+ [32m✓[39m tests/d/analysisQuery.test.js [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m tests/d/exerciseRepository.test.js [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m tests/d/dates.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m tests/d/statistics.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [31m❯[39m tests/d/validation.test.js [2m([22m[2m9 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 26[2mms[22m[39m
+   [31m❯[39m schema4 validation [2m(9)[22m
+     [32m✓[39m accepts the frozen fixture unchanged[32m 8[2mms[22m[39m
+     [32m✓[39m rejects mastered questions with a review date[32m 1[2mms[22m[39m
+     [32m✓[39m rejects legacy V2 fields and multiple note sources[32m 1[2mms[22m[39m
+     [32m✓[39m rejects orphan tags and duplicate ids[32m 2[2mms[22m[39m
+     [32m✓[39m rejects invalid image data urls while allowing none[32m 1[2mms[22m[39m
+     [32m✓[39m keeps isCorrect null in practice logs[32m 1[2mms[22m[39m
+     [32m✓[39m rejects duplicate review sessions and practice attempts[32m 1[2mms[22m[39m
+[31m     [31m×[31m validates QuestionInput with field errors for the editor[39m[32m 7[2mms[22m[39m
+     [32m✓[39m rejects multiple-choice exercise fields[32m 2[2mms[22m[39m
+ [32m✓[39m tests/d/workspace.test.js [2m([22m[2m13 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+ [32m✓[39m tests/d/analyticsView.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 201[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/d/validation.test.js[2m > [22mschema4 validation[2m > [22mvalidates QuestionInput with field errors for the editor
+[31m[1mAssertionError[22m: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m tests/d/validation.test.js:[2m99:43[22m[39m
+    [90m 97|[39m     [34mexpect[39m(result[33m.[39mok)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m 98|[39m     [34mexpect[39m(result[33m.[39merror[33m.[39mfieldErrors[[32m'input.chapterId'[39m])[33m.[39m[34mtoBeTruthy[39m()
+    [90m 99|[39m     [34mexpect[39m(result[33m.[39merror[33m.[39mfieldErrors[33m.[39mnote)[33m.[39m[34mtoBeTruthy[39m()
+    [90m   |[39m                                           [31m^[39m
+    [90m100|[39m   })
+    [90m101|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m9 passed[39m[22m[90m (10)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m56 passed[39m[22m[90m (57)[39m
+[2m   Start at [22m 19:54:19
+[2m   Duration [22m 4.29s[2m (environment 92%, import 3%, transform 2%, tests 2%, worker 1%)[22m
+

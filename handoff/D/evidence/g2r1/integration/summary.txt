@@ -1,0 +1,7 @@
+tests/d exit=0
+targeted diagnostics exit=1
+npm test exit=1
+lint exit=0
+format:check exit=1
+check:contracts exit=0
+build exit=0
