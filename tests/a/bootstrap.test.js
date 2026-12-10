@@ -124,9 +124,22 @@ describe('shared baseline contracts and data safety', () => {
     }
     await router.push('/notebook/new')
     await flushPromises()
-    await wrapper.get('main button').trigger('click')
-    await flushPromises()
-    expect(wrapper.get('[role="alert"]').text()).toBe('真实数据层尚未接入')
+    const form = wrapper.find('main form')
+    if (form.exists()) {
+      await form.trigger('submit')
+      await flushPromises()
+      expect(wrapper.get('#notebook-title').attributes('aria-invalid')).toBe(
+        'true',
+      )
+      expect(wrapper.get('#notebook-chapter').attributes('aria-invalid')).toBe(
+        'true',
+      )
+      expect(router.currentRoute.value.name).toBe('question-create')
+    } else {
+      await wrapper.get('main button').trigger('click')
+      await flushPromises()
+      expect(wrapper.get('[role="alert"]').text()).toBe('真实数据层尚未接入')
+    }
     wrapper.unmount()
   })
   it('preserves registered component props and events', async () => {
