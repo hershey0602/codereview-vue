@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-06",
+  "g2R1": {
+    "sourceCommit": "7bb6fa70a968b08fd9e6c07684a48ba133614824",
+    "mainBaseline": "b314517f12254063de413701852d0e7fac59d5f0",
+    "integrationCommit": "12eb68b21eca2b78b8e1873c3bb549bcd1b8f0d3",
+    "cTests": { "passed": 101, "failed": 0 },
+    "featureTests": { "passed": 153, "failed": 0 },
+    "leaderFocusDiagnostic": { "passed": 1, "excludedByTitle": 6 },
+    "integrationTests": { "passed": 236, "failed": 6, "failureOwner": "D" },
+    "browserEvidence": "User-operated browser and conversation feedback; see G2-R1修复记录.md",
+    "verifiedExactViewportWidths": [],
+    "automatedBrowserQa": false,
+    "publicInterfaceRequests": []
+  },
+  "historicalCommandsDate": "2026-12-01",
+  "fixCommit": "8a3950308581ae3506fb5084238528556e93b952",
+  "mainBaseline": "a947a484918652247b06e3a44421ca1aaba05c5d",
+  "fixRound": {
+    "regressionBefore": { "passed": 2, "failed": 7, "log": "ac-before.log" },
+    "regressionAfter": { "passed": 9, "failed": 0, "log": "ac-after.log" },
+    "cTests": { "passed": 86, "failed": 0, "log": "ac-tests-c-main.log" },
+    "allTests": { "passed": 135, "failed": 1, "log": "ac-tests-all-main.log" },
+    "temporaryAMerge": {
+      "commit": "3c2cfd8",
+      "retainedInDelivery": false,
+      "passed": 138,
+      "failed": 0,
+      "log": "ac-tests-all-a-fix.log",
+      "lintExitCode": 0,
+      "formatExitCode": 1
+    },
+    "lintExitCode": 0,
+    "contractsExitCode": 0,
+    "buildExitCode": 0,
+    "formatExitCode": 1,
+    "formatFiles": ["index.html", "tests/a/browser-harness.html"],
+    "newBrowserQa": false
+  },
+  "node": "24.13.0",
+  "npm": "11.6.2",
+  "baseline": "d9f036e231e87590c769c2927685d0908d64ab86",
+  "commands": [
+    { "command": "npm run lint", "exitCode": 0, "log": "lint.log" },
+    {
+      "command": "npm run check:contracts",
+      "exitCode": 0,
+      "log": "contracts.log"
+    },
+    { "command": "npm run build", "exitCode": 0, "log": "build.log" },
+    {
+      "command": "npm run format:check",
+      "exitCode": 1,
+      "log": "format.log",
+      "reason": "Unchanged A-owned index.html has CRLF line endings"
+    },
+    {
+      "command": "prettier --check [C changed source and Markdown files]",
+      "exitCode": 0,
+      "log": "format-c.log"
+    },
+    {
+      "command": "npm run test -- tests/c --pool=threads",
+      "exitCode": 0,
+      "passed": 77,
+      "failed": 0,
+      "log": "tests-c.log"
+    },
+    {
+      "command": "npm run test -- --pool=threads",
+      "exitCode": 1,
+      "passed": 81,
+      "failed": 1,
+      "log": "tests-all.log",
+      "reason": "A G0 bootstrap test expects C actions to remain placeholders"
+    }
+  ],
+  "realPersistenceVerified": false,
+  "realAiProviderVerified": false,
+  "browserEvidence": "browser-checks.md",
+  "limitations": [
+    "D G0 data/date/repository ports",
+    "A stage-aware test fix pending main and two HTML formatting failures",
+    "B exercise review pending; detail assistant already mounted",
+    "G2 integration not performed"
+  ]
+}

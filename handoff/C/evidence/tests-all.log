@@ -1,0 +1,51 @@
+
+> codereview-vue@0.0.0 test
+> vitest run --pool=threads
+
+
+ RUN  v5.1.2 C:/Users/hi/Documents/Codex/2026-12-01/codereview-https-github-com-hershey0602-codereview/work/codereview-vue
+
+ ❯ tests/a/bootstrap.test.js (5 tests | 1 failed) 230ms
+   ❯ G0 common baseline (5)
+     × fails every write without changing database, revision, sessions or browser storage 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/a/bootstrap.test.js > G0 common baseline > fails every write without changing database, revision, sessions or browser storage
+AssertionError: expected { ok: false, error: { …(3) } } to deeply equal { ok: false, error: { …(3) } }
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "INTERNAL_ERROR",
+-     "message": "真实数据层尚未接入",
++     "code": "NOT_FOUND",
++     "message": "没有正在作答的题目",
+      "retryable": false,
+    },
+    "ok": false,
+  }
+
+ ❯ tests/a/bootstrap.test.js:76:42
+     74|       expect(await notebook[method]()).toEqual(failure)
+     75|     for (const store of [review, practice])
+     76|       expect(await store.submitStatus()).toEqual(failure)
+       |                                          ^
+     77|     expect(review.startSession({ mode: 'due' })).toEqual(failure)
+     78|     expect(practice.startAttempt({ exerciseId: 'ex-binary-first' })).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 81 passed (82)
+   Start at  16:42:08
+   Duration  3.15s (environment 76%, import 10%, transform 8%, tests 5%, worker 1%)
+
+npm notice
+npm notice New minor version of npm available! 11.6.2 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice
