@@ -1,0 +1,126 @@
+{
+  "base": "http://127.0.0.1:5193",
+  "results": [
+    {
+      "name": "editor keeps title",
+      "pass": true,
+      "detail": "\"换行原文题\""
+    },
+    {
+      "name": "editor keeps description newlines",
+      "pass": true,
+      "detail": "\"\\n  第一行\\n\\n  第二行  \\n\""
+    },
+    {
+      "name": "editor keeps wrongCode indentation/newline",
+      "pass": true,
+      "detail": "\"  return -1;\\n\""
+    },
+    {
+      "name": "editor keeps referenceCode tab/newline",
+      "pass": true,
+      "detail": "\"\\n\\treturn 0;\\n\""
+    },
+    {
+      "name": "editor keeps note whitespace",
+      "pass": true,
+      "detail": "\"  手写笔记\\n\""
+    },
+    {
+      "name": "editor content survives reload",
+      "pass": true,
+      "detail": "{\"title\":\"换行原文题\",\"note\":\"  手写笔记\\n\"}"
+    },
+    {
+      "name": "review keeps answerCode exactly",
+      "pass": true,
+      "detail": "\"  return -1;\\n\""
+    },
+    {
+      "name": "review writes expected rating",
+      "pass": true,
+      "detail": "uncertain"
+    },
+    {
+      "name": "review log survives reload",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "practice bank lists shipped exercises",
+      "pass": true,
+      "detail": "13"
+    },
+    {
+      "name": "practice keeps submittedCode exactly",
+      "pass": true,
+      "detail": "\"  return 0;\\n\""
+    },
+    {
+      "name": "practice keeps isCorrect null",
+      "pass": true,
+      "detail": "null"
+    },
+    {
+      "name": "practice keeps selfRating",
+      "pass": true,
+      "detail": "partial"
+    },
+    {
+      "name": "practice log survives reload",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "damaged snapshot shows an alert instead of crashing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "damaged raw string preserved before recovery",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backup preview does not write the library",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "recovery replaces the damaged snapshot",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "recovered library reloads cleanly",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initialization error cleared after reload",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C review session is reset after importEpoch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stale preview is rejected with an error",
+      "pass": true,
+      "detail": "数据已变化，请刷新或重新预览后重试"
+    },
+    {
+      "name": "stale rejection keeps the later library",
+      "pass": true,
+      "detail": "{\"revision\":1,\"logs\":2}"
+    },
+    {
+      "name": "no unexpected browser JS errors",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "pageErrors": []
+}

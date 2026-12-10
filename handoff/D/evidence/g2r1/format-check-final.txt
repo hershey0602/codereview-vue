@@ -1,0 +1,8 @@
+
+> codereview-vue@0.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+[[33mwarn[39m] index.html
+[[33mwarn[39m] tests/a/browser-harness.html
+[[33mwarn[39m] Code style issues found in 2 files. Run Prettier with --write to fix.
