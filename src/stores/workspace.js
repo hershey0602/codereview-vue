@@ -17,6 +17,7 @@ import {
   validateDatabase,
 } from '../domain/validation.js'
 import { resolveImportPreview } from '../services/importService.js'
+import { loadBuiltinSeed } from '../services/exerciseRepository.js'
 import {
   load,
   readRawSnapshot,
@@ -115,11 +116,14 @@ export const useWorkspaceStore = defineStore('workspace', () => {
         ERROR_CODES.VALIDATION_ERROR,
         '学习空间已初始化，不能重复选择模式',
       )
+    const builtin = mode === 'personal' ? loadBuiltinSeed() : null
+    if (builtin && !builtin.ok) return builtin
     const next =
       mode === 'demo'
         ? buildDemoDatabase(localDay(new Date()))
         : {
             ...createEmptyDatabase(),
+            ...builtin.value,
             settings: { initialized: true, mode: 'personal' },
           }
     const saved = save(next, next.revision)

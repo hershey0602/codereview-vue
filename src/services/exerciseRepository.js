@@ -38,6 +38,21 @@ export function aggregateExercises(sources, references) {
 }
 
 /** @returns {Promise<import('../domain/contracts').Result<import('../domain/contracts').Exercise[]>>} */
+export function loadBuiltinSeed() {
+  const exercises = aggregateExercises(
+    [
+      { file: 'member-a.json', items: memberA },
+      { file: 'member-b.json', items: memberB },
+      { file: 'member-c.json', items: memberC },
+      { file: 'member-d.json', items: memberD },
+    ],
+    catalog,
+  )
+  return exercises.ok
+    ? ok({ ...structuredClone(catalog), exercises: exercises.value })
+    : exercises
+}
+
 export async function loadLocal() {
   return aggregateExercises(
     [

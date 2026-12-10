@@ -26,8 +26,9 @@ vi.mock('../../src/domain/query/analysis.js', () => ({
   parseAnalysisQuery: vi.fn(),
 }))
 beforeEach(() => {
+  localStorage.clear()
   setActivePinia(createPinia())
-  useWorkspaceStore().initialize()
+  useWorkspaceStore().initialize('demo')
   vi.clearAllMocks()
   parseNotebookQuery.mockImplementation((query) => ({
     filter: query,
@@ -66,6 +67,7 @@ function makeRouter() {
 }
 afterEach(() => {
   document.body.replaceChildren()
+  localStorage.clear()
 })
 describe('public routing assembly', () => {
   it('keeps focus and selection during query-only search but focuses real page changes', async () => {

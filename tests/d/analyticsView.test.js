@@ -76,7 +76,7 @@ describe('AnalyticsView', () => {
     wrapper.unmount()
   })
 
-  it('shows a no-match state with a clear-filter action when a course has logs but no questions', async () => {
+  it('shows historical training statistics when a course has logs but no questions', async () => {
     const db = fixtureDb()
     db.courses.push({
       id: 'course-empty',
@@ -90,17 +90,11 @@ describe('AnalyticsView', () => {
       courseId: 'course-empty',
       range: '30d',
     })
-    expect(wrapper.text()).toContain('没有符合条件的记录')
-    expect(wrapper.text()).not.toContain('从第一道错题开始')
-    const clear = wrapper
-      .findAll('button')
-      .find((button) => button.text() === '清除课程筛选')
-    expect(clear).toBeTruthy()
-    await clear.trigger('click')
-    await flushPromises()
-    expect(router.currentRoute.value.query.courseId).toBeUndefined()
-    expect(wrapper.text()).toContain('66.7%')
     expect(wrapper.text()).not.toContain('没有符合条件的记录')
+    expect(wrapper.text()).not.toContain('从第一道错题开始')
+    expect(router.currentRoute.value.query.courseId).toBe('course-empty')
+    expect(wrapper.text()).toContain('期间训练')
+    expect(wrapper.text()).toContain('66.7%')
     wrapper.unmount()
   })
 

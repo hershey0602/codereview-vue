@@ -72,13 +72,18 @@ const empty = computed(
     metrics.value &&
     metrics.value.questionTotal === 0 &&
     metrics.value.reviewCount === 0 &&
-    metrics.value.practiceCount === 0,
+    metrics.value.practiceCount === 0 &&
+    workspace.db.questions.length === 0 &&
+    workspace.db.reviewLogs.length === 0 &&
+    workspace.db.practiceLogs.length === 0,
 )
 const noMatch = computed(
   () =>
     metrics.value &&
     metrics.value.questionTotal === 0 &&
-    (metrics.value.reviewCount > 0 || metrics.value.practiceCount > 0),
+    metrics.value.reviewCount === 0 &&
+    metrics.value.practiceCount === 0 &&
+    !empty.value,
 )
 const rateText = computed(() =>
   metrics.value?.practiceUnderstoodRate === null ||
