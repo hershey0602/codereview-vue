@@ -1,0 +1,62 @@
+{
+  "implementation": "5b92b0c22c81fe47484973eb511d91e6d5f4a3fb",
+  "environment": {
+    "platform": "Windows",
+    "node": "24.13.0",
+    "npm": "11.6.2",
+    "browser": "Microsoft Edge 158.0.4370.45",
+    "playwrightCore": "1.65.2"
+  },
+  "results": [
+    {
+      "command": "npm ci --no-audit --no-fund",
+      "exitCode": 0,
+      "observed": "277 packages installed"
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "observed": "No errors or warnings"
+    },
+    {
+      "command": "npm run format:check",
+      "exitCode": 1,
+      "observed": "Only index.html and tests/a/browser-harness.html reported; checkout has CRLF for both while Git records LF"
+    },
+    {
+      "command": "npm run format:check -- --end-of-line auto",
+      "exitCode": 0,
+      "observed": "All matched files use Prettier code style"
+    },
+    {
+      "command": "npm test -- tests/b",
+      "exitCode": 0,
+      "observed": "2 files, 15 tests passed"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 1,
+      "observed": "63 passed, 2 failed; tests/a/bootstrap.test.js:85 expects all handlers to be G0 placeholders, :124 expects the removed G0 write-check button"
+    },
+    {
+      "command": "npm run check:contracts",
+      "exitCode": 0,
+      "observed": "Static contract files, exports and fixture references passed"
+    },
+    {
+      "command": "npm run build -- --emptyOutDir false",
+      "exitCode": 0,
+      "observed": "115 modules transformed, production build succeeded"
+    },
+    {
+      "command": "node tests/b/browser-check.mjs",
+      "exitCode": 0,
+      "observed": "375, 768 and 1440 px on production routes with G0 workspace; details in browser.json"
+    },
+    {
+      "command": "git diff --cached --check",
+      "exitCode": 0,
+      "observed": "No whitespace errors; all 24 staged implementation files matched B ownership"
+    }
+  ]
+}

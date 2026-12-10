@@ -1,1 +1,53 @@
-[]
+[
+  {
+    "id": "ex-b-integer-root",
+    "title": "不做乘法的整数平方根",
+    "chapterId": "ch-search",
+    "tagIds": ["tag-binary", "tag-boundary"],
+    "language": "javascript",
+    "difficulty": "medium",
+    "description": "给定非负安全整数 n，返回满足 k² ≤ n 的最大非负整数 k。用二分查找，判断时用除法，避免大整数乘积超出 JavaScript 的安全整数范围。",
+    "sampleInput": "n = 26",
+    "sampleOutput": "5",
+    "referenceCode": "function integerRoot(n) {\n  if (n < 2) return n;\n  let low = 1;\n  let high = n;\n  while (low < high) {\n    const mid = low + Math.ceil((high - low) / 2);\n    if (mid <= Math.floor(n / mid)) low = mid;\n    else high = mid - 1;\n  }\n  return low;\n}",
+    "explanation": "可行的整数构成连续前缀。选择上中位数，保证区间只有两个候选时仍能收缩。mid 为正数，因此用 mid ≤ floor(n / mid) 判断。时间 O(log n)，额外空间 O(1)。",
+    "sourceType": "local",
+    "sourceRef": "成员 B 使用 Codex 辅助拟定的原创练习，待 A 交叉复核",
+    "verified": false,
+    "createdAt": "2026-12-02T04:00:00.000Z"
+  },
+  {
+    "id": "ex-b-first-failing-batch",
+    "title": "找到第一个超出预算的批次",
+    "chapterId": "ch-search",
+    "tagIds": ["tag-binary", "tag-boundary"],
+    "language": "javascript",
+    "difficulty": "medium",
+    "description": "给定非负整数数组 costs 和非负整数 budget。从左到右加入批次，返回第一个使累计费用严格大于预算的下标。若所有批次均未超出，返回 -1。所有前缀和均为安全整数。先构造前缀和，再用二分查找定位第一个超限批次。",
+    "sampleInput": "costs = [0, 2, 0, 3, 4], budget = 2",
+    "sampleOutput": "3",
+    "referenceCode": "function firstOverBudget(costs, budget) {\n  const prefix = [];\n  let total = 0;\n  for (const cost of costs) {\n    total += cost;\n    prefix.push(total);\n  }\n  let left = 0;\n  let right = prefix.length;\n  while (left < right) {\n    const mid = left + Math.floor((right - left) / 2);\n    if (prefix[mid] <= budget) left = mid + 1;\n    else right = mid;\n  }\n  return left === prefix.length ? -1 : left;\n}",
+    "explanation": "非负费用保证前缀和非递减。与预算相等时继续向右，直到找到第一个严格大于预算的累计值。构建 O(n)，查找 O(log n)，额外空间 O(n)。",
+    "sourceType": "local",
+    "sourceRef": "成员 B 使用 Codex 辅助拟定的原创练习，待 A 交叉复核",
+    "verified": false,
+    "createdAt": "2026-12-02T04:00:00.000Z"
+  },
+  {
+    "id": "ex-b-next-cooler-slot",
+    "title": "等待下一次更低的温度",
+    "chapterId": "ch-stack",
+    "tagIds": ["tag-stack", "tag-boundary"],
+    "language": "javascript",
+    "difficulty": "medium",
+    "description": "给定整数数组 readings。对每个位置 i，返回它右侧第一个严格低于 readings[i] 的位置与 i 的距离。右侧没有更低温度时返回 0。要求 O(n) 时间并保留相等温度的未解决位置。",
+    "sampleInput": "readings = [18, 18, 21, 16, 17, 15]",
+    "sampleOutput": "[3, 2, 1, 2, 1, 0]",
+    "referenceCode": "function nextCooler(readings) {\n  const distances = Array(readings.length).fill(0);\n  const pending = [];\n  for (let i = 0; i < readings.length; i++) {\n    while (pending.length && readings[i] < readings[pending.at(-1)]) {\n      const index = pending.pop();\n      distances[index] = i - index;\n    }\n    pending.push(i);\n  }\n  return distances;\n}",
+    "explanation": "栈保存尚未遇到更低温度的下标，对应温度从栈底到栈顶非递减。当前温度严格低于栈顶温度时，弹出下标并记录距离。相等温度保留在栈中。每个下标最多入栈和出栈各一次，时间复杂度为 O(n)，额外空间复杂度为 O(n)。",
+    "sourceType": "local",
+    "sourceRef": "成员 B 使用 Codex 辅助拟定的原创练习，待 A 交叉复核",
+    "verified": false,
+    "createdAt": "2026-12-02T04:00:00.000Z"
+  }
+]
