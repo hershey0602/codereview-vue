@@ -37,6 +37,28 @@ afterEach(() => {
   localStorage.clear()
 })
 describe('shared baseline contracts and data safety', () => {
+  it('offers only the personal workspace to first-time users', async () => {
+    const pinia = createPinia()
+    const workspace = useWorkspaceStore(pinia)
+    workspace.initialize()
+    const router = createRouter({ history: createMemoryHistory(), routes })
+    await router.push('/')
+    const wrapper = mount(App, { global: { plugins: [pinia, router] } })
+    expect(wrapper.text()).not.toContain('载入演示数据')
+    const start = wrapper
+      .findAll('button')
+      .find((button) => button.text() === '开始使用')
+    expect(start).toBeDefined()
+    await start.trigger('click')
+    await flushPromises()
+    expect(workspace.db.settings).toEqual({
+      initialized: true,
+      mode: 'personal',
+    })
+    expect(workspace.db.questions).toEqual([])
+    expect(wrapper.text()).not.toContain('载入演示数据')
+    wrapper.unmount()
+  })
   it('provides every manifest file and runtime registry export', async () => {
     const base = 'team/07_冻结接口与联调/'
     for (const file of readJson(base + 'BOOTSTRAP_MANIFEST.json')
