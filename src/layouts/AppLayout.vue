@@ -147,12 +147,9 @@ function focusContent() {
           class="card initialize-panel"
         >
           <h1>开启你的学习空间</h1>
-          <p>载入演示数据了解工作台，或从第一道错题开始。</p>
+          <p>创建学习空间，从第一道错题开始。</p>
           <div>
-            <BaseButton @click="initialize('demo')">载入演示数据</BaseButton
-            ><BaseButton variant="secondary" @click="initialize('personal')"
-              >空白开始</BaseButton
-            >
+            <BaseButton @click="initialize('personal')">开始使用</BaseButton>
           </div>
           <p v-if="initError" role="alert">{{ initError.message }}</p>
         </section>
