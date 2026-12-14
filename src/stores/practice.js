@@ -28,6 +28,11 @@ export const usePracticeStore = defineStore('practice', () => {
         e,
       ]),
     )
+    // Refresh corrected built-in content while retaining stored user exercises.
+    for (const exercise of localExercises.value) {
+      if (['ex-d-count-target', 'ex-d-longest-window'].includes(exercise.id))
+        map.set(exercise.id, exercise)
+    }
     return [...map.values()]
   })
   function findExercises(filter) {
