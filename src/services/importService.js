@@ -8,6 +8,7 @@ import {
 import { deepClone, fail, ok, validateDatabase } from '../domain/validation.js'
 import { importPrototypeV1, migrateSchema3 } from './migration.js'
 import { loadBuiltinSeed } from './exerciseRepository.js'
+import { restoreCatalog } from './restoreCatalog.js'
 
 const previews = new Map()
 
@@ -96,7 +97,13 @@ export async function createImportPreview(file, currentDb) {
   if (!seed.ok) return seed
   const missing = ['courses', 'chapters', 'tags'].some((kind) =>
     seed.value[kind].some(
-      (item) => !database[kind].some((entry) => entry.id === item.id),
+      (item) =>
+        !database[kind].some(
+          (entry) =>
+            entry.id === item.id &&
+            entry.name === item.name &&
+            (kind !== 'chapters' || entry.courseId === item.courseId),
+        ),
     ),
   )
   if (missing) {
@@ -118,8 +125,11 @@ export async function createImportPreview(file, currentDb) {
     }
     const checked = validateDatabase(augmented)
     if (conflict || !checked.ok) {
+      const repaired = restoreCatalog(database, seed.value)
+      if (!repaired.ok) return repaired
+      database = repaired.value
       warnings.push(
-        '备份目录与内置题库冲突，恢复后训练题库可能无法加载。原备份数据将保持不变。',
+        '备份目录与内置题库存在冲突，恢复时将保留原记录并补充适用的训练题库。',
       )
     } else {
       database = checked.value

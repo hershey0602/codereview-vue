@@ -8,6 +8,7 @@ import {
 } from '../domain/practiceRules.js'
 import { fail, ok, validCode } from '../domain/reviewRules.js'
 import { loadLocal } from '../services/exerciseRepository.js'
+import catalog from '../data/courseCatalog.json'
 
 export const usePracticeStore = defineStore('practice', () => {
   const workspace = useWorkspaceStore()
@@ -48,15 +49,54 @@ export const usePracticeStore = defineStore('practice', () => {
         if (epoch !== workspace.importEpoch)
           return fail('REQUEST_CANCELLED', '题库加载已取消')
         if (response.ok) {
+          if (!Array.isArray(response.value)) {
+            const invalid = fail('VALIDATION_ERROR', '题库数据或引用无效')
+            error.value = invalid.error
+            return invalid
+          }
+          const valid = response.value.filter((e) => {
+            if (!validExercise(e, workspace.db)) return false
+            if (
+              workspace.db.exercises.some(
+                (stored) =>
+                  stored.id !== e.id &&
+                  stored.title === e.title &&
+                  stored.sourceRef === e.sourceRef,
+              )
+            )
+              return false
+            const expectedChapter = catalog.chapters.find(
+              (c) => c.id === e.chapterId,
+            )
+            if (!expectedChapter) return true
+            const actualChapter = workspace.db.chapters.find(
+              (c) => c.id === e.chapterId,
+            )
+            const expectedCourse = catalog.courses.find(
+              (c) => c.id === expectedChapter?.courseId,
+            )
+            const actualCourse = workspace.db.courses.find(
+              (c) => c.id === actualChapter?.courseId,
+            )
+            return (
+              actualChapter?.name === expectedChapter?.name &&
+              actualCourse?.name === expectedCourse?.name &&
+              e.tagIds.every(
+                (id) =>
+                  workspace.db.tags.find((t) => t.id === id)?.name ===
+                  catalog.tags.find((t) => t.id === id)?.name,
+              )
+            )
+          })
           if (
-            !Array.isArray(response.value) ||
-            !response.value.every((e) => validExercise(e, workspace.db))
+            valid.length !== response.value.length &&
+            workspace.db.exercises.length === 0
           ) {
             const invalid = fail('VALIDATION_ERROR', '题库数据或引用无效')
             error.value = invalid.error
             return invalid
           }
-          localExercises.value = response.value
+          localExercises.value = valid
           error.value = null
         } else error.value = response.error
         return response
