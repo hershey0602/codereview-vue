@@ -14,7 +14,7 @@
   <a href="screenshots/mobile.png"><img src="screenshots/mobile.png" width="23%" alt="手机端学习总览，展示抽屉导航入口和单列章节列表"></a>
 </p>
 
-首次打开时，点击 **开始使用** 创建个人学习空间。无需注册，错题和学习记录保存在当前浏览器。截图中的 6 道错题通过表单录入，仅用于展示操作，新建空间的错题本为空。
+首次打开时自动创建个人学习空间。无需注册，错题和学习记录保存在当前浏览器。截图中的 6 道错题通过表单录入，仅用于展示操作，新建空间的错题本为空。
 
 ## 从一道错题开始
 
@@ -132,10 +132,11 @@ npm run preview
 
 - 公开站点尚未接入 AI 问答和 AI 出题服务。复习与训练通过参考实现对照和用户自评完成，编辑器不运行代码或自动判题。
 - 内置题目仍在交叉核验中。「非负数组中的最长合规子数组」的样例输出应为 `2`，当前题面写作 `3`。「统计有序数组中目标值出现次数」的参考实现对超出 JavaScript 安全整数范围的目标值可能计数不准。
-- 部分旧备份缺少内置题库引用的章节或标签，恢复后可能无法加载强化训练题库。请保留恢复前导出的备份。
+- 旧备份恢复时会提示补充题库所需目录。如果目录存在冲突，将保留备份原数据，训练题库可能无法加载。
 
 ## 参考资料与开发工具
 
 - 框架与构建文档见 [Vue](https://cn.vuejs.org/) · [Vue Router](https://router.vuejs.org/zh/) · [Pinia](https://pinia.vuejs.org/zh/) · [Vite](https://cn.vite.dev/)
 - 测试与代码规范见 [Vitest](https://vitest.dev/) · [Vue Test Utils](https://test-utils.vuejs.org/) · [ESLint](https://eslint.org/) · [Prettier](https://prettier.io/)
 - 使用 Git 和 GitHub 管理版本、合并与自动检查。开发过程中使用 Codex 辅助编写代码、设计测试、排查缺陷、拟定部分练习题和整理文档。题目来源及核验状态记录在各题的 `sourceRef` 和 `verified` 字段中。
+- [AI 功能接入任务](docs/AI功能接入任务.md)

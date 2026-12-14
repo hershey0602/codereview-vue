@@ -7,6 +7,7 @@ import {
 } from '../domain/constants.js'
 import { deepClone, fail, ok, validateDatabase } from '../domain/validation.js'
 import { importPrototypeV1, migrateSchema3 } from './migration.js'
+import { loadBuiltinSeed } from './exerciseRepository.js'
 
 const previews = new Map()
 
@@ -88,6 +89,44 @@ export async function createImportPreview(file, currentDb) {
       ERROR_CODES.VERSION_UNSUPPORTED,
       `不支持的备份版本：${raw?.schemaVersion ?? '未知'}`,
     )
+  }
+  // Older backups can lack the shared catalog needed by the local practice bank.
+  // Show additions in the preview; retain the backup unchanged on conflicts.
+  const seed = loadBuiltinSeed()
+  if (!seed.ok) return seed
+  const missing = ['courses', 'chapters', 'tags'].some((kind) =>
+    seed.value[kind].some(
+      (item) => !database[kind].some((entry) => entry.id === item.id),
+    ),
+  )
+  if (missing) {
+    const augmented = deepClone(database)
+    let conflict = false
+    for (const kind of ['courses', 'chapters', 'tags']) {
+      for (const item of seed.value[kind]) {
+        const existing = augmented[kind].find((entry) => entry.id === item.id)
+        if (existing) {
+          if (
+            existing.name !== item.name ||
+            (kind === 'chapters' && existing.courseId !== item.courseId)
+          )
+            conflict = true
+        } else {
+          augmented[kind].push(deepClone(item))
+        }
+      }
+    }
+    const checked = validateDatabase(augmented)
+    if (conflict || !checked.ok) {
+      warnings.push(
+        '备份目录与内置题库冲突，恢复后训练题库可能无法加载。原备份数据将保持不变。',
+      )
+    } else {
+      database = checked.value
+      warnings.push(
+        '此备份缺少内置训练题库的目录，恢复时将补充缺失的课程、章节和标签。',
+      )
+    }
   }
   const preview = {
     previewId: nextId(),

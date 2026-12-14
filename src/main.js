@@ -9,6 +9,11 @@ import './assets/styles/base.css'
 const app = createApp(App)
 const pinia = createPinia()
 app.use(pinia)
-useWorkspaceStore(pinia).initialize()
+const workspace = useWorkspaceStore(pinia)
+const loaded = workspace.initialize()
+if (loaded.ok && !workspace.db.settings.initialized) {
+  const initialized = workspace.initialize('personal')
+  if (!initialized.ok) workspace.initializationError = initialized.error
+}
 installRouterGuards(router)
 app.use(router).mount('#app')
