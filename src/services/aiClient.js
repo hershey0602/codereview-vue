@@ -27,7 +27,8 @@ async function request(path, payload, signal, validate) {
     controller.abort()
   }, 30000)
   try {
-    const response = await fetch(`/api/ai/${path}`, {
+    const base = (import.meta.env.VITE_AI_BASE_URL || '').replace(/\/+$/, '')
+    const response = await fetch(`${base}/api/ai/${path}`, {
       method: payload ? 'POST' : 'GET',
       credentials: 'same-origin',
       headers: payload
