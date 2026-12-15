@@ -1,0 +1,11 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/26331/WorkBuddy/2026-12-02-19-13-16/codereview-vue[39m
+
+ [32m✓[39m tests/d/server.test.js [2m([22m[2m2 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m tests/d/ai-server.test.js [2m([22m[2m8 tests[22m[2m)[22m[32m 98[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 19:51:39
+[2m   Duration [22m 1.56s[2m (environment 91%, tests 5%, import 2%, transform 2%, worker 1%)[22m
+
