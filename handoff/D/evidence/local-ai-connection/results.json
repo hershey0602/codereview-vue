@@ -1,0 +1,79 @@
+{
+  "timestamp": "2026-12-15T14:56:40.571Z",
+  "results": [
+    {
+      "name": "app boots with initialized db",
+      "pass": true,
+      "detail": "dbKey=codereview.db.v4 questions=0 tags=3"
+    },
+    {
+      "name": "create a question via UI",
+      "pass": true,
+      "detail": "created=[{\"id\":\"4e5333fe-b12b-406e-a3a5-092dfc09ca44\",\"title\":\"二分查找第一次出现的位置\"}]"
+    },
+    {
+      "name": "detail: AI button visible",
+      "pass": true,
+      "detail": "question=4e5333fe-b12b-406e-a3a5-092dfc09ca44"
+    },
+    {
+      "name": "detail: chat panel opens",
+      "pass": true,
+      "detail": "panel visible"
+    },
+    {
+      "name": "detail: real AI answer shown",
+      "pass": true,
+      "detail": "answerChars=727 head=**关键思路**\n\n用二分查找找“第一个 ≥ 目标值”的位置（即 lower_bound）：\n\n1. 维护区间 `[le"
+    },
+    {
+      "name": "detail: no user code sent when not consented",
+      "pass": true,
+      "detail": "chatRequests=1 questionContextHasCode=false"
+    },
+    {
+      "name": "review: AI button visible",
+      "pass": true,
+      "detail": "visible=true"
+    },
+    {
+      "name": "review: real AI answer shown",
+      "pass": true,
+      "detail": "answerChars=727 head=**关键思路**\n\n用二分查找找“第一个 ≥ 目标值”的位置（即 lower_bound）：\n\n1. 维护区间 `[le"
+    },
+    {
+      "name": "practice: AI出题 tab present",
+      "pass": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "practice: tag choices available",
+      "pass": true,
+      "detail": "tags=3"
+    },
+    {
+      "name": "practice: AI exercises generated",
+      "pass": true,
+      "detail": "bodyHasGenerated=true"
+    },
+    {
+      "name": "practice: self-rating submitted for AI exercise",
+      "pass": true,
+      "detail": "submitted=true"
+    },
+    {
+      "name": "backend down: clear error prompt shown",
+      "pass": true,
+      "detail": "notConnected=1 sendDisabled=true"
+    },
+    {
+      "name": "no page/console errors (favicon ignored)",
+      "pass": true,
+      "detail": "none"
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "model": "deepseek-chat",
+  "baseUrl": "https://api.deepseek.com/v1"
+}
