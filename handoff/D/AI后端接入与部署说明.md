@@ -132,8 +132,19 @@ node server/index.js
 
 新增回归覆盖：能力开关随配置变化、真实 fetch 调用地址/密钥头/提示词、**未选择代码时不发送代码**、选择后发送代码、坏参数拦截、严格 JSON 出题与 AI 标记、非法出题参数、超时与 429、CORS 白名单与超大请求体、响应不含密钥。
 
+### 真实模型端到端调用（2026-12-15 追加，已完成）
+
+用户提供 OpenAI 兼容服务密钥后，用真实配置启动服务端并发出真实 HTTP 请求（密钥仅经环境变量注入，未写入仓库任何文件；全仓扫描确认无泄漏）：
+
+- 服务：`https://api.deepseek.com/v1`，模型 `deepseek-chat`，Node 24.13.0，经 `NODE_USE_ENV_PROXY=1` 走本机代理出口。
+- `GET /api/ai/capabilities` → HTTP 200 `{"chat":true,"generate":true}`。
+- `POST /api/ai/chat`（`includeCode:false`，二分查找边界问题）→ HTTP 200，返回 747 字真实中文解答，含「搜索区间定义」「mid 计算」「终止条件」等实质内容。
+- `POST /api/ai/exercises`（javascript/easy/same/1 道，考点「二分查找」）→ HTTP 200，返回 1 道 `Exercise`：标题「有序数组中的目标值位置」，`sourceType:"ai"`、`verified:false`、带 `referenceCode`，并附 `generatedBy:"ai"` / `verification:"pending"` / `notice:"AI 生成，答案待核验"`；字段集合符合冻结合约。
+- 完整记录：`handoff/D/evidence/ai-backend/real-model-call.txt`。
+
+注：直连 curl 一度返回 `402 insufficient_balance_error`，系 curl 所走代理出口与 Node fetch 出口不同所致；Node 24 fetch 经 `NODE_USE_ENV_PROXY=1` 的出口连续多次返回真实内容，端到端验证以此为准。
+
 **未完成（不伪造）**：
 
-1. 本轮没有真实模型账号/密钥，也没有成功开通 WorkBuddy 云服务，因此**没有执行真实 AI 问答与出题调用**；任务图中的「实际测试两处问答入口和训练出题」尚未达成，不能记为完成。
-2. 前端两处入口和训练页出图的真实联调需 C/B 接入后再做；本轮只保证后端契约可直接对接。
-3. 若要完成真实测试，请任选：提供 OpenAI 兼容服务的地址/模型/密钥（仅放服务端 Secret），或在可信 UI 中确认开通 WorkBuddy 云服务后让我接入其免密钥 LLM。届时应补跑真实调用并在本文件追加结果。
+1. 后端真实问答与出题调用**已完成实测**（见上）。前端两处入口（问答、训练出题）与训练页出图的**真实联调**仍需 C/B 接入后再做；本轮按所有权未改 C 的 `aiClient.js`/store/组件与 B 的题目详情页，故浏览器端的端到端点击链路不计入完成。
+2. 生产部署需在部署平台 Secret 页面配置 `AI_BASE_URL`/`AI_API_KEY`/`AI_MODEL`/`AI_ALLOWED_ORIGINS`；本仓库只保留变量名与本次实测证据，不含任何密钥值。

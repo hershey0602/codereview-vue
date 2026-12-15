@@ -1,0 +1,10 @@
+Real AI end-to-end verification (Node 24.13.0, DeepSeek deepseek-chat)
+API key supplied via environment variable only; not stored in repo.
+Timestamp: 2026-12-15T13:36:53.423Z
+
+[capabilities] {"chat":true,"generate":true}
+[chat.status] {"http":200}
+[chat.answer] {"requestId":"real-verify-chat-1","answerChars":747,"answerHead":"二分查找的边界条件可以按下面几个点检查：\n\n1. **搜索区间定义要统一**\n   - 常用写法是闭区间 `[left, right]`，初始 `left = 0, right = n - 1`。\n   - 循环条件用 `left <= right`；更新时 `left = mid + 1` 或 `right = mid - 1`。\n   - 如果写成左闭右开 `[left, right)`，初始 `right = n`，循环条件应为 `left < right`，更新 `right = mid`。两种写法不要混用"}
+[exercises.status] {"http":200}
+[exercises.result] {"requestId":"real-verify-gen-1","generatedBy":"ai","verification":"pending","notice":"AI 生成，答案待核验","count":1,"first":{"id":"4c8b7335-0a4e-4131-9b13-5d24ffb5b710","title":"有序数组中的目标值位置","sourceType":"ai","verified":false,"hasReferenceCode":true,"keys":["chapterId","createdAt","description","difficulty","explanation","id","language","referenceCode","sampleInput","sampleOutput","sourceRef","sourceType","tagIds","title","verified"]},"error":null}
+[VERDICT] {"realModelCallSucceeded":true}
